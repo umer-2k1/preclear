@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 
+import { CoverageBadge } from '@/components/CoverageBadge'
 import { StageBar } from '@/components/StageBar'
 import { StatusPill } from '@/components/StatusPill'
 import type { Case } from '@/lib/api'
@@ -40,7 +41,10 @@ export function CaseTable({ cases }: { cases: Case[] }) {
                 {/^\d{5}$/.test(c.service_code) ? `CPT ${c.service_code}` : 'no CPT'}
               </span>
             </td>
-            <td className="px-3.5 py-2.5 whitespace-nowrap">{c.payer ?? <span className="text-st-amber">Unknown</span>}</td>
+            <td className="px-3.5 py-2.5 whitespace-nowrap">
+              {c.payer ?? <span className="text-st-amber">Unknown</span>}
+              <CoverageBadge coverage={c.coverage} />
+            </td>
             <td className="px-3.5 py-2.5"><StageBar c={c} /></td>
             <td className="px-3.5 py-2.5"><StatusPill tone={STATUS[c.status].tone}>{STATUS[c.status].label}</StatusPill></td>
             <td className="px-3.5 py-2.5 text-neutral-600">{c.next_action ?? '-'}</td>
