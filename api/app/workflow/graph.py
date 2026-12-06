@@ -59,10 +59,10 @@ def build_graph():
     for name in AGENTS:
         g.add_node(name, _node(name))
     g.add_edge(START, "load")
-    targets = {**{n: n for n in AGENTS}, END: END}
-    g.add_conditional_edges("load", _next, targets)
-    for name in AGENTS:
-        g.add_conditional_edges(name, _next, targets)
+    # Only the moves that can happen. Policy match joins after evidence in SPEC-007.
+    g.add_conditional_edges("load", _next, {"coverage": "coverage", "evidence": "evidence", END: END})
+    g.add_conditional_edges("coverage", _next, {"evidence": "evidence", END: END})
+    g.add_conditional_edges("evidence", _next, {END: END})
     return g.compile()
 
 
