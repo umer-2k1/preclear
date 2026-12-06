@@ -1,0 +1,4867 @@
+{
+ "cases": [
+  {
+   "id": "AUTH-1001",
+   "source_order_ref": "epic:ServiceRequest/ea6onJOCKiaHuNn5Q132YnXLPMISyepu-du3g4mUq-Vg3",
+   "patient_ref": "epic:Patient/erXuFYUfucBZaryVksYEcMg3",
+   "patient_name": "Camila Maria Lopez",
+   "service_code": "88300",
+   "service_display": "Tissue Exam",
+   "diagnosis_codes": [
+    "R10.9"
+   ],
+   "payer": null,
+   "stage": "coverage",
+   "status": "needs_review",
+   "next_action": "Confirm coverage",
+   "coverage": {
+    "decision": "unknown",
+    "reason": "Payer unknown: no Coverage on the order",
+    "rule_source": null,
+    "active": null,
+    "plan": null,
+    "payer_name": null,
+    "member_id": null,
+    "pa_hints": [],
+    "stedi_control_number": null,
+    "test_member": false,
+    "checked_at": "2026-12-06T16:06:20.722250+00:00"
+   },
+   "request": null,
+   "updated_at": "2026-12-06T16:06:23.386530+00:00",
+   "created_at": "2026-12-06T16:05:58.974917+00:00"
+  },
+  {
+   "id": "AUTH-1002",
+   "source_order_ref": "epic:ServiceRequest/e-KjxWYnxDS1ul8cG0wdZGK0O2gI.Ie4phKZLVVqvQ5M3",
+   "patient_ref": "epic:Patient/egqBHVfQlt4Bw3XGXoxVxHg3",
+   "patient_name": "Elijah John Davis",
+   "service_code": "Cast application",
+   "service_display": "Cast application",
+   "diagnosis_codes": [
+    "S42.302B"
+   ],
+   "payer": null,
+   "stage": "coverage",
+   "status": "needs_review",
+   "next_action": "Confirm coverage",
+   "coverage": {
+    "decision": "unknown",
+    "reason": "Payer unknown: no Coverage on the order",
+    "rule_source": null,
+    "active": null,
+    "plan": null,
+    "payer_name": null,
+    "member_id": null,
+    "pa_hints": [],
+    "stedi_control_number": null,
+    "test_member": false,
+    "checked_at": "2026-12-06T16:06:23.908339+00:00"
+   },
+   "request": null,
+   "updated_at": "2026-12-06T16:06:26.601670+00:00",
+   "created_at": "2026-12-06T16:06:04.604153+00:00"
+  },
+  {
+   "id": "AUTH-1003",
+   "source_order_ref": "hapi:ServiceRequest/1114813",
+   "patient_ref": "hapi:Patient/1114810",
+   "patient_name": "Maria Alvarez",
+   "service_code": "72148",
+   "service_display": "MRI lumbar spine without contrast",
+   "diagnosis_codes": [
+    "M54.16"
+   ],
+   "payer": "Northwind Health PPO Gold",
+   "stage": "closed",
+   "status": "approved",
+   "next_action": null,
+   "coverage": {
+    "decision": "required",
+    "reason": "Northwind Health requires prior auth for CPT 72148",
+    "rule_source": "Preclear demo payer rule table (fictional payers)",
+    "active": true,
+    "plan": "Humana Gold Plan",
+    "payer_name": "HUMANA",
+    "member_id": "HUMANA123",
+    "pa_hints": [],
+    "stedi_control_number": "000001003",
+    "test_member": true,
+    "checked_at": "2026-12-06T16:06:29.423370+00:00"
+   },
+   "request": {
+    "pas_bundle": {
+     "resourceType": "Bundle",
+     "type": "collection",
+     "identifier": {
+      "system": "urn:preclear:request",
+      "value": "AUTH-1003"
+     },
+     "timestamp": "2026-12-06",
+     "entry": [
+      {
+       "fullUrl": "urn:uuid:claim-AUTH-1003",
+       "resource": {
+        "resourceType": "Claim",
+        "id": "claim-AUTH-1003",
+        "status": "active",
+        "type": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+           "code": "professional"
+          }
+         ]
+        },
+        "use": "preauthorization",
+        "patient": {
+         "reference": "Patient/patient-1114810"
+        },
+        "created": "2026-12-06",
+        "insurer": {
+         "reference": "Organization/org-northwind-health-ppo-gold"
+        },
+        "provider": {
+         "reference": "Practitioner/practitioner-requester"
+        },
+        "priority": {
+         "coding": [
+          {
+           "code": "normal"
+          }
+         ]
+        },
+        "insurance": [
+         {
+          "sequence": 1,
+          "focal": true,
+          "coverage": {
+           "display": "Northwind Health PPO Gold member NWH-448120"
+          }
+         }
+        ],
+        "diagnosis": [
+         {
+          "sequence": 1,
+          "diagnosisCodeableConcept": {
+           "coding": [
+            {
+             "system": "http://hl7.org/fhir/sid/icd-10-cm",
+             "code": "M54.16"
+            }
+           ]
+          }
+         }
+        ],
+        "supportingInfo": [
+         {
+          "sequence": 1,
+          "category": {
+           "text": "Diagnosis"
+          },
+          "valueString": "Low back pain with radiculopathy or a neurological deficit is documented. Evidence: M54.16 Radiculopathy, lumbar region",
+          "valueReference": {
+           "reference": "Condition/1114812"
+          }
+         },
+         {
+          "sequence": 2,
+          "category": {
+           "text": "Symptom duration"
+          },
+          "valueString": "Low back pain with radiculopathy or a neurological deficit is documented. Evidence: low back pain radiating to the left leg below the knee since mid-August 2026",
+          "valueReference": {
+           "reference": "DocumentReference/1114814"
+          }
+         },
+         {
+          "sequence": 3,
+          "category": {
+           "text": "Conservative therapy"
+          },
+          "valueString": "At least 6 weeks of conservative therapy (physical therapy, medication) were completed without relief. Evidence: Completed 4 weeks of physical therapy so far with no lasting relief.",
+          "valueReference": {
+           "reference": "DocumentReference/1114815"
+          }
+         },
+         {
+          "sequence": 4,
+          "category": {
+           "text": "Conservative therapy"
+          },
+          "valueString": "At least 6 weeks of conservative therapy (physical therapy, medication) were completed without relief. Evidence: Completed physical therapy weeks 5 and 6; total 6 weeks of physical therapy since 2026-09-04 with home exercise program.",
+          "valueReference": {
+           "reference": "CaseDocument/2"
+          }
+         },
+         {
+          "sequence": 5,
+          "category": {
+           "text": "Exam finding"
+          },
+          "valueString": "A neurological examination is documented (strength, reflexes, or straight leg raise). Evidence: straight leg raise positive on the left at 40 degrees.",
+          "valueReference": {
+           "reference": "DocumentReference/1114815"
+          }
+         },
+         {
+          "sequence": 6,
+          "category": {
+           "text": "Exam finding"
+          },
+          "valueString": "A neurological examination is documented (strength, reflexes, or straight leg raise). Evidence: EHL weakness 4/5 on the left.",
+          "valueReference": {
+           "reference": "DocumentReference/1114815"
+          }
+         },
+         {
+          "sequence": 7,
+          "category": {
+           "text": "Red flags"
+          },
+          "valueString": "Red flags were assessed (for example saddle anesthesia, bowel or bladder symptoms). Evidence: No saddle anesthesia.",
+          "valueReference": {
+           "reference": "DocumentReference/1114815"
+          }
+         }
+        ],
+        "item": [
+         {
+          "sequence": 1,
+          "productOrService": {
+           "coding": [
+            {
+             "system": "http://www.ama-assn.org/go/cpt",
+             "code": "72148",
+             "display": "MRI lumbar spine without contrast"
+            }
+           ]
+          },
+          "diagnosisSequence": [
+           1
+          ],
+          "informationSequence": [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:patient-1114810",
+       "resource": {
+        "resourceType": "Patient",
+        "id": "patient-1114810",
+        "name": [
+         {
+          "text": "Maria Alvarez"
+         }
+        ],
+        "birthDate": "1987-09-12",
+        "gender": "female"
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:org-northwind-health-ppo-gold",
+       "resource": {
+        "resourceType": "Organization",
+        "id": "org-northwind-health-ppo-gold",
+        "name": "Northwind Health PPO Gold"
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:practitioner-requester",
+       "resource": {
+        "resourceType": "Practitioner",
+        "id": "practitioner-requester",
+        "name": [
+         {
+          "text": "Dr. Priya Raman"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "x12_278": {
+     "transaction": "278 Health Care Services Review - Request",
+     "BHT": {
+      "purpose": "13 Request",
+      "reference": "AUTH-1003",
+      "date": "2026-12-06"
+     },
+     "UM": {
+      "request_category": "HS Health Services Review",
+      "certification_type": "I Initial",
+      "service_type": "73 Diagnostic Medical"
+     },
+     "payer": "Northwind Health PPO Gold",
+     "requester": "Dr. Priya Raman",
+     "subscriber": {
+      "name": "Maria Alvarez",
+      "member_id": "NWH-448120",
+      "birth_date": "1987-09-12"
+     },
+     "diagnoses": [
+      {
+       "qualifier": "ABK",
+       "code": "M54.16"
+      }
+     ],
+     "service": {
+      "procedure_qualifier": "HC",
+      "code": "72148",
+      "description": "MRI lumbar spine without contrast",
+      "quantity": 1
+     },
+     "attachments": 7
+    },
+    "letter": "To the utilization review team at Northwind Health PPO Gold:\n\nI am requesting prior authorization for an MRI of the lumbar spine without contrast, CPT 72148, for Maria Alvarez. The diagnosis is M54.16, radiculopathy, lumbar region.\n\nThe patient has low back pain radiating to the left leg below the knee since mid-August 2026. Neurological examination documents a positive straight leg raise on the left at 40 degrees and EHL weakness 4/5 on the left. No saddle anesthesia is present. The patient has completed six weeks of physical therapy since 2026-09-04 with a home exercise program, without lasting relief.\n\nThese findings document low back pain with radiculopathy and a neurological deficit, completed conservative therapy, and a neurological examination. CPT 72148 is medically necessary for further evaluation.\n\nPlease approve this prior authorization request.\n\nDr. Priya Raman",
+    "payload_hash": "57c8b773495910c7c1292394b6faeb7bcb11c014270c6b4a5a68deb135bde442",
+    "supports": 7,
+    "prepared_at": "2026-12-06T17:25:42.373924+00:00"
+   },
+   "updated_at": "2026-12-06T17:41:59.501005+00:00",
+   "created_at": "2026-12-06T16:06:08.225219+00:00"
+  },
+  {
+   "id": "AUTH-1004",
+   "source_order_ref": "hapi:ServiceRequest/1114819",
+   "patient_ref": "hapi:Patient/1114816",
+   "patient_name": "Derrick Moss",
+   "service_code": "74160",
+   "service_display": "CT abdomen with contrast",
+   "diagnosis_codes": [
+    "R10.31"
+   ],
+   "payer": "Lakeshore HMO Select",
+   "stage": "closed",
+   "status": "approved",
+   "next_action": null,
+   "coverage": {
+    "decision": "required",
+    "reason": "Lakeshore HMO requires prior auth for CPT 74160",
+    "rule_source": "Preclear demo payer rule table (fictional payers)",
+    "active": true,
+    "plan": "Gold Plan",
+    "payer_name": "Ambetter Missouri",
+    "member_id": "AMBETTER123",
+    "pa_hints": [
+     "To determine if a prior authorization is required, please check the health plan's website.",
+     "Prior authorization may be required. Covered No Limit.",
+     "Limited to 26 visits per year (visits in excess of 26 require prior authorization).",
+     "Prior authorization may be required. Covered No Limit. (Primary Care Provider (PCP) and other practitioner office visits do not require prior authorization.) Note| Services (excluding Emergency Room Care / Emergency Services) rendered by an out-of-network provider",
+     "Prior authorization may be required. Limited to 150 days per year."
+    ],
+    "stedi_control_number": "000001004",
+    "test_member": true,
+    "checked_at": "2026-12-06T16:06:32.592198+00:00"
+   },
+   "request": {
+    "pas_bundle": {
+     "resourceType": "Bundle",
+     "type": "collection",
+     "identifier": {
+      "system": "urn:preclear:request",
+      "value": "AUTH-1004"
+     },
+     "timestamp": "2026-12-06",
+     "entry": [
+      {
+       "fullUrl": "urn:uuid:claim-AUTH-1004",
+       "resource": {
+        "resourceType": "Claim",
+        "id": "claim-AUTH-1004",
+        "status": "active",
+        "type": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+           "code": "professional"
+          }
+         ]
+        },
+        "use": "preauthorization",
+        "patient": {
+         "reference": "Patient/patient-1114816"
+        },
+        "created": "2026-12-06",
+        "insurer": {
+         "reference": "Organization/org-lakeshore-hmo-select"
+        },
+        "provider": {
+         "reference": "Practitioner/practitioner-requester"
+        },
+        "priority": {
+         "coding": [
+          {
+           "code": "normal"
+          }
+         ]
+        },
+        "insurance": [
+         {
+          "sequence": 1,
+          "focal": true,
+          "coverage": {
+           "display": "Lakeshore HMO Select member LKS-220871"
+          }
+         }
+        ],
+        "diagnosis": [
+         {
+          "sequence": 1,
+          "diagnosisCodeableConcept": {
+           "coding": [
+            {
+             "system": "http://hl7.org/fhir/sid/icd-10-cm",
+             "code": "R10.31"
+            }
+           ]
+          }
+         }
+        ],
+        "supportingInfo": [
+         {
+          "sequence": 1,
+          "category": {
+           "text": "Symptom duration"
+          },
+          "valueString": "Abdominal pain for 2 weeks or more, or with fever or weight loss, is documented. Evidence: right lower quadrant pain for 3 weeks",
+          "valueReference": {
+           "reference": "DocumentReference/1114820"
+          }
+         },
+         {
+          "sequence": 2,
+          "category": {
+           "text": "Red flags"
+          },
+          "valueString": "Abdominal pain for 2 weeks or more, or with fever or weight loss, is documented. Evidence: intermittent fever, weight loss of 4 kg",
+          "valueReference": {
+           "reference": "DocumentReference/1114820"
+          }
+         },
+         {
+          "sequence": 3,
+          "category": {
+           "text": "Imaging"
+          },
+          "valueString": "Prior imaging or lab work was done and did not give a diagnosis. Evidence: Ultrasound 2026-11-20 nondiagnostic.",
+          "valueReference": {
+           "reference": "DocumentReference/1114820"
+          }
+         }
+        ],
+        "item": [
+         {
+          "sequence": 1,
+          "productOrService": {
+           "coding": [
+            {
+             "system": "http://www.ama-assn.org/go/cpt",
+             "code": "74160",
+             "display": "CT abdomen with contrast"
+            }
+           ]
+          },
+          "diagnosisSequence": [
+           1
+          ],
+          "informationSequence": [
+           1,
+           2,
+           3
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:patient-1114816",
+       "resource": {
+        "resourceType": "Patient",
+        "id": "patient-1114816",
+        "name": [
+         {
+          "text": "Derrick Moss"
+         }
+        ],
+        "birthDate": "1964-03-02",
+        "gender": "male"
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:org-lakeshore-hmo-select",
+       "resource": {
+        "resourceType": "Organization",
+        "id": "org-lakeshore-hmo-select",
+        "name": "Lakeshore HMO Select"
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:practitioner-requester",
+       "resource": {
+        "resourceType": "Practitioner",
+        "id": "practitioner-requester",
+        "name": [
+         {
+          "text": "Dr. Alan Brooks"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "x12_278": {
+     "transaction": "278 Health Care Services Review - Request",
+     "BHT": {
+      "purpose": "13 Request",
+      "reference": "AUTH-1004",
+      "date": "2026-12-06"
+     },
+     "UM": {
+      "request_category": "HS Health Services Review",
+      "certification_type": "I Initial",
+      "service_type": "73 Diagnostic Medical"
+     },
+     "payer": "Lakeshore HMO Select",
+     "requester": "Dr. Alan Brooks",
+     "subscriber": {
+      "name": "Derrick Moss",
+      "member_id": "LKS-220871",
+      "birth_date": "1964-03-02"
+     },
+     "diagnoses": [
+      {
+       "qualifier": "ABK",
+       "code": "R10.31"
+      }
+     ],
+     "service": {
+      "procedure_qualifier": "HC",
+      "code": "74160",
+      "description": "CT abdomen with contrast",
+      "quantity": 1
+     },
+     "attachments": 3
+    },
+    "letter": "To the utilization review team at Lakeshore HMO Select:\n\nI am writing to request prior authorization for a CT abdomen with contrast, CPT code 74160, for patient Derrick Moss. The patient presents with right lower quadrant pain lasting 3 weeks, intermittent fever, and weight loss of 4 kg. This documentation satisfies the criterion that abdominal pain for 2 weeks or more, or with fever or weight loss, is documented. In addition, prior imaging was performed and did not provide a diagnosis: an ultrasound completed on 2026-11-20 was nondiagnostic. The CT abdomen with contrast is medically necessary to evaluate the etiology of the patient's ongoing symptoms. The relevant diagnosis is ICD-10 code R10.31, right lower quadrant abdominal pain. Thank you for your consideration.\n\nDr. Alan Brooks",
+    "payload_hash": "a78e343c6c931863a752c624ab69b61cfa6b5313e2ab0f2de8468ee94eae434e",
+    "supports": 3,
+    "prepared_at": "2026-12-06T17:11:33.133709+00:00"
+   },
+   "updated_at": "2026-12-06T17:15:36.480910+00:00",
+   "created_at": "2026-12-06T16:06:10.701337+00:00"
+  },
+  {
+   "id": "AUTH-1005",
+   "source_order_ref": "hapi:ServiceRequest/1114824",
+   "patient_ref": "hapi:Patient/1114821",
+   "patient_name": "Aisha Noor",
+   "service_code": "97110",
+   "service_display": "Physical therapy, therapeutic exercise, 12 visits",
+   "diagnosis_codes": [
+    "M54.50"
+   ],
+   "payer": "Northwind Health PPO Gold",
+   "stage": "policy_match",
+   "status": "missing_records",
+   "next_action": "Close documentation gaps",
+   "coverage": {
+    "decision": "required",
+    "reason": "Northwind Health requires prior auth for CPT 97110",
+    "rule_source": "Preclear demo payer rule table (fictional payers)",
+    "active": true,
+    "plan": "Humana Gold Plan",
+    "payer_name": "HUMANA",
+    "member_id": "HUMANA123",
+    "pa_hints": [],
+    "stedi_control_number": "000001005",
+    "test_member": true,
+    "checked_at": "2026-12-06T16:06:35.772689+00:00"
+   },
+   "request": null,
+   "updated_at": "2026-12-06T17:05:14.785066+00:00",
+   "created_at": "2026-12-06T16:06:12.603332+00:00"
+  },
+  {
+   "id": "AUTH-1006",
+   "source_order_ref": "hapi:ServiceRequest/1114829",
+   "patient_ref": "hapi:Patient/1114826",
+   "patient_name": "James Ortega",
+   "service_code": "73721",
+   "service_display": "MRI knee without contrast",
+   "diagnosis_codes": [
+    "M23.211"
+   ],
+   "payer": "Summit Choice EPO",
+   "stage": "closed",
+   "status": "approved",
+   "next_action": null,
+   "coverage": {
+    "decision": "required",
+    "reason": "Summit Choice requires prior auth for CPT 73721",
+    "rule_source": "Preclear demo payer rule table (fictional payers)",
+    "active": true,
+    "plan": "Gold Plan",
+    "payer_name": "AETNA INC",
+    "member_id": "AETNA12345",
+    "pa_hints": [],
+    "stedi_control_number": "000001006",
+    "test_member": true,
+    "checked_at": "2026-12-06T16:06:39.589000+00:00"
+   },
+   "request": {
+    "pas_bundle": {
+     "resourceType": "Bundle",
+     "type": "collection",
+     "identifier": {
+      "system": "urn:preclear:request",
+      "value": "AUTH-1006"
+     },
+     "timestamp": "2026-12-06",
+     "entry": [
+      {
+       "fullUrl": "urn:uuid:claim-AUTH-1006",
+       "resource": {
+        "resourceType": "Claim",
+        "id": "claim-AUTH-1006",
+        "status": "active",
+        "type": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+           "code": "professional"
+          }
+         ]
+        },
+        "use": "preauthorization",
+        "patient": {
+         "reference": "Patient/patient-1114826"
+        },
+        "created": "2026-12-06",
+        "insurer": {
+         "reference": "Organization/org-summit-choice-epo"
+        },
+        "provider": {
+         "reference": "Practitioner/practitioner-requester"
+        },
+        "priority": {
+         "coding": [
+          {
+           "code": "normal"
+          }
+         ]
+        },
+        "insurance": [
+         {
+          "sequence": 1,
+          "focal": true,
+          "coverage": {
+           "display": "Summit Choice EPO member SCH-90311"
+          }
+         }
+        ],
+        "diagnosis": [
+         {
+          "sequence": 1,
+          "diagnosisCodeableConcept": {
+           "coding": [
+            {
+             "system": "http://hl7.org/fhir/sid/icd-10-cm",
+             "code": "M23.211"
+            }
+           ]
+          }
+         }
+        ],
+        "supportingInfo": [
+         {
+          "sequence": 1,
+          "category": {
+           "text": "Symptom duration"
+          },
+          "valueString": "Mechanical symptoms (locking, catching) or a positive meniscal test (for example McMurray) are documented. Evidence: right knee pain and locking after a twisting injury 8 weeks ago.",
+          "valueReference": {
+           "reference": "DocumentReference/1114830"
+          }
+         },
+         {
+          "sequence": 2,
+          "category": {
+           "text": "Exam finding"
+          },
+          "valueString": "Mechanical symptoms (locking, catching) or a positive meniscal test (for example McMurray) are documented. Evidence: Positive McMurray test.",
+          "valueReference": {
+           "reference": "DocumentReference/1114830"
+          }
+         },
+         {
+          "sequence": 3,
+          "category": {
+           "text": "Conservative therapy"
+          },
+          "valueString": "At least 6 weeks of conservative therapy (exercise, NSAIDs) were completed without relief. Evidence: Failed 6 weeks of home exercise and NSAIDs.",
+          "valueReference": {
+           "reference": "DocumentReference/1114830"
+          }
+         },
+         {
+          "sequence": 4,
+          "category": {
+           "text": "Medication"
+          },
+          "valueString": "At least 6 weeks of conservative therapy (exercise, NSAIDs) were completed without relief. Evidence: Failed 6 weeks of home exercise and NSAIDs.",
+          "valueReference": {
+           "reference": "DocumentReference/1114830"
+          }
+         },
+         {
+          "sequence": 5,
+          "category": {
+           "text": "Imaging"
+          },
+          "valueString": "A weight-bearing X-ray of the knee was done. Evidence: X-ray right knee, weight-bearing, 3 views",
+          "valueReference": {
+           "reference": "DocumentReference/1114831"
+          }
+         }
+        ],
+        "item": [
+         {
+          "sequence": 1,
+          "productOrService": {
+           "coding": [
+            {
+             "system": "http://www.ama-assn.org/go/cpt",
+             "code": "73721",
+             "display": "MRI knee without contrast"
+            }
+           ]
+          },
+          "diagnosisSequence": [
+           1
+          ],
+          "informationSequence": [
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:patient-1114826",
+       "resource": {
+        "resourceType": "Patient",
+        "id": "patient-1114826",
+        "name": [
+         {
+          "text": "James Ortega"
+         }
+        ],
+        "birthDate": "1971-01-15",
+        "gender": "male"
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:org-summit-choice-epo",
+       "resource": {
+        "resourceType": "Organization",
+        "id": "org-summit-choice-epo",
+        "name": "Summit Choice EPO"
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:practitioner-requester",
+       "resource": {
+        "resourceType": "Practitioner",
+        "id": "practitioner-requester",
+        "name": [
+         {
+          "text": "Dr. Lena Ford"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "x12_278": {
+     "transaction": "278 Health Care Services Review - Request",
+     "BHT": {
+      "purpose": "13 Request",
+      "reference": "AUTH-1006",
+      "date": "2026-12-06"
+     },
+     "UM": {
+      "request_category": "HS Health Services Review",
+      "certification_type": "I Initial",
+      "service_type": "73 Diagnostic Medical"
+     },
+     "payer": "Summit Choice EPO",
+     "requester": "Dr. Lena Ford",
+     "subscriber": {
+      "name": "James Ortega",
+      "member_id": "SCH-90311",
+      "birth_date": "1971-01-15"
+     },
+     "diagnoses": [
+      {
+       "qualifier": "ABK",
+       "code": "M23.211"
+      }
+     ],
+     "service": {
+      "procedure_qualifier": "HC",
+      "code": "73721",
+      "description": "MRI knee without contrast",
+      "quantity": 1
+     },
+     "attachments": 5
+    },
+    "letter": "To the utilization review team at Summit Choice EPO:\n\nI am writing to request prior authorization for an MRI of the right knee without contrast, CPT 73721, for James Ortega. The diagnosis is ICD-10 M23.211.\n\nThe patient has right knee pain and locking after a twisting injury 8 weeks ago. Physical examination demonstrates a positive McMurray test. These findings document mechanical symptoms and a positive meniscal test. He has completed and failed 6 weeks of conservative care with home exercise and NSAIDs. A weight-bearing right knee X-ray with 3 views has been obtained.\n\nBased on the documented locking, positive McMurray test, failed conservative therapy, and completed X-ray, MRI of the right knee without contrast is medically necessary to evaluate the right knee.\n\nDr. Lena Ford",
+    "payload_hash": "87f091feaf7cdb8d79493f25d12dbb848f26653df4e7ff8345089cf4f7433be1",
+    "supports": 5,
+    "prepared_at": "2026-12-06T17:14:56.831003+00:00",
+    "followup": {
+     "kind": "info_reply",
+     "reason": "Additional information requested: weight-bearing X-ray report",
+     "letter": "This letter responds to the request for additional information regarding the weight-bearing X-ray report for James Ortega. The requested imaging was performed: X-ray right knee, weight-bearing, 3 views. Findings included mild medial joint space narrowing. No fracture was identified. These results confirm there is no acute bony injury and are consistent with the diagnosis of M23.211, derangement of anterior horn of medial meniscus, right knee. They support the need for MRI right knee without contrast (CPT 73721) to evaluate suspected meniscal derangement in the setting of ongoing pain and locking. We respectfully ask that the prior authorization be reviewed with the requested weight-bearing X-ray report now provided.",
+     "evidence_ids": [
+      97,
+      98,
+      99
+     ],
+     "sent": true,
+     "drafted_at": "2026-12-06T17:22:24.508102+00:00",
+     "hash": "37d8450d286879831d901f3785d0c0c065ca9917ab1056254f485aabea87056b"
+    }
+   },
+   "updated_at": "2026-12-06T17:22:54.900533+00:00",
+   "created_at": "2026-12-06T16:06:14.696643+00:00"
+  },
+  {
+   "id": "AUTH-1007",
+   "source_order_ref": "hapi:ServiceRequest/1114835",
+   "patient_ref": "hapi:Patient/1114832",
+   "patient_name": "Linda Park",
+   "service_code": "62323",
+   "service_display": "Lumbar epidural steroid injection with imaging guidance",
+   "diagnosis_codes": [
+    "M54.16"
+   ],
+   "payer": "Lakeshore HMO Select",
+   "stage": "closed",
+   "status": "approved",
+   "next_action": null,
+   "coverage": {
+    "decision": "required",
+    "reason": "Lakeshore HMO requires prior auth for CPT 62323",
+    "rule_source": "Preclear demo payer rule table (fictional payers)",
+    "active": true,
+    "plan": "Gold Plan",
+    "payer_name": "Ambetter Missouri",
+    "member_id": "AMBETTER123",
+    "pa_hints": [
+     "To determine if a prior authorization is required, please check the health plan's website.",
+     "Prior authorization may be required. Covered No Limit.",
+     "Limited to 26 visits per year (visits in excess of 26 require prior authorization).",
+     "Prior authorization may be required. Covered No Limit. (Primary Care Provider (PCP) and other practitioner office visits do not require prior authorization.) Note| Services (excluding Emergency Room Care / Emergency Services) rendered by an out-of-network provider",
+     "Prior authorization may be required. Limited to 150 days per year."
+    ],
+    "stedi_control_number": "000001007",
+    "test_member": true,
+    "checked_at": "2026-12-06T16:06:42.747499+00:00"
+   },
+   "request": {
+    "pas_bundle": {
+     "resourceType": "Bundle",
+     "type": "collection",
+     "identifier": {
+      "system": "urn:preclear:request",
+      "value": "AUTH-1007"
+     },
+     "timestamp": "2026-12-06",
+     "entry": [
+      {
+       "fullUrl": "urn:uuid:claim-AUTH-1007",
+       "resource": {
+        "resourceType": "Claim",
+        "id": "claim-AUTH-1007",
+        "status": "active",
+        "type": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+           "code": "professional"
+          }
+         ]
+        },
+        "use": "preauthorization",
+        "patient": {
+         "reference": "Patient/patient-1114832"
+        },
+        "created": "2026-12-06",
+        "insurer": {
+         "reference": "Organization/org-lakeshore-hmo-select"
+        },
+        "provider": {
+         "reference": "Practitioner/practitioner-requester"
+        },
+        "priority": {
+         "coding": [
+          {
+           "code": "normal"
+          }
+         ]
+        },
+        "insurance": [
+         {
+          "sequence": 1,
+          "focal": true,
+          "coverage": {
+           "display": "Lakeshore HMO Select member LKS-118842"
+          }
+         }
+        ],
+        "diagnosis": [
+         {
+          "sequence": 1,
+          "diagnosisCodeableConcept": {
+           "coding": [
+            {
+             "system": "http://hl7.org/fhir/sid/icd-10-cm",
+             "code": "M54.16"
+            }
+           ]
+          }
+         }
+        ],
+        "supportingInfo": [
+         {
+          "sequence": 1,
+          "category": {
+           "text": "Diagnosis"
+          },
+          "valueString": "Radicular pain is documented (pain radiating along a nerve root distribution). Evidence: M54.16 Radiculopathy, lumbar region",
+          "valueReference": {
+           "reference": "Condition/1114834"
+          }
+         },
+         {
+          "sequence": 2,
+          "category": {
+           "text": "Imaging"
+          },
+          "valueString": "Imaging shows a finding that contacts or compresses the affected nerve root. Evidence: MRI shows L4-5 disc protrusion contacting the L5 root.",
+          "valueReference": {
+           "reference": "DocumentReference/1114836"
+          }
+         },
+         {
+          "sequence": 3,
+          "category": {
+           "text": "Plan"
+          },
+          "valueString": "The planned injection level and approach are specified. Evidence: Plan: left L4-5 transforaminal epidural steroid injection.",
+          "valueReference": {
+           "reference": "DocumentReference/1114836"
+          }
+         }
+        ],
+        "item": [
+         {
+          "sequence": 1,
+          "productOrService": {
+           "coding": [
+            {
+             "system": "http://www.ama-assn.org/go/cpt",
+             "code": "62323",
+             "display": "Lumbar epidural steroid injection with imaging guidance"
+            }
+           ]
+          },
+          "diagnosisSequence": [
+           1
+          ],
+          "informationSequence": [
+           1,
+           2,
+           3
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:patient-1114832",
+       "resource": {
+        "resourceType": "Patient",
+        "id": "patient-1114832",
+        "name": [
+         {
+          "text": "Linda Park"
+         }
+        ],
+        "birthDate": "1958-11-08",
+        "gender": "female"
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:org-lakeshore-hmo-select",
+       "resource": {
+        "resourceType": "Organization",
+        "id": "org-lakeshore-hmo-select",
+        "name": "Lakeshore HMO Select"
+       }
+      },
+      {
+       "fullUrl": "urn:uuid:practitioner-requester",
+       "resource": {
+        "resourceType": "Practitioner",
+        "id": "practitioner-requester",
+        "name": [
+         {
+          "text": "Dr. Omar Siddiqui"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "x12_278": {
+     "transaction": "278 Health Care Services Review - Request",
+     "BHT": {
+      "purpose": "13 Request",
+      "reference": "AUTH-1007",
+      "date": "2026-12-06"
+     },
+     "UM": {
+      "request_category": "HS Health Services Review",
+      "certification_type": "I Initial",
+      "service_type": "1 Medical Care"
+     },
+     "payer": "Lakeshore HMO Select",
+     "requester": "Dr. Omar Siddiqui",
+     "subscriber": {
+      "name": "Linda Park",
+      "member_id": "LKS-118842",
+      "birth_date": "1958-11-08"
+     },
+     "diagnoses": [
+      {
+       "qualifier": "ABK",
+       "code": "M54.16"
+      }
+     ],
+     "service": {
+      "procedure_qualifier": "HC",
+      "code": "62323",
+      "description": "Lumbar epidural steroid injection with imaging guidance",
+      "quantity": 1
+     },
+     "attachments": 3
+    },
+    "letter": "To the utilization review team at Lakeshore HMO Select:\n\nRe: Prior authorization for Linda Park\n\nI am requesting prior authorization for a lumbar epidural steroid injection with imaging guidance, CPT 62323, for Linda Park. The diagnosis is M54.16, radiculopathy, lumbar region.\n\nThis request meets medical necessity criteria. Radicular pain is documented, with pain radiating along a nerve root distribution, consistent with M54.16. Imaging shows a finding that contacts or compresses the affected nerve root: MRI shows L4-5 disc protrusion contacting the L5 root. The planned injection level and approach are specified: left L4-5 transforaminal epidural steroid injection.\n\nThis procedure is intended to reduce inflammation and relieve radicular pain. Please approve the requested service.\n\nSincerely,\n\nDr. Omar Siddiqui",
+    "payload_hash": "209b6bb2967c11b6d31ae71f8d471e252e162813b17a40c5e5068e6cc7f7a6e5",
+    "supports": 3,
+    "prepared_at": "2026-12-06T17:15:15.342219+00:00",
+    "followup": {
+     "kind": "appeal",
+     "reason": "Conservative therapy duration not documented",
+     "letter": "To Whom It May Concern: I am writing to appeal the denial of CPT 62323 for Linda Park. The stated reason is that conservative therapy duration was not documented. The record does document this duration. The patient attended physical therapy for lumbar radicular pain from 2026-09-04 to 2026-10-30, a period of 8 weeks and 14 visits. The physical therapy program included core stabilization, nerve glides, and a home exercise program. She also took gabapentin 300 mg nightly for 6 weeks. At discharge from physical therapy, she had no lasting relief of left leg pain, and her pain was 6/10. Given the documented conservative therapy duration and lack of response, we respectfully request that the denial be overturned.",
+     "evidence_ids": [
+      105,
+      106,
+      107,
+      108,
+      109
+     ],
+     "sent": true,
+     "drafted_at": "2026-12-06T17:23:36.334684+00:00",
+     "hash": "51dc52d111cba614a936730e3bfe71dba071420fa8890b2cd112f4cd31f0c3c2"
+    }
+   },
+   "updated_at": "2026-12-06T17:23:54.491916+00:00",
+   "created_at": "2026-12-06T16:06:17.511832+00:00"
+  },
+  {
+   "id": "AUTH-1008",
+   "source_order_ref": "hapi:ServiceRequest/1114840",
+   "patient_ref": "hapi:Patient/1114837",
+   "patient_name": "Tomas Berg",
+   "service_code": "72100",
+   "service_display": "X-ray lumbar spine, 2 or 3 views",
+   "diagnosis_codes": [
+    "M54.50"
+   ],
+   "payer": "Northwind Health PPO Gold",
+   "stage": "closed",
+   "status": "no_auth_needed",
+   "next_action": null,
+   "coverage": {
+    "decision": "not_required",
+    "reason": "Northwind Health does not require prior auth for CPT 72100",
+    "rule_source": "Preclear demo payer rule table (fictional payers)",
+    "active": true,
+    "plan": "Humana Gold Plan",
+    "payer_name": "HUMANA",
+    "member_id": "HUMANA123",
+    "pa_hints": [],
+    "stedi_control_number": "000001008",
+    "test_member": true,
+    "checked_at": "2026-12-06T16:06:45.892547+00:00"
+   },
+   "request": null,
+   "updated_at": "2026-12-06T16:06:48.552122+00:00",
+   "created_at": "2026-12-06T16:06:19.445407+00:00"
+  }
+ ],
+ "audit_events": [
+  {
+   "id": 37,
+   "case_id": "AUTH-1001",
+   "actor": "intake_agent",
+   "action": "intake.case_created",
+   "detail": {
+    "source": "epic",
+    "order": "epic:ServiceRequest/ea6onJOCKiaHuNn5Q132YnXLPMISyepu-du3g4mUq-Vg3",
+    "service": "88300"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:05:58.974917+00:00"
+  },
+  {
+   "id": 38,
+   "case_id": "AUTH-1002",
+   "actor": "intake_agent",
+   "action": "intake.case_created",
+   "detail": {
+    "source": "epic",
+    "order": "epic:ServiceRequest/e-KjxWYnxDS1ul8cG0wdZGK0O2gI.Ie4phKZLVVqvQ5M3",
+    "service": "Cast application"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:04.604153+00:00"
+  },
+  {
+   "id": 39,
+   "case_id": "AUTH-1003",
+   "actor": "intake_agent",
+   "action": "intake.case_created",
+   "detail": {
+    "source": "hapi",
+    "order": "hapi:ServiceRequest/1114813",
+    "service": "72148"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:08.225219+00:00"
+  },
+  {
+   "id": 40,
+   "case_id": "AUTH-1004",
+   "actor": "intake_agent",
+   "action": "intake.case_created",
+   "detail": {
+    "source": "hapi",
+    "order": "hapi:ServiceRequest/1114819",
+    "service": "74160"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:10.701337+00:00"
+  },
+  {
+   "id": 41,
+   "case_id": "AUTH-1005",
+   "actor": "intake_agent",
+   "action": "intake.case_created",
+   "detail": {
+    "source": "hapi",
+    "order": "hapi:ServiceRequest/1114824",
+    "service": "97110"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:12.603332+00:00"
+  },
+  {
+   "id": 42,
+   "case_id": "AUTH-1006",
+   "actor": "intake_agent",
+   "action": "intake.case_created",
+   "detail": {
+    "source": "hapi",
+    "order": "hapi:ServiceRequest/1114829",
+    "service": "73721"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:14.696643+00:00"
+  },
+  {
+   "id": 43,
+   "case_id": "AUTH-1007",
+   "actor": "intake_agent",
+   "action": "intake.case_created",
+   "detail": {
+    "source": "hapi",
+    "order": "hapi:ServiceRequest/1114835",
+    "service": "62323"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:17.511832+00:00"
+  },
+  {
+   "id": 44,
+   "case_id": "AUTH-1008",
+   "actor": "intake_agent",
+   "action": "intake.case_created",
+   "detail": {
+    "source": "hapi",
+    "order": "hapi:ServiceRequest/1114840",
+    "service": "72100"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:19.445407+00:00"
+  },
+  {
+   "id": 45,
+   "case_id": "AUTH-1001",
+   "actor": "coverage_agent",
+   "action": "coverage.decided",
+   "detail": {
+    "decision": "unknown",
+    "reason": "Payer unknown: no Coverage on the order",
+    "rule_source": null
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:23.386530+00:00"
+  },
+  {
+   "id": 46,
+   "case_id": "AUTH-1002",
+   "actor": "coverage_agent",
+   "action": "coverage.decided",
+   "detail": {
+    "decision": "unknown",
+    "reason": "Payer unknown: no Coverage on the order",
+    "rule_source": null
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:26.601670+00:00"
+  },
+  {
+   "id": 47,
+   "case_id": "AUTH-1003",
+   "actor": "coverage_agent",
+   "action": "coverage.eligibility_checked",
+   "detail": {
+    "clearinghouse": "stedi",
+    "trading_partner": "61101",
+    "control_number": "000001003",
+    "error": null,
+    "eligibility": {
+     "active": true,
+     "plan": "Humana Gold Plan",
+     "payer_name": "HUMANA",
+     "member_id": "HUMANA123",
+     "group_number": "11223344",
+     "pa_hints": [],
+     "errors": [],
+     "control_number": "433934764"
+    }
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:32.026961+00:00"
+  },
+  {
+   "id": 48,
+   "case_id": "AUTH-1003",
+   "actor": "coverage_agent",
+   "action": "coverage.decided",
+   "detail": {
+    "decision": "required",
+    "reason": "Northwind Health requires prior auth for CPT 72148",
+    "rule_source": "Preclear demo payer rule table (fictional payers)"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:32.026961+00:00"
+  },
+  {
+   "id": 49,
+   "case_id": "AUTH-1004",
+   "actor": "coverage_agent",
+   "action": "coverage.eligibility_checked",
+   "detail": {
+    "clearinghouse": "stedi",
+    "trading_partner": "68069",
+    "control_number": "000001004",
+    "error": null,
+    "eligibility": {
+     "active": true,
+     "plan": "Gold Plan",
+     "payer_name": "Ambetter Missouri",
+     "member_id": "AMBETTER123",
+     "group_number": null,
+     "pa_hints": [
+      "To determine if a prior authorization is required, please check the health plan's website.",
+      "Prior authorization may be required. Covered No Limit.",
+      "Limited to 26 visits per year (visits in excess of 26 require prior authorization).",
+      "Prior authorization may be required. Covered No Limit. (Primary Care Provider (PCP) and other practitioner office visits do not require prior authorization.) Note| Services (excluding Emergency Room Care / Emergency Services) rendered by an out-of-network provider",
+      "Prior authorization may be required. Limited to 150 days per year."
+     ],
+     "errors": [],
+     "control_number": "650322224"
+    }
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:35.181800+00:00"
+  },
+  {
+   "id": 50,
+   "case_id": "AUTH-1004",
+   "actor": "coverage_agent",
+   "action": "coverage.decided",
+   "detail": {
+    "decision": "required",
+    "reason": "Lakeshore HMO requires prior auth for CPT 74160",
+    "rule_source": "Preclear demo payer rule table (fictional payers)"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:35.181800+00:00"
+  },
+  {
+   "id": 51,
+   "case_id": "AUTH-1005",
+   "actor": "coverage_agent",
+   "action": "coverage.eligibility_checked",
+   "detail": {
+    "clearinghouse": "stedi",
+    "trading_partner": "61101",
+    "control_number": "000001005",
+    "error": null,
+    "eligibility": {
+     "active": true,
+     "plan": "Humana Gold Plan",
+     "payer_name": "HUMANA",
+     "member_id": "HUMANA123",
+     "group_number": "11223344",
+     "pa_hints": [],
+     "errors": [],
+     "control_number": "117465343"
+    }
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:38.360682+00:00"
+  },
+  {
+   "id": 52,
+   "case_id": "AUTH-1005",
+   "actor": "coverage_agent",
+   "action": "coverage.decided",
+   "detail": {
+    "decision": "required",
+    "reason": "Northwind Health requires prior auth for CPT 97110",
+    "rule_source": "Preclear demo payer rule table (fictional payers)"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:38.360682+00:00"
+  },
+  {
+   "id": 53,
+   "case_id": "AUTH-1006",
+   "actor": "coverage_agent",
+   "action": "coverage.eligibility_checked",
+   "detail": {
+    "clearinghouse": "stedi",
+    "trading_partner": "60054",
+    "control_number": "000001006",
+    "error": null,
+    "eligibility": {
+     "active": true,
+     "plan": "Gold Plan",
+     "payer_name": "AETNA INC",
+     "member_id": "AETNA12345",
+     "group_number": "111222333444555",
+     "pa_hints": [],
+     "errors": [],
+     "control_number": "58910563"
+    }
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:42.272076+00:00"
+  },
+  {
+   "id": 54,
+   "case_id": "AUTH-1006",
+   "actor": "coverage_agent",
+   "action": "coverage.decided",
+   "detail": {
+    "decision": "required",
+    "reason": "Summit Choice requires prior auth for CPT 73721",
+    "rule_source": "Preclear demo payer rule table (fictional payers)"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:42.272076+00:00"
+  },
+  {
+   "id": 55,
+   "case_id": "AUTH-1007",
+   "actor": "coverage_agent",
+   "action": "coverage.eligibility_checked",
+   "detail": {
+    "clearinghouse": "stedi",
+    "trading_partner": "68069",
+    "control_number": "000001007",
+    "error": null,
+    "eligibility": {
+     "active": true,
+     "plan": "Gold Plan",
+     "payer_name": "Ambetter Missouri",
+     "member_id": "AMBETTER123",
+     "group_number": null,
+     "pa_hints": [
+      "To determine if a prior authorization is required, please check the health plan's website.",
+      "Prior authorization may be required. Covered No Limit.",
+      "Limited to 26 visits per year (visits in excess of 26 require prior authorization).",
+      "Prior authorization may be required. Covered No Limit. (Primary Care Provider (PCP) and other practitioner office visits do not require prior authorization.) Note| Services (excluding Emergency Room Care / Emergency Services) rendered by an out-of-network provider",
+      "Prior authorization may be required. Limited to 150 days per year."
+     ],
+     "errors": [],
+     "control_number": "841489141"
+    }
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:45.405818+00:00"
+  },
+  {
+   "id": 56,
+   "case_id": "AUTH-1007",
+   "actor": "coverage_agent",
+   "action": "coverage.decided",
+   "detail": {
+    "decision": "required",
+    "reason": "Lakeshore HMO requires prior auth for CPT 62323",
+    "rule_source": "Preclear demo payer rule table (fictional payers)"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:45.405818+00:00"
+  },
+  {
+   "id": 57,
+   "case_id": "AUTH-1008",
+   "actor": "coverage_agent",
+   "action": "coverage.eligibility_checked",
+   "detail": {
+    "clearinghouse": "stedi",
+    "trading_partner": "61101",
+    "control_number": "000001008",
+    "error": null,
+    "eligibility": {
+     "active": true,
+     "plan": "Humana Gold Plan",
+     "payer_name": "HUMANA",
+     "member_id": "HUMANA123",
+     "group_number": "11223344",
+     "pa_hints": [],
+     "errors": [],
+     "control_number": "248248075"
+    }
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:48.552122+00:00"
+  },
+  {
+   "id": 58,
+   "case_id": "AUTH-1008",
+   "actor": "coverage_agent",
+   "action": "coverage.decided",
+   "detail": {
+    "decision": "not_required",
+    "reason": "Northwind Health does not require prior auth for CPT 72100",
+    "rule_source": "Preclear demo payer rule table (fictional payers)"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:06:48.552122+00:00"
+  },
+  {
+   "id": 59,
+   "case_id": "AUTH-1003",
+   "actor": "evidence_agent",
+   "action": "evidence.collected",
+   "detail": {
+    "fhir_facts": 3,
+    "note_facts": 10,
+    "notes": 2,
+    "dropped": 0,
+    "errors": [],
+    "agent_run_id": 8
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 60,
+   "case_id": "AUTH-1007",
+   "actor": "evidence_agent",
+   "action": "evidence.collected",
+   "detail": {
+    "fhir_facts": 3,
+    "note_facts": 2,
+    "notes": 1,
+    "dropped": 0,
+    "errors": [],
+    "agent_run_id": 9
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:07:02.040217+00:00"
+  },
+  {
+   "id": 61,
+   "case_id": "AUTH-1004",
+   "actor": "evidence_agent",
+   "action": "evidence.collected",
+   "detail": {
+    "fhir_facts": 3,
+    "note_facts": 4,
+    "notes": 1,
+    "dropped": 0,
+    "errors": [],
+    "agent_run_id": 10
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 62,
+   "case_id": "AUTH-1005",
+   "actor": "evidence_agent",
+   "action": "evidence.collected",
+   "detail": {
+    "fhir_facts": 3,
+    "note_facts": 3,
+    "notes": 1,
+    "dropped": 0,
+    "errors": [],
+    "agent_run_id": 11
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:07:06.255765+00:00"
+  },
+  {
+   "id": 63,
+   "case_id": "AUTH-1006",
+   "actor": "evidence_agent",
+   "action": "evidence.collected",
+   "detail": {
+    "fhir_facts": 3,
+    "note_facts": 8,
+    "notes": 2,
+    "dropped": 0,
+    "errors": [],
+    "agent_run_id": 12
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 64,
+   "case_id": "AUTH-1004",
+   "actor": "policy_agent",
+   "action": "policy.matched",
+   "detail": {
+    "policy_id": "LKS-IMG-031",
+    "met": 2,
+    "not_met": 0,
+    "unknown": 0,
+    "error": null,
+    "agent_run_id": 13
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:04:05.948552+00:00"
+  },
+  {
+   "id": 65,
+   "case_id": "AUTH-1003",
+   "actor": "policy_agent",
+   "action": "policy.matched",
+   "detail": {
+    "policy_id": "NWH-IMG-014",
+    "met": 3,
+    "not_met": 1,
+    "unknown": 0,
+    "error": null,
+    "agent_run_id": 14
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:05:02.552086+00:00"
+  },
+  {
+   "id": 66,
+   "case_id": "AUTH-1005",
+   "actor": "policy_agent",
+   "action": "policy.matched",
+   "detail": {
+    "policy_id": "NWH-PT-022",
+    "met": 2,
+    "not_met": 0,
+    "unknown": 1,
+    "error": null,
+    "agent_run_id": 15
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:05:14.785066+00:00"
+  },
+  {
+   "id": 67,
+   "case_id": "AUTH-1006",
+   "actor": "policy_agent",
+   "action": "policy.matched",
+   "detail": {
+    "policy_id": "SCH-MSK-009",
+    "met": 3,
+    "not_met": 0,
+    "unknown": 0,
+    "error": null,
+    "agent_run_id": 16
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:05:30.022487+00:00"
+  },
+  {
+   "id": 68,
+   "case_id": "AUTH-1007",
+   "actor": "policy_agent",
+   "action": "policy.matched",
+   "detail": {
+    "policy_id": "LKS-PAIN-012",
+    "met": 3,
+    "not_met": 0,
+    "unknown": 0,
+    "error": null,
+    "agent_run_id": 17
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:05:46.238752+00:00"
+  },
+  {
+   "id": 69,
+   "case_id": "AUTH-1004",
+   "actor": "prepare_agent",
+   "action": "request.prepared",
+   "detail": {
+    "supports": 3,
+    "letter": true,
+    "payload_hash": "a78e343c6c93",
+    "agent_run_id": 18
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:11:35.691052+00:00"
+  },
+  {
+   "id": 70,
+   "case_id": "AUTH-1006",
+   "actor": "prepare_agent",
+   "action": "request.prepared",
+   "detail": {
+    "supports": 5,
+    "letter": true,
+    "payload_hash": "87f091feaf7c",
+    "agent_run_id": 19
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:14:59.261108+00:00"
+  },
+  {
+   "id": 71,
+   "case_id": "AUTH-1007",
+   "actor": "prepare_agent",
+   "action": "request.prepared",
+   "detail": {
+    "supports": 3,
+    "letter": true,
+    "payload_hash": "209b6bb2967c",
+    "agent_run_id": 20
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:15:17.862514+00:00"
+  },
+  {
+   "id": 72,
+   "case_id": "AUTH-1004",
+   "actor": "Sara Khan",
+   "action": "review.decided",
+   "detail": {
+    "gate": "submit",
+    "decision": "approved",
+    "comment": "Checked criteria and letter."
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:15:22.581672+00:00"
+  },
+  {
+   "id": 73,
+   "case_id": "AUTH-1006",
+   "actor": "Sara Khan",
+   "action": "review.decided",
+   "detail": {
+    "gate": "submit",
+    "decision": "approved",
+    "comment": "Checked criteria and letter."
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:15:25.280649+00:00"
+  },
+  {
+   "id": 74,
+   "case_id": "AUTH-1007",
+   "actor": "Sara Khan",
+   "action": "review.decided",
+   "detail": {
+    "gate": "submit",
+    "decision": "approved",
+    "comment": "Checked criteria and letter."
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:15:29.264650+00:00"
+  },
+  {
+   "id": 75,
+   "case_id": "AUTH-1004",
+   "actor": "submit_agent",
+   "action": "submission.sent",
+   "detail": {
+    "channel": "pas",
+    "idempotency_key": "AUTH-1004:a78e343c6c931863",
+    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:15:36.480910+00:00"
+  },
+  {
+   "id": 76,
+   "case_id": "AUTH-1004",
+   "actor": "payer",
+   "action": "payer.responded",
+   "detail": {
+    "channel": "pas",
+    "review_action": "A1",
+    "display": "Certified in total",
+    "reason": null,
+    "preAuthRef": "PA-8F9C57C3FB",
+    "agent_run_id": 21
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:15:36.480910+00:00"
+  },
+  {
+   "id": 77,
+   "case_id": "AUTH-1006",
+   "actor": "submit_agent",
+   "action": "submission.sent",
+   "detail": {
+    "channel": "pas",
+    "idempotency_key": "AUTH-1006:87f091feaf7cdb8d",
+    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$submit"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:15:44.315188+00:00"
+  },
+  {
+   "id": 78,
+   "case_id": "AUTH-1006",
+   "actor": "payer",
+   "action": "payer.responded",
+   "detail": {
+    "channel": "pas",
+    "review_action": "A4",
+    "display": "Pended",
+    "reason": "Additional information requested: weight-bearing X-ray report",
+    "preAuthRef": "PA-D9B28FE213",
+    "agent_run_id": 22
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:15:44.315188+00:00"
+  },
+  {
+   "id": 79,
+   "case_id": "AUTH-1007",
+   "actor": "submit_agent",
+   "action": "submission.sent",
+   "detail": {
+    "channel": "pas",
+    "idempotency_key": "AUTH-1007:209b6bb2967c11b6",
+    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:15:52.978393+00:00"
+  },
+  {
+   "id": 80,
+   "case_id": "AUTH-1007",
+   "actor": "payer",
+   "action": "payer.responded",
+   "detail": {
+    "channel": "pas",
+    "review_action": "A3",
+    "display": "Not certified",
+    "reason": "Conservative therapy duration not documented",
+    "preAuthRef": "PA-6028F852C9",
+    "agent_run_id": 23
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:15:52.978393+00:00"
+  },
+  {
+   "id": 81,
+   "case_id": "AUTH-1006",
+   "actor": "followup_agent",
+   "action": "followup.drafted",
+   "detail": {
+    "kind": "info_reply",
+    "reason": "Additional information requested: weight-bearing X-ray report",
+    "addressed": true,
+    "evidence_ids": [
+     97,
+     98,
+     99
+    ],
+    "explanation": "The weight-bearing X-ray report evidence directly provides the requested imaging findings.",
+    "agent_run_id": 24
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:22:25.935636+00:00"
+  },
+  {
+   "id": 82,
+   "case_id": "AUTH-1007",
+   "actor": "followup_agent",
+   "action": "followup.drafted",
+   "detail": {
+    "kind": "appeal",
+    "reason": "Conservative therapy duration not documented",
+    "addressed": false,
+    "evidence_ids": [],
+    "explanation": "The provided evidence does not document any conservative therapy or its duration.",
+    "agent_run_id": 25
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:22:35.736669+00:00"
+  },
+  {
+   "id": 83,
+   "case_id": "AUTH-1006",
+   "actor": "Sara Khan",
+   "action": "review.decided",
+   "detail": {
+    "gate": "info_reply",
+    "decision": "approved",
+    "comment": "X-ray report attached."
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:22:46.867810+00:00"
+  },
+  {
+   "id": 84,
+   "case_id": "AUTH-1006",
+   "actor": "submit_agent",
+   "action": "submission.sent",
+   "detail": {
+    "channel": "pas",
+    "kind": "info_reply",
+    "idempotency_key": "AUTH-1006:37d8450d28687983",
+    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$followup"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:22:54.900533+00:00"
+  },
+  {
+   "id": 85,
+   "case_id": "AUTH-1006",
+   "actor": "payer",
+   "action": "payer.responded",
+   "detail": {
+    "channel": "pas",
+    "kind": "info_reply",
+    "review_action": "A1",
+    "display": "Certified in total",
+    "reason": null,
+    "preAuthRef": "PA-D9B28FE213",
+    "agent_run_id": 26
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:22:54.900533+00:00"
+  },
+  {
+   "id": 86,
+   "case_id": "AUTH-1007",
+   "actor": "Sara Khan",
+   "action": "document.added",
+   "detail": {
+    "document_id": 1,
+    "title": "Outside physical therapy discharge summary",
+    "chars": 367
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:22:58.705259+00:00"
+  },
+  {
+   "id": 87,
+   "case_id": "AUTH-1007",
+   "actor": "evidence_agent",
+   "action": "evidence.collected",
+   "detail": {
+    "fhir_facts": 0,
+    "note_facts": 5,
+    "notes": 1,
+    "dropped": 0,
+    "errors": [],
+    "agent_run_id": 27,
+    "document_id": 1,
+    "moved_to": "follow_up"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:23:11.913838+00:00"
+  },
+  {
+   "id": 88,
+   "case_id": "AUTH-1007",
+   "actor": "followup_agent",
+   "action": "followup.drafted",
+   "detail": {
+    "kind": "appeal",
+    "reason": "Conservative therapy duration not documented",
+    "addressed": true,
+    "evidence_ids": [
+     105,
+     106,
+     107,
+     108,
+     109
+    ],
+    "explanation": "The evidence documents an 8-week physical therapy course and medication trial, directly answering the payer's conservative therapy duration reason.",
+    "agent_run_id": 28
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:23:37.739238+00:00"
+  },
+  {
+   "id": 89,
+   "case_id": "AUTH-1007",
+   "actor": "Sara Khan",
+   "action": "review.decided",
+   "detail": {
+    "gate": "appeal",
+    "decision": "approved",
+    "comment": "Appeal with outside PT summary."
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:23:47.728390+00:00"
+  },
+  {
+   "id": 90,
+   "case_id": "AUTH-1007",
+   "actor": "submit_agent",
+   "action": "submission.sent",
+   "detail": {
+    "channel": "pas",
+    "kind": "appeal",
+    "idempotency_key": "AUTH-1007:51dc52d111cba614",
+    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$followup"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:23:54.491916+00:00"
+  },
+  {
+   "id": 91,
+   "case_id": "AUTH-1007",
+   "actor": "payer",
+   "action": "payer.responded",
+   "detail": {
+    "channel": "pas",
+    "kind": "appeal",
+    "review_action": "A1",
+    "display": "Certified in total",
+    "reason": "Appeal overturned",
+    "preAuthRef": "PA-6028F852C9",
+    "agent_run_id": 29
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:23:54.491916+00:00"
+  },
+  {
+   "id": 92,
+   "case_id": "AUTH-1003",
+   "actor": "Sara Khan",
+   "action": "document.added",
+   "detail": {
+    "document_id": 2,
+    "title": "Outside PT progress note (scanned, transcribed)",
+    "chars": 265
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:23:58.475947+00:00"
+  },
+  {
+   "id": 93,
+   "case_id": "AUTH-1003",
+   "actor": "evidence_agent",
+   "action": "evidence.collected",
+   "detail": {
+    "fhir_facts": 0,
+    "note_facts": 2,
+    "notes": 1,
+    "dropped": 0,
+    "errors": [],
+    "agent_run_id": 30,
+    "document_id": 2,
+    "moved_to": "policy_match"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:24:09.493280+00:00"
+  },
+  {
+   "id": 94,
+   "case_id": "AUTH-1003",
+   "actor": "policy_agent",
+   "action": "policy.matched",
+   "detail": {
+    "policy_id": "NWH-IMG-014",
+    "met": 4,
+    "not_met": 0,
+    "unknown": 0,
+    "error": null,
+    "agent_run_id": 31
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:25:17.735991+00:00"
+  },
+  {
+   "id": 95,
+   "case_id": "AUTH-1003",
+   "actor": "prepare_agent",
+   "action": "request.prepared",
+   "detail": {
+    "supports": 7,
+    "letter": true,
+    "payload_hash": "57c8b7734959",
+    "agent_run_id": 32
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:25:44.810563+00:00"
+  },
+  {
+   "id": 96,
+   "case_id": "AUTH-1003",
+   "actor": "Sara Khan",
+   "action": "review.decided",
+   "detail": {
+    "gate": "submit",
+    "decision": "approved",
+    "comment": "Criteria met. Submit on the Northwind portal."
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:41:42.483502+00:00"
+  },
+  {
+   "id": 97,
+   "case_id": "AUTH-1003",
+   "actor": "submit_agent",
+   "action": "browser.session",
+   "detail": {
+    "browser_session_id": 1,
+    "portal": "northwind",
+    "status": "done",
+    "steps": 14,
+    "result": {
+     "ref": "NWH-B2B3DAEA",
+     "code": "A1",
+     "display": "Certified in total",
+     "url": "http://localhost:8000/portal/northwind/auth/NWH-B2B3DAEA",
+     "reason": null
+    },
+    "error": null
+   },
+   "screenshot_ref": "/api/screenshots/1/14.png",
+   "created_at": "2026-12-06T17:41:58.124800+00:00"
+  },
+  {
+   "id": 98,
+   "case_id": "AUTH-1003",
+   "actor": "submit_agent",
+   "action": "submission.sent",
+   "detail": {
+    "channel": "portal",
+    "kind": "request",
+    "idempotency_key": "AUTH-1003:57c8b773495910c7",
+    "url": "http://localhost:8000/portal/northwind/auth/NWH-B2B3DAEA"
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:41:59.501005+00:00"
+  },
+  {
+   "id": 99,
+   "case_id": "AUTH-1003",
+   "actor": "payer",
+   "action": "payer.responded",
+   "detail": {
+    "channel": "portal",
+    "kind": "request",
+    "review_action": "A1",
+    "display": "Certified in total",
+    "reason": null,
+    "preAuthRef": "NWH-B2B3DAEA",
+    "agent_run_id": 33
+   },
+   "screenshot_ref": null,
+   "created_at": "2026-12-06T17:41:59.501005+00:00"
+  }
+ ],
+ "evidence_items": [
+  {
+   "id": 63,
+   "case_id": "AUTH-1003",
+   "label": "Ordered service",
+   "value": "72148 MRI lumbar spine without contrast",
+   "source_type": "fhir",
+   "source_ref": "hapi:ServiceRequest/1114813",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 64,
+   "case_id": "AUTH-1003",
+   "label": "Ordering provider",
+   "value": "Dr. Priya Raman",
+   "source_type": "fhir",
+   "source_ref": "hapi:ServiceRequest/1114813",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 65,
+   "case_id": "AUTH-1003",
+   "label": "Diagnosis",
+   "value": "M54.16 Radiculopathy, lumbar region",
+   "source_type": "fhir",
+   "source_ref": "hapi:Condition/1114812",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 66,
+   "case_id": "AUTH-1003",
+   "label": "Symptom duration",
+   "value": "Low back pain radiating to left leg below knee since mid-August 2026",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114814",
+   "quote": "low back pain radiating to the left leg below the knee since mid-August 2026",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 67,
+   "case_id": "AUTH-1003",
+   "label": "Medication",
+   "value": "Naproxen 500 mg BID",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114814",
+   "quote": "Started naproxen 500 mg BID.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 68,
+   "case_id": "AUTH-1003",
+   "label": "Conservative therapy",
+   "value": "Referred to physical therapy",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114814",
+   "quote": "Referred to physical therapy.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 69,
+   "case_id": "AUTH-1003",
+   "label": "Pain severity",
+   "value": "Pain 7/10, worse with sitting",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114815",
+   "quote": "Pain 7/10, worse with sitting.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 70,
+   "case_id": "AUTH-1003",
+   "label": "Conservative therapy",
+   "value": "Completed 4 weeks of physical therapy with no lasting relief",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114815",
+   "quote": "Completed 4 weeks of physical therapy so far with no lasting relief.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 71,
+   "case_id": "AUTH-1003",
+   "label": "Exam finding",
+   "value": "Straight leg raise positive on left at 40 degrees",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114815",
+   "quote": "straight leg raise positive on the left at 40 degrees.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 72,
+   "case_id": "AUTH-1003",
+   "label": "Exam finding",
+   "value": "EHL weakness 4/5 on the left",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114815",
+   "quote": "EHL weakness 4/5 on the left.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 73,
+   "case_id": "AUTH-1003",
+   "label": "Exam finding",
+   "value": "Reflexes symmetric",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114815",
+   "quote": "Reflexes symmetric.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 74,
+   "case_id": "AUTH-1003",
+   "label": "Red flags",
+   "value": "No saddle anesthesia",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114815",
+   "quote": "No saddle anesthesia.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 75,
+   "case_id": "AUTH-1003",
+   "label": "Plan",
+   "value": "MRI lumbar spine without contrast",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114815",
+   "quote": "MRI lumbar spine without contrast.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 76,
+   "case_id": "AUTH-1007",
+   "label": "Ordered service",
+   "value": "62323 Lumbar epidural steroid injection with imaging guidance",
+   "source_type": "fhir",
+   "source_ref": "hapi:ServiceRequest/1114835",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:02.040217+00:00"
+  },
+  {
+   "id": 77,
+   "case_id": "AUTH-1007",
+   "label": "Ordering provider",
+   "value": "Dr. Omar Siddiqui",
+   "source_type": "fhir",
+   "source_ref": "hapi:ServiceRequest/1114835",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:02.040217+00:00"
+  },
+  {
+   "id": 78,
+   "case_id": "AUTH-1007",
+   "label": "Diagnosis",
+   "value": "M54.16 Radiculopathy, lumbar region",
+   "source_type": "fhir",
+   "source_ref": "hapi:Condition/1114834",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:02.040217+00:00"
+  },
+  {
+   "id": 79,
+   "case_id": "AUTH-1007",
+   "label": "Imaging",
+   "value": "MRI shows L4-5 disc protrusion contacting the L5 root",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114836",
+   "quote": "MRI shows L4-5 disc protrusion contacting the L5 root.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:02.040217+00:00"
+  },
+  {
+   "id": 80,
+   "case_id": "AUTH-1007",
+   "label": "Plan",
+   "value": "Left L4-5 transforaminal epidural steroid injection planned",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114836",
+   "quote": "Plan: left L4-5 transforaminal epidural steroid injection.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:02.040217+00:00"
+  },
+  {
+   "id": 81,
+   "case_id": "AUTH-1004",
+   "label": "Ordered service",
+   "value": "74160 CT abdomen with contrast",
+   "source_type": "fhir",
+   "source_ref": "hapi:ServiceRequest/1114819",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 82,
+   "case_id": "AUTH-1004",
+   "label": "Ordering provider",
+   "value": "Dr. Alan Brooks",
+   "source_type": "fhir",
+   "source_ref": "hapi:ServiceRequest/1114819",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 83,
+   "case_id": "AUTH-1004",
+   "label": "Diagnosis",
+   "value": "R10.31 Right lower quadrant pain",
+   "source_type": "fhir",
+   "source_ref": "hapi:Condition/1114818",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 84,
+   "case_id": "AUTH-1004",
+   "label": "Symptom duration",
+   "value": "Right lower quadrant pain for 3 weeks",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114820",
+   "quote": "right lower quadrant pain for 3 weeks",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 85,
+   "case_id": "AUTH-1004",
+   "label": "Red flags",
+   "value": "Intermittent fever and weight loss of 4 kg",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114820",
+   "quote": "intermittent fever, weight loss of 4 kg",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 86,
+   "case_id": "AUTH-1004",
+   "label": "Imaging",
+   "value": "Ultrasound on 2026-11-20 was nondiagnostic",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114820",
+   "quote": "Ultrasound 2026-11-20 nondiagnostic.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 87,
+   "case_id": "AUTH-1004",
+   "label": "Plan",
+   "value": "CT abdomen with contrast",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114820",
+   "quote": "Plan: CT abdomen with contrast.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 88,
+   "case_id": "AUTH-1005",
+   "label": "Ordered service",
+   "value": "97110 Physical therapy, therapeutic exercise, 12 visits",
+   "source_type": "fhir",
+   "source_ref": "hapi:ServiceRequest/1114824",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:06.255765+00:00"
+  },
+  {
+   "id": 89,
+   "case_id": "AUTH-1005",
+   "label": "Ordering provider",
+   "value": "Dr. Priya Raman",
+   "source_type": "fhir",
+   "source_ref": "hapi:ServiceRequest/1114824",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:06.255765+00:00"
+  },
+  {
+   "id": 90,
+   "case_id": "AUTH-1005",
+   "label": "Diagnosis",
+   "value": "M54.50 Low back pain, unspecified",
+   "source_type": "fhir",
+   "source_ref": "hapi:Condition/1114823",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:06.255765+00:00"
+  },
+  {
+   "id": 91,
+   "case_id": "AUTH-1005",
+   "label": "Symptom duration",
+   "value": "Low back pain duration 5 weeks",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114825",
+   "quote": "mechanical low back pain for 5 weeks",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:06.255765+00:00"
+  },
+  {
+   "id": 92,
+   "case_id": "AUTH-1005",
+   "label": "Red flags",
+   "value": "No red flags",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114825",
+   "quote": "No red flags",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:06.255765+00:00"
+  },
+  {
+   "id": 93,
+   "case_id": "AUTH-1005",
+   "label": "Plan",
+   "value": "Refer to physical therapy for 12 visits",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114825",
+   "quote": "Refer to physical therapy, 12 visits.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:06.255765+00:00"
+  },
+  {
+   "id": 94,
+   "case_id": "AUTH-1006",
+   "label": "Ordered service",
+   "value": "73721 MRI knee without contrast",
+   "source_type": "fhir",
+   "source_ref": "hapi:ServiceRequest/1114829",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 95,
+   "case_id": "AUTH-1006",
+   "label": "Ordering provider",
+   "value": "Dr. Lena Ford",
+   "source_type": "fhir",
+   "source_ref": "hapi:ServiceRequest/1114829",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 96,
+   "case_id": "AUTH-1006",
+   "label": "Diagnosis",
+   "value": "M23.211 Derangement of anterior horn of medial meniscus, right knee",
+   "source_type": "fhir",
+   "source_ref": "hapi:Condition/1114828",
+   "quote": null,
+   "confidence": "1.000",
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 97,
+   "case_id": "AUTH-1006",
+   "label": "Imaging",
+   "value": "X-ray right knee, weight-bearing, 3 views performed.",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114831",
+   "quote": "X-ray right knee, weight-bearing, 3 views",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 98,
+   "case_id": "AUTH-1006",
+   "label": "Imaging",
+   "value": "Mild medial joint space narrowing.",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114831",
+   "quote": "mild medial joint space narrowing",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 99,
+   "case_id": "AUTH-1006",
+   "label": "Imaging",
+   "value": "No fracture.",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114831",
+   "quote": "No fracture.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 100,
+   "case_id": "AUTH-1006",
+   "label": "Symptom duration",
+   "value": "Right knee pain and locking for 8 weeks after twisting injury",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114830",
+   "quote": "right knee pain and locking after a twisting injury 8 weeks ago.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 101,
+   "case_id": "AUTH-1006",
+   "label": "Exam finding",
+   "value": "Positive McMurray test.",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114830",
+   "quote": "Positive McMurray test.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 102,
+   "case_id": "AUTH-1006",
+   "label": "Conservative therapy",
+   "value": "Failed 6 weeks of home exercise and NSAIDs.",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114830",
+   "quote": "Failed 6 weeks of home exercise and NSAIDs.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 103,
+   "case_id": "AUTH-1006",
+   "label": "Medication",
+   "value": "NSAIDs failed over 6 weeks.",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114830",
+   "quote": "Failed 6 weeks of home exercise and NSAIDs.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 104,
+   "case_id": "AUTH-1006",
+   "label": "Plan",
+   "value": "MRI right knee.",
+   "source_type": "document",
+   "source_ref": "hapi:DocumentReference/1114830",
+   "quote": "Plan: MRI right knee.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 105,
+   "case_id": "AUTH-1007",
+   "label": "Conservative therapy",
+   "value": "Physical therapy for lumbar radicular pain, 8 weeks, 14 visits.",
+   "source_type": "document",
+   "source_ref": "upload:CaseDocument/1",
+   "quote": "attended physical therapy for lumbar radicular pain from 2026-09-04 to 2026-10-30, 8 weeks, 14 visits.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T17:23:11.913838+00:00"
+  },
+  {
+   "id": 106,
+   "case_id": "AUTH-1007",
+   "label": "Conservative therapy",
+   "value": "Core stabilization, nerve glides, home exercise program.",
+   "source_type": "document",
+   "source_ref": "upload:CaseDocument/1",
+   "quote": "Program: core stabilization, nerve glides, home exercise.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T17:23:11.913838+00:00"
+  },
+  {
+   "id": 107,
+   "case_id": "AUTH-1007",
+   "label": "Medication",
+   "value": "Gabapentin 300 mg nightly for 6 weeks.",
+   "source_type": "document",
+   "source_ref": "upload:CaseDocument/1",
+   "quote": "Also took gabapentin 300 mg nightly for 6 weeks.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T17:23:11.913838+00:00"
+  },
+  {
+   "id": 108,
+   "case_id": "AUTH-1007",
+   "label": "Conservative therapy",
+   "value": "No lasting relief of left leg pain.",
+   "source_type": "document",
+   "source_ref": "upload:CaseDocument/1",
+   "quote": "Outcome: no lasting relief of left leg pain.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T17:23:11.913838+00:00"
+  },
+  {
+   "id": 109,
+   "case_id": "AUTH-1007",
+   "label": "Pain severity",
+   "value": "Pain 6/10 at discharge.",
+   "source_type": "document",
+   "source_ref": "upload:CaseDocument/1",
+   "quote": "Pain 6/10 at discharge.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T17:23:11.913838+00:00"
+  },
+  {
+   "id": 110,
+   "case_id": "AUTH-1003",
+   "label": "Conservative therapy",
+   "value": "Completed 6 weeks of physical therapy with home exercise program",
+   "source_type": "document",
+   "source_ref": "upload:CaseDocument/2",
+   "quote": "Completed physical therapy weeks 5 and 6; total 6 weeks of physical therapy since 2026-09-04 with home exercise program.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T17:24:09.493280+00:00"
+  },
+  {
+   "id": 111,
+   "case_id": "AUTH-1003",
+   "label": "Medication",
+   "value": "Continues naproxen",
+   "source_type": "document",
+   "source_ref": "upload:CaseDocument/2",
+   "quote": "Continues naproxen.",
+   "confidence": "0.900",
+   "created_at": "2026-12-06T17:24:09.493280+00:00"
+  }
+ ],
+ "requirements": [
+  {
+   "id": 1,
+   "case_id": "AUTH-1004",
+   "policy_id": "LKS-IMG-031",
+   "text": "Abdominal pain for 2 weeks or more, or with fever or weight loss, is documented.",
+   "result": "met",
+   "evidence_ids": [
+    84,
+    85
+   ],
+   "criterion_id": "pain_features",
+   "rationale": "Right lower quadrant pain for 3 weeks with intermittent fever and weight loss is documented.",
+   "created_at": "2026-12-06T17:04:05.948552+00:00"
+  },
+  {
+   "id": 2,
+   "case_id": "AUTH-1004",
+   "policy_id": "LKS-IMG-031",
+   "text": "Prior imaging or lab work was done and did not give a diagnosis.",
+   "result": "met",
+   "evidence_ids": [
+    86
+   ],
+   "criterion_id": "prior_workup",
+   "rationale": "Ultrasound was done and nondiagnostic, constituting prior imaging that did not give a diagnosis.",
+   "created_at": "2026-12-06T17:04:05.948552+00:00"
+  },
+  {
+   "id": 7,
+   "case_id": "AUTH-1005",
+   "policy_id": "NWH-PT-022",
+   "text": "The diagnosis supports physical therapy (musculoskeletal pain or dysfunction).",
+   "result": "met",
+   "evidence_ids": [
+    90
+   ],
+   "criterion_id": "diagnosis",
+   "rationale": "The diagnosis M54.50 low back pain, unspecified is musculoskeletal pain that supports physical therapy.",
+   "created_at": "2026-12-06T17:05:14.785066+00:00"
+  },
+  {
+   "id": 8,
+   "case_id": "AUTH-1005",
+   "policy_id": "NWH-PT-022",
+   "text": "A physical therapy initial evaluation with measurable functional goals is in the record.",
+   "result": "unknown",
+   "evidence_ids": [],
+   "criterion_id": "pt_evaluation",
+   "rationale": "The evidence does not mention a physical therapy initial evaluation or measurable functional goals.",
+   "created_at": "2026-12-06T17:05:14.785066+00:00"
+  },
+  {
+   "id": 9,
+   "case_id": "AUTH-1005",
+   "policy_id": "NWH-PT-022",
+   "text": "The request is for 12 visits or fewer.",
+   "result": "met",
+   "evidence_ids": [
+    88,
+    93
+   ],
+   "criterion_id": "visits_12",
+   "rationale": "The ordered service and plan both specify 12 physical therapy visits, which is 12 or fewer.",
+   "created_at": "2026-12-06T17:05:14.785066+00:00"
+  },
+  {
+   "id": 10,
+   "case_id": "AUTH-1006",
+   "policy_id": "SCH-MSK-009",
+   "text": "Mechanical symptoms (locking, catching) or a positive meniscal test (for example McMurray) are documented.",
+   "result": "met",
+   "evidence_ids": [
+    100,
+    101
+   ],
+   "criterion_id": "mechanical",
+   "rationale": "Locking for 8 weeks and a positive McMurray test are documented.",
+   "created_at": "2026-12-06T17:05:30.022487+00:00"
+  },
+  {
+   "id": 11,
+   "case_id": "AUTH-1006",
+   "policy_id": "SCH-MSK-009",
+   "text": "At least 6 weeks of conservative therapy (exercise, NSAIDs) were completed without relief.",
+   "result": "met",
+   "evidence_ids": [
+    102,
+    103
+   ],
+   "criterion_id": "conservative_6w",
+   "rationale": "The patient failed 6 weeks of home exercise and NSAIDs.",
+   "created_at": "2026-12-06T17:05:30.022487+00:00"
+  },
+  {
+   "id": 12,
+   "case_id": "AUTH-1006",
+   "policy_id": "SCH-MSK-009",
+   "text": "A weight-bearing X-ray of the knee was done.",
+   "result": "met",
+   "evidence_ids": [
+    97
+   ],
+   "criterion_id": "xray",
+   "rationale": "A weight-bearing X-ray of the right knee was performed.",
+   "created_at": "2026-12-06T17:05:30.022487+00:00"
+  },
+  {
+   "id": 13,
+   "case_id": "AUTH-1007",
+   "policy_id": "LKS-PAIN-012",
+   "text": "Radicular pain is documented (pain radiating along a nerve root distribution).",
+   "result": "met",
+   "evidence_ids": [
+    78
+   ],
+   "criterion_id": "radicular_pain",
+   "rationale": "Diagnosis of M54.16 radiculopathy, lumbar region documents radicular pain.",
+   "created_at": "2026-12-06T17:05:46.238752+00:00"
+  },
+  {
+   "id": 14,
+   "case_id": "AUTH-1007",
+   "policy_id": "LKS-PAIN-012",
+   "text": "Imaging shows a finding that contacts or compresses the affected nerve root.",
+   "result": "met",
+   "evidence_ids": [
+    79
+   ],
+   "criterion_id": "imaging_root",
+   "rationale": "MRI shows L4-5 disc protrusion contacting the L5 root.",
+   "created_at": "2026-12-06T17:05:46.238752+00:00"
+  },
+  {
+   "id": 15,
+   "case_id": "AUTH-1007",
+   "policy_id": "LKS-PAIN-012",
+   "text": "The planned injection level and approach are specified.",
+   "result": "met",
+   "evidence_ids": [
+    80
+   ],
+   "criterion_id": "level_specified",
+   "rationale": "Plan specifies left L4-5 transforaminal epidural steroid injection.",
+   "created_at": "2026-12-06T17:05:46.238752+00:00"
+  },
+  {
+   "id": 16,
+   "case_id": "AUTH-1003",
+   "policy_id": "NWH-IMG-014",
+   "text": "Low back pain with radiculopathy or a neurological deficit is documented.",
+   "result": "met",
+   "evidence_ids": [
+    65,
+    66,
+    71,
+    72
+   ],
+   "criterion_id": "radiculopathy",
+   "rationale": "The diagnosis is lumbar radiculopathy and the record documents radiating leg pain with left positive straight leg raise and EHL weakness.",
+   "created_at": "2026-12-06T17:25:17.735991+00:00"
+  },
+  {
+   "id": 17,
+   "case_id": "AUTH-1003",
+   "policy_id": "NWH-IMG-014",
+   "text": "At least 6 weeks of conservative therapy (physical therapy, medication) were completed without relief.",
+   "result": "met",
+   "evidence_ids": [
+    70,
+    110,
+    111
+   ],
+   "criterion_id": "conservative_6w",
+   "rationale": "The evidence shows completion of 6 weeks of physical therapy with no lasting relief documented and continued naproxen.",
+   "created_at": "2026-12-06T17:25:17.735991+00:00"
+  },
+  {
+   "id": 18,
+   "case_id": "AUTH-1003",
+   "policy_id": "NWH-IMG-014",
+   "text": "A neurological examination is documented (strength, reflexes, or straight leg raise).",
+   "result": "met",
+   "evidence_ids": [
+    71,
+    72,
+    73
+   ],
+   "criterion_id": "neuro_exam",
+   "rationale": "Neurological examination findings include positive straight leg raise, EHL weakness, and symmetric reflexes.",
+   "created_at": "2026-12-06T17:25:17.735991+00:00"
+  },
+  {
+   "id": 19,
+   "case_id": "AUTH-1003",
+   "policy_id": "NWH-IMG-014",
+   "text": "Red flags were assessed (for example saddle anesthesia, bowel or bladder symptoms).",
+   "result": "met",
+   "evidence_ids": [
+    74
+   ],
+   "criterion_id": "red_flags",
+   "rationale": "Red flag assessment is documented with no saddle anesthesia.",
+   "created_at": "2026-12-06T17:25:17.735991+00:00"
+  }
+ ],
+ "tasks": [
+  {
+   "id": 1,
+   "case_id": "AUTH-1003",
+   "kind": "documentation_gap",
+   "title": "Find documentation: At least 6 weeks of conservative therapy (physical therapy, medication) were completed without relief.",
+   "owner": "clinic",
+   "status": "done",
+   "due_at": null,
+   "created_at": "2026-12-06T17:05:02.552086+00:00"
+  },
+  {
+   "id": 2,
+   "case_id": "AUTH-1005",
+   "kind": "documentation_gap",
+   "title": "Find documentation: A physical therapy initial evaluation with measurable functional goals is in the record.",
+   "owner": "clinic",
+   "status": "open",
+   "due_at": null,
+   "created_at": "2026-12-06T17:05:14.785066+00:00"
+  },
+  {
+   "id": 3,
+   "case_id": "AUTH-1007",
+   "kind": "payer_records",
+   "title": "Get records for payer: Conservative therapy duration not documented",
+   "owner": "clinic",
+   "status": "done",
+   "due_at": null,
+   "created_at": "2026-12-06T17:22:35.736669+00:00"
+  }
+ ],
+ "reviews": [
+  {
+   "id": 3,
+   "case_id": "AUTH-1001",
+   "gate": "coverage_unknown",
+   "decision": "pending",
+   "reviewer": null,
+   "comment": "Payer unknown: no Coverage on the order",
+   "decided_at": null,
+   "created_at": "2026-12-06T16:06:23.386530+00:00"
+  },
+  {
+   "id": 4,
+   "case_id": "AUTH-1002",
+   "gate": "coverage_unknown",
+   "decision": "pending",
+   "reviewer": null,
+   "comment": "Payer unknown: no Coverage on the order",
+   "decided_at": null,
+   "created_at": "2026-12-06T16:06:26.601670+00:00"
+  },
+  {
+   "id": 5,
+   "case_id": "AUTH-1004",
+   "gate": "submit",
+   "decision": "approved",
+   "reviewer": "Sara Khan",
+   "comment": "Checked criteria and letter.",
+   "decided_at": "2026-12-06T17:15:21.101097+00:00",
+   "created_at": "2026-12-06T17:11:35.691052+00:00"
+  },
+  {
+   "id": 6,
+   "case_id": "AUTH-1006",
+   "gate": "submit",
+   "decision": "approved",
+   "reviewer": "Sara Khan",
+   "comment": "Checked criteria and letter.",
+   "decided_at": "2026-12-06T17:15:24.586775+00:00",
+   "created_at": "2026-12-06T17:14:59.261108+00:00"
+  },
+  {
+   "id": 7,
+   "case_id": "AUTH-1007",
+   "gate": "submit",
+   "decision": "approved",
+   "reviewer": "Sara Khan",
+   "comment": "Checked criteria and letter.",
+   "decided_at": "2026-12-06T17:15:28.570293+00:00",
+   "created_at": "2026-12-06T17:15:17.862514+00:00"
+  },
+  {
+   "id": 8,
+   "case_id": "AUTH-1006",
+   "gate": "info_reply",
+   "decision": "approved",
+   "reviewer": "Sara Khan",
+   "comment": "X-ray report attached.",
+   "decided_at": "2026-12-06T17:22:45.347370+00:00",
+   "created_at": "2026-12-06T17:22:25.935636+00:00"
+  },
+  {
+   "id": 9,
+   "case_id": "AUTH-1007",
+   "gate": "appeal",
+   "decision": "approved",
+   "reviewer": "Sara Khan",
+   "comment": "Appeal with outside PT summary.",
+   "decided_at": "2026-12-06T17:23:46.304615+00:00",
+   "created_at": "2026-12-06T17:23:37.739238+00:00"
+  },
+  {
+   "id": 10,
+   "case_id": "AUTH-1003",
+   "gate": "submit",
+   "decision": "approved",
+   "reviewer": "Sara Khan",
+   "comment": "Criteria met. Submit on the Northwind portal.",
+   "decided_at": "2026-12-06T17:41:40.995935+00:00",
+   "created_at": "2026-12-06T17:25:44.810563+00:00"
+  }
+ ],
+ "submissions": [
+  {
+   "id": 1,
+   "case_id": "AUTH-1004",
+   "channel": "pas",
+   "idempotency_key": "AUTH-1004:a78e343c6c931863",
+   "external_id": "PA-8F9C57C3FB",
+   "payload_hash": "a78e343c6c931863a752c624ab69b61cfa6b5313e2ab0f2de8468ee94eae434e",
+   "status": "accepted",
+   "receipt_ref": "resp-claim-AUTH-1004",
+   "created_at": "2026-12-06T17:15:34.857777+00:00"
+  },
+  {
+   "id": 2,
+   "case_id": "AUTH-1006",
+   "channel": "pas",
+   "idempotency_key": "AUTH-1006:87f091feaf7cdb8d",
+   "external_id": "PA-D9B28FE213",
+   "payload_hash": "87f091feaf7cdb8d79493f25d12dbb848f26653df4e7ff8345089cf4f7433be1",
+   "status": "accepted",
+   "receipt_ref": "resp-claim-AUTH-1006",
+   "created_at": "2026-12-06T17:15:42.287103+00:00"
+  },
+  {
+   "id": 3,
+   "case_id": "AUTH-1007",
+   "channel": "pas",
+   "idempotency_key": "AUTH-1007:209b6bb2967c11b6",
+   "external_id": "PA-6028F852C9",
+   "payload_hash": "209b6bb2967c11b6d31ae71f8d471e252e162813b17a40c5e5068e6cc7f7a6e5",
+   "status": "accepted",
+   "receipt_ref": "resp-claim-AUTH-1007",
+   "created_at": "2026-12-06T17:15:50.358446+00:00"
+  },
+  {
+   "id": 4,
+   "case_id": "AUTH-1006",
+   "channel": "pas",
+   "idempotency_key": "AUTH-1006:37d8450d28687983",
+   "external_id": "PA-D9B28FE213",
+   "payload_hash": "37d8450d286879831d901f3785d0c0c065ca9917ab1056254f485aabea87056b",
+   "status": "accepted",
+   "receipt_ref": "resp-PA-D9B28FE213-info_reply",
+   "created_at": "2026-12-06T17:22:52.420344+00:00"
+  },
+  {
+   "id": 5,
+   "case_id": "AUTH-1007",
+   "channel": "pas",
+   "idempotency_key": "AUTH-1007:51dc52d111cba614",
+   "external_id": "PA-6028F852C9",
+   "payload_hash": "51dc52d111cba614a936730e3bfe71dba071420fa8890b2cd112f4cd31f0c3c2",
+   "status": "accepted",
+   "receipt_ref": "resp-PA-6028F852C9-appeal",
+   "created_at": "2026-12-06T17:23:52.401926+00:00"
+  },
+  {
+   "id": 6,
+   "case_id": "AUTH-1003",
+   "channel": "portal",
+   "idempotency_key": "AUTH-1003:57c8b773495910c7",
+   "external_id": "NWH-B2B3DAEA",
+   "payload_hash": "57c8b773495910c7c1292394b6faeb7bcb11c014270c6b4a5a68deb135bde442",
+   "status": "accepted",
+   "receipt_ref": "portal:NWH-B2B3DAEA",
+   "created_at": "2026-12-06T17:41:48.841697+00:00"
+  }
+ ],
+ "payer_responses": [
+  {
+   "id": 1,
+   "submission_id": 1,
+   "status": "Certified in total",
+   "review_action_code": "A1",
+   "reason": null,
+   "raw_ref": "ClaimResponse/resp-claim-AUTH-1004",
+   "created_at": "2026-12-06T17:15:36.480910+00:00"
+  },
+  {
+   "id": 2,
+   "submission_id": 2,
+   "status": "Pended",
+   "review_action_code": "A4",
+   "reason": "Additional information requested: weight-bearing X-ray report",
+   "raw_ref": "ClaimResponse/resp-claim-AUTH-1006",
+   "created_at": "2026-12-06T17:15:44.315188+00:00"
+  },
+  {
+   "id": 3,
+   "submission_id": 3,
+   "status": "Not certified",
+   "review_action_code": "A3",
+   "reason": "Conservative therapy duration not documented",
+   "raw_ref": "ClaimResponse/resp-claim-AUTH-1007",
+   "created_at": "2026-12-06T17:15:52.978393+00:00"
+  },
+  {
+   "id": 4,
+   "submission_id": 4,
+   "status": "Certified in total",
+   "review_action_code": "A1",
+   "reason": null,
+   "raw_ref": "ClaimResponse/resp-PA-D9B28FE213-info_reply",
+   "created_at": "2026-12-06T17:22:54.900533+00:00"
+  },
+  {
+   "id": 5,
+   "submission_id": 5,
+   "status": "Certified in total",
+   "review_action_code": "A1",
+   "reason": "Appeal overturned",
+   "raw_ref": "ClaimResponse/resp-PA-6028F852C9-appeal",
+   "created_at": "2026-12-06T17:23:54.491916+00:00"
+  },
+  {
+   "id": 6,
+   "submission_id": 6,
+   "status": "Certified in total",
+   "review_action_code": "A1",
+   "reason": null,
+   "raw_ref": "portal:NWH-B2B3DAEA",
+   "created_at": "2026-12-06T17:41:59.501005+00:00"
+  }
+ ],
+ "browser_sessions": [
+  {
+   "id": 1,
+   "case_id": "AUTH-1003",
+   "portal": "northwind",
+   "status": "done",
+   "steps": [
+    {
+     "n": 1,
+     "action": "open",
+     "target": "Provider sign in",
+     "value": null,
+     "url": "http://localhost:8000/portal/northwind/login",
+     "screenshot": "/api/screenshots/1/01.png"
+    },
+    {
+     "n": 2,
+     "action": "type",
+     "target": "User ID",
+     "value": "riverside.staff",
+     "url": "http://localhost:8000/portal/northwind/login",
+     "screenshot": "/api/screenshots/1/02.png"
+    },
+    {
+     "n": 3,
+     "action": "type",
+     "target": "Password",
+     "value": "••••••",
+     "url": "http://localhost:8000/portal/northwind/login",
+     "screenshot": "/api/screenshots/1/03.png"
+    },
+    {
+     "n": 4,
+     "action": "click",
+     "target": "Sign in",
+     "value": null,
+     "url": "http://localhost:8000/portal/northwind/login",
+     "screenshot": "/api/screenshots/1/04.png"
+    },
+    {
+     "n": 5,
+     "action": "click",
+     "target": "New prior authorization",
+     "value": null,
+     "url": "http://localhost:8000/portal/northwind/",
+     "screenshot": "/api/screenshots/1/05.png"
+    },
+    {
+     "n": 6,
+     "action": "type",
+     "target": "Member ID",
+     "value": "HUMANA123",
+     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "screenshot": "/api/screenshots/1/06.png"
+    },
+    {
+     "n": 7,
+     "action": "type",
+     "target": "Patient date of birth",
+     "value": "1987-09-12",
+     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "screenshot": "/api/screenshots/1/07.png"
+    },
+    {
+     "n": 8,
+     "action": "type",
+     "target": "Patient name",
+     "value": "Maria Alvarez",
+     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "screenshot": "/api/screenshots/1/08.png"
+    },
+    {
+     "n": 9,
+     "action": "type",
+     "target": "Procedure code (CPT)",
+     "value": "72148",
+     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "screenshot": "/api/screenshots/1/09.png"
+    },
+    {
+     "n": 10,
+     "action": "type",
+     "target": "Diagnosis code (ICD-10)",
+     "value": "M54.16",
+     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "screenshot": "/api/screenshots/1/10.png"
+    },
+    {
+     "n": 11,
+     "action": "type",
+     "target": "Ordering provider NPI",
+     "value": "1999999984",
+     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "screenshot": "/api/screenshots/1/11.png"
+    },
+    {
+     "n": 12,
+     "action": "type",
+     "target": "Clinical summary",
+     "value": "To the utilization review team at Northwind Health PPO Gold:\n\nI am requesting prior authorization for an MRI of the lumb",
+     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "screenshot": "/api/screenshots/1/12.png"
+    },
+    {
+     "n": 13,
+     "action": "click",
+     "target": "Submit request",
+     "value": null,
+     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "screenshot": "/api/screenshots/1/13.png"
+    },
+    {
+     "n": 14,
+     "action": "read",
+     "target": "Decision",
+     "value": "NWH-B2B3DAEA · Certified in total",
+     "url": "http://localhost:8000/portal/northwind/auth/NWH-B2B3DAEA",
+     "screenshot": "/api/screenshots/1/14.png"
+    }
+   ],
+   "created_at": "2026-12-06T17:41:50.214983+00:00"
+  }
+ ],
+ "agent_runs": [
+  {
+   "id": 8,
+   "case_id": "AUTH-1003",
+   "node": "evidence",
+   "model_role": "extract",
+   "model": "deepseek-v4.1-flash",
+   "tokens_in": 471,
+   "tokens_out": 1404,
+   "cost": "0.001672",
+   "latency_ms": 9031,
+   "started_at": "2026-12-06T16:06:49.970893+00:00",
+   "ended_at": "2026-12-06T16:06:59.002395+00:00"
+  },
+  {
+   "id": 9,
+   "case_id": "AUTH-1007",
+   "node": "evidence",
+   "model_role": "extract",
+   "model": "deepseek-v4.1-flash",
+   "tokens_in": 220,
+   "tokens_out": 410,
+   "cost": "0.000510",
+   "latency_ms": 8072,
+   "started_at": "2026-12-06T16:06:52.043678+00:00",
+   "ended_at": "2026-12-06T16:07:00.116635+00:00"
+  },
+  {
+   "id": 10,
+   "case_id": "AUTH-1004",
+   "node": "evidence",
+   "model_role": "extract",
+   "model": "deepseek-v4.1-flash",
+   "tokens_in": 219,
+   "tokens_out": 542,
+   "cost": "0.000655",
+   "latency_ms": 8740,
+   "started_at": "2026-12-06T16:06:51.641664+00:00",
+   "ended_at": "2026-12-06T16:07:00.381957+00:00"
+  },
+  {
+   "id": 11,
+   "case_id": "AUTH-1005",
+   "node": "evidence",
+   "model_role": "extract",
+   "model": "deepseek-v4.1-flash",
+   "tokens_in": 203,
+   "tokens_out": 724,
+   "cost": "0.000851",
+   "latency_ms": 12333,
+   "started_at": "2026-12-06T16:06:52.000891+00:00",
+   "ended_at": "2026-12-06T16:07:04.334052+00:00"
+  },
+  {
+   "id": 12,
+   "case_id": "AUTH-1006",
+   "node": "evidence",
+   "model_role": "extract",
+   "model": "deepseek-v4.1-flash",
+   "tokens_in": 417,
+   "tokens_out": 2899,
+   "cost": "0.003301",
+   "latency_ms": 24856,
+   "started_at": "2026-12-06T16:06:51.957713+00:00",
+   "ended_at": "2026-12-06T16:07:16.814529+00:00"
+  },
+  {
+   "id": 13,
+   "case_id": "AUTH-1004",
+   "node": "policy_match",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 708,
+   "tokens_out": 205,
+   "cost": "0.000838",
+   "latency_ms": 4455,
+   "started_at": "2026-12-06T17:03:59.033164+00:00",
+   "ended_at": "2026-12-06T17:04:04.196503+00:00"
+  },
+  {
+   "id": 14,
+   "case_id": "AUTH-1003",
+   "node": "policy_match",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 1009,
+   "tokens_out": 1013,
+   "cost": "0.002773",
+   "latency_ms": 12378,
+   "started_at": "2026-12-06T17:04:47.638838+00:00",
+   "ended_at": "2026-12-06T17:05:00.855638+00:00"
+  },
+  {
+   "id": 15,
+   "case_id": "AUTH-1005",
+   "node": "policy_match",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 670,
+   "tokens_out": 331,
+   "cost": "0.001093",
+   "latency_ms": 5356,
+   "started_at": "2026-12-06T17:05:06.947730+00:00",
+   "ended_at": "2026-12-06T17:05:12.983684+00:00"
+  },
+  {
+   "id": 16,
+   "case_id": "AUTH-1006",
+   "node": "policy_match",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 881,
+   "tokens_out": 266,
+   "cost": "0.001067",
+   "latency_ms": 4693,
+   "started_at": "2026-12-06T17:05:22.877939+00:00",
+   "ended_at": "2026-12-06T17:05:28.286013+00:00"
+  },
+  {
+   "id": 17,
+   "case_id": "AUTH-1007",
+   "node": "policy_match",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 671,
+   "tokens_out": 1489,
+   "cost": "0.003630",
+   "latency_ms": 20832,
+   "started_at": "2026-12-06T17:05:22.884842+00:00",
+   "ended_at": "2026-12-06T17:05:44.458501+00:00"
+  },
+  {
+   "id": 18,
+   "case_id": "AUTH-1004",
+   "node": "prepare",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 347,
+   "tokens_out": 1445,
+   "cost": "0.003355",
+   "latency_ms": 19236,
+   "started_at": "2026-12-06T17:11:14.697395+00:00",
+   "ended_at": "2026-12-06T17:11:33.934324+00:00"
+  },
+  {
+   "id": 19,
+   "case_id": "AUTH-1006",
+   "node": "prepare",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 426,
+   "tokens_out": 2538,
+   "cost": "0.005793",
+   "latency_ms": 31683,
+   "started_at": "2026-12-06T17:14:25.835122+00:00",
+   "ended_at": "2026-12-06T17:14:57.518421+00:00"
+  },
+  {
+   "id": 20,
+   "case_id": "AUTH-1007",
+   "node": "prepare",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 346,
+   "tokens_out": 748,
+   "cost": "0.001828",
+   "latency_ms": 12368,
+   "started_at": "2026-12-06T17:15:03.799976+00:00",
+   "ended_at": "2026-12-06T17:15:16.168215+00:00"
+  },
+  {
+   "id": 21,
+   "case_id": "AUTH-1004",
+   "node": "submit",
+   "model_role": null,
+   "model": null,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost": "0.000000",
+   "latency_ms": 51,
+   "started_at": "2026-12-06T17:15:33.996839+00:00",
+   "ended_at": "2026-12-06T17:15:35.043048+00:00"
+  },
+  {
+   "id": 22,
+   "case_id": "AUTH-1006",
+   "node": "submit",
+   "model_role": null,
+   "model": null,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost": "0.000000",
+   "latency_ms": 64,
+   "started_at": "2026-12-06T17:15:41.383384+00:00",
+   "ended_at": "2026-12-06T17:15:43.119789+00:00"
+  },
+  {
+   "id": 23,
+   "case_id": "AUTH-1007",
+   "node": "submit",
+   "model_role": null,
+   "model": null,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost": "0.000000",
+   "latency_ms": 51,
+   "started_at": "2026-12-06T17:15:50.473120+00:00",
+   "ended_at": "2026-12-06T17:15:51.834289+00:00"
+  },
+  {
+   "id": 24,
+   "case_id": "AUTH-1006",
+   "node": "follow_up",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 818,
+   "tokens_out": 1403,
+   "cost": "0.003522",
+   "latency_ms": 17648,
+   "started_at": "2026-12-06T17:22:05.850010+00:00",
+   "ended_at": "2026-12-06T17:22:24.206567+00:00"
+  },
+  {
+   "id": 25,
+   "case_id": "AUTH-1007",
+   "node": "follow_up",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 616,
+   "tokens_out": 93,
+   "cost": "0.000542",
+   "latency_ms": 2799,
+   "started_at": "2026-12-06T17:22:30.494608+00:00",
+   "ended_at": "2026-12-06T17:22:34.027308+00:00"
+  },
+  {
+   "id": 26,
+   "case_id": "AUTH-1006",
+   "node": "submit",
+   "model_role": null,
+   "model": null,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost": "0.000000",
+   "latency_ms": 157,
+   "started_at": "2026-12-06T17:22:52.293544+00:00",
+   "ended_at": "2026-12-06T17:22:53.352151+00:00"
+  },
+  {
+   "id": 27,
+   "case_id": "AUTH-1007",
+   "node": "evidence",
+   "model_role": "extract",
+   "model": "deepseek-v4.1-flash",
+   "tokens_in": 283,
+   "tokens_out": 1114,
+   "cost": "0.001302",
+   "latency_ms": 11712,
+   "started_at": "2026-12-06T17:23:10.136345+00:00",
+   "ended_at": "2026-12-06T17:23:10.136345+00:00"
+  },
+  {
+   "id": 28,
+   "case_id": "AUTH-1007",
+   "node": "follow_up",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 860,
+   "tokens_out": 1671,
+   "cost": "0.004132",
+   "latency_ms": 19709,
+   "started_at": "2026-12-06T17:23:15.587446+00:00",
+   "ended_at": "2026-12-06T17:23:36.042124+00:00"
+  },
+  {
+   "id": 29,
+   "case_id": "AUTH-1007",
+   "node": "submit",
+   "model_role": null,
+   "model": null,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost": "0.000000",
+   "latency_ms": 66,
+   "started_at": "2026-12-06T17:23:51.976902+00:00",
+   "ended_at": "2026-12-06T17:23:53.121538+00:00"
+  },
+  {
+   "id": 30,
+   "case_id": "AUTH-1003",
+   "node": "evidence",
+   "model_role": "extract",
+   "model": "deepseek-v4.1-flash",
+   "tokens_in": 249,
+   "tokens_out": 845,
+   "cost": "0.000997",
+   "latency_ms": 9498,
+   "started_at": "2026-12-06T17:24:07.794358+00:00",
+   "ended_at": "2026-12-06T17:24:07.794358+00:00"
+  },
+  {
+   "id": 31,
+   "case_id": "AUTH-1003",
+   "node": "policy_match",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 1107,
+   "tokens_out": 4578,
+   "cost": "0.010635",
+   "latency_ms": 62040,
+   "started_at": "2026-12-06T17:24:13.257138+00:00",
+   "ended_at": "2026-12-06T17:25:15.958063+00:00"
+  },
+  {
+   "id": 32,
+   "case_id": "AUTH-1003",
+   "node": "prepare",
+   "model_role": "reasoning",
+   "model": "deepseek-v4-pro",
+   "tokens_in": 517,
+   "tokens_out": 1807,
+   "cost": "0.004242",
+   "latency_ms": 22361,
+   "started_at": "2026-12-06T17:25:20.677886+00:00",
+   "ended_at": "2026-12-06T17:25:43.039454+00:00"
+  },
+  {
+   "id": 33,
+   "case_id": "AUTH-1003",
+   "node": "submit",
+   "model_role": null,
+   "model": null,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost": "0.000000",
+   "latency_ms": 9287,
+   "started_at": "2026-12-06T17:41:47.777068+00:00",
+   "ended_at": "2026-12-06T17:41:57.980594+00:00"
+  }
+ ],
+ "tool_calls": [
+  {
+   "id": 32,
+   "agent_run_id": 8,
+   "tool": "fhir.read:ServiceRequest",
+   "input": {
+    "path": "ServiceRequest/1114813",
+    "params": {}
+   },
+   "output": {
+    "resource": "ServiceRequest/1114813"
+   },
+   "status": "ok",
+   "latency_ms": 528,
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 33,
+   "agent_run_id": 8,
+   "tool": "fhir.read:Condition",
+   "input": {
+    "path": "Condition",
+    "params": {
+     "patient": "1114810"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 152,
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 34,
+   "agent_run_id": 8,
+   "tool": "fhir.read:DocumentReference",
+   "input": {
+    "path": "DocumentReference",
+    "params": {
+     "patient": "1114810"
+    }
+   },
+   "output": {
+    "entries": 2
+   },
+   "status": "ok",
+   "latency_ms": 197,
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 35,
+   "agent_run_id": 8,
+   "tool": "llm.extract",
+   "input": {
+    "note": "hapi:DocumentReference/1114814",
+    "title": "Progress note"
+   },
+   "output": {
+    "kept": 3,
+    "dropped": 0,
+    "model": "deepseek-v4.1-flash",
+    "facts": [
+     {
+      "label": "Symptom duration",
+      "value": "Low back pain radiating to left leg below knee since mid-August 2026"
+     },
+     {
+      "label": "Medication",
+      "value": "Naproxen 500 mg BID"
+     },
+     {
+      "label": "Conservative therapy",
+      "value": "Referred to physical therapy"
+     }
+    ],
+    "reasoning": "We need extract clinical facts from note. Need JSON only. Labels allowed. Facts: Symptom duration: low back pain radiating to left leg below knee since mid-August 2026. Value short plain max 15 words. Quote exact. Pain severity? none. Exam finding? none. Conservative therapy: Started naproxen 500 mg BID? Medication label for naproxen. Referred to PT = Conservative therapy or Plan? It's a referral/plan; conservative therapy? \"Referred to physical therapy\" is conservative therapy. Also Plan. Need not duplicate? We can include Medication: naproxen 500 mg BID. Conservative therapy: referred to physical therapy. Symptom duration: since mid-August 2026. Need quote exact. \"38F with low back pain radiating to the left leg below the knee since mid-August 2026.\" For symptom duration value maybe \"Low back pain radiating to left leg below knee since mid-August 2026\" is 11 words? Count: Low1 back2 pain3 radiating4 to5 left6 leg7 below8 knee9 since10 mid-August11 2026(12). Good. Quote exact includes 38F? Could quote exact substring \"low back pain radiating to the left leg below the knee since mid-August 2026\" (exact from note, after 38F with). That works. Medication value \"naproxen 500 mg BID\" quote \"Started naproxen 500 mg BID.\" exact. Conservative therapy value \"Referred to physical therapy\" quote exact. Plan maybe same? We can include Plan: \"Referred to physical therapy.\" But conservative therapy already. The instruction label one of. Need facts only from note. Could include Plan for PT referral? It is both conservative therapy and plan. But duplicate maybe okay. Better include Conservative therapy and Medication. Symptom duration. No pain severity. Functional limitation? radiating below knee maybe not functional. Red flags? none. Imaging none. Exam finding none. Return JSON. Ensure exact quote word for word. Quote for symptom: \"low back pain radiating to the left leg below the knee since mid-August 2026\" exact? Note: \"38F with low back pain radiating to the left leg below the"
+   },
+   "status": "ok",
+   "latency_ms": 6963,
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 36,
+   "agent_run_id": 8,
+   "tool": "llm.extract",
+   "input": {
+    "note": "hapi:DocumentReference/1114815",
+    "title": "Orthopedic consult"
+   },
+   "output": {
+    "kept": 7,
+    "dropped": 0,
+    "model": "deepseek-v4.1-flash",
+    "facts": [
+     {
+      "label": "Pain severity",
+      "value": "Pain 7/10, worse with sitting"
+     },
+     {
+      "label": "Conservative therapy",
+      "value": "Completed 4 weeks of physical therapy with no lasting relief"
+     },
+     {
+      "label": "Exam finding",
+      "value": "Straight leg raise positive on left at 40 degrees"
+     },
+     {
+      "label": "Exam finding",
+      "value": "EHL weakness 4/5 on the left"
+     },
+     {
+      "label": "Exam finding",
+      "value": "Reflexes symmetric"
+     },
+     {
+      "label": "Red flags",
+      "value": "No saddle anesthesia"
+     },
+     {
+      "label": "Plan",
+      "value": "MRI lumbar spine without contrast"
+     }
+    ],
+    "reasoning": "We need answer JSON only facts. Need extract labels allowed. Need exact quotes. Need max 15 words value. Facts: Pain severity 7/10 worse sitting quote \"Pain 7/10, worse with sitting.\" Could also functional? Symptom duration? Completed 4 weeks PT = Conservative therapy. Exam finding SLR positive left at 40 degrees quote. Exam finding EHL weakness 4/5 left quote. Exam finding reflexes symmetric quote. Red flags no saddle anesthesia quote. Plan MRI lumbar spine without contrast quote. Assessment lumbar radiculopathy likely L5 maybe not in allowed labels? Could be Exam finding? No, assessment not allowed. Plan? Maybe omit. Need only facts. Ensure quotes exact from note. Note text: \"Pain 7/10, worse with sitting. Completed 4 weeks of physical therapy so far with no lasting relief. Exam: straight leg raise positive on the left at 40 degrees. EHL weakness 4/5 on the left. Reflexes symmetric. No saddle anesthesia. Assessment: lumbar radiculopathy, likely L5. Plan: MRI lumbar spine without contrast.\"\n\nFor conservative therapy value \"Completed 4 weeks of physical therapy with no lasting relief\" but max 15 words, quote exact \"Completed 4 weeks of physical therapy so far with no lasting relief.\" Value can paraphrase? rules value short plain statement. fine.\n\nPain severity value \"Pain 7/10, worse with sitting\" quote exact entire sentence. Good.\n\nExam finding SLR: value \"Straight leg raise positive on left at 40 degrees\" quote exact. Note capitalization \"Exam: straight leg raise...\" Quote can include \"straight leg raise positive on the left at 40 degrees.\" Does quote need exact substring; yes. Use without \"Exam:\" maybe exact substring. Good.\n\nEHL weakness: value \"EHL weakness 4/5 on the left\" quote exact.\n\nReflexes symmetric: value \"Reflexes symmetric\" quote exact.\n\nRed flags: no saddle anesthesia value \"No saddle anesthesia\" quote exact.\n\nPlan: MRI lumbar spine without contrast value. quote exact \"MRI lumbar spine without contrast.\" It appears after Plan: but quote exact substri"
+   },
+   "status": "ok",
+   "latency_ms": 7289,
+   "created_at": "2026-12-06T16:07:00.839558+00:00"
+  },
+  {
+   "id": 37,
+   "agent_run_id": 9,
+   "tool": "fhir.read:ServiceRequest",
+   "input": {
+    "path": "ServiceRequest/1114835",
+    "params": {}
+   },
+   "output": {
+    "resource": "ServiceRequest/1114835"
+   },
+   "status": "ok",
+   "latency_ms": 682,
+   "created_at": "2026-12-06T16:07:02.040217+00:00"
+  },
+  {
+   "id": 38,
+   "agent_run_id": 9,
+   "tool": "fhir.read:Condition",
+   "input": {
+    "path": "Condition",
+    "params": {
+     "patient": "1114832"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 229,
+   "created_at": "2026-12-06T16:07:02.040217+00:00"
+  },
+  {
+   "id": 39,
+   "agent_run_id": 9,
+   "tool": "fhir.read:DocumentReference",
+   "input": {
+    "path": "DocumentReference",
+    "params": {
+     "patient": "1114832"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 152,
+   "created_at": "2026-12-06T16:07:02.040217+00:00"
+  },
+  {
+   "id": 40,
+   "agent_run_id": 9,
+   "tool": "llm.extract",
+   "input": {
+    "note": "hapi:DocumentReference/1114836",
+    "title": "Pain clinic consult"
+   },
+   "output": {
+    "kept": 2,
+    "dropped": 0,
+    "model": "deepseek-v4.1-flash",
+    "facts": [
+     {
+      "label": "Imaging",
+      "value": "MRI shows L4-5 disc protrusion contacting the L5 root"
+     },
+     {
+      "label": "Plan",
+      "value": "Left L4-5 transforaminal epidural steroid injection planned"
+     }
+    ],
+    "reasoning": "We need answer JSON only. Need extract facts from note. Labels allowed. Need quote exact. Facts: 68F with left L5 radicular pain. Symptom duration? No duration. Pain severity no. Exam finding? no. Conservative therapy? no. Medication? no (steroid injection plan maybe Plan). Imaging: MRI shows L4-5 disc protrusion contacting L5 root. Red flags no. Functional limitation no. Plan: left L4-5 transforaminal epidural steroid injection. Also radicular pain maybe Symptom? label? \"Symptom duration\" only duration, not symptom. Cannot use Symptom. Could label Imaging quote. Plan quote. Maybe \"left L5 radicular pain\" could be? label not available except Symptom duration. Don't infer. Could include Plan. Need maybe \"Pain severity\"? no.\n\nNeed JSON only. Ensure quote copied exactly word for word. For imaging quote \"MRI shows L4-5 disc protrusion contacting the L5 root.\" For plan \"Plan: left L4-5 transforaminal epidural steroid injection.\" Values max 15 words: \"MRI shows L4-5 disc protrusion contacting the L5 root\" 8? value short plain. \"Left L4-5 transforaminal epidural steroid injection planned.\" quote exact includes Plan:. Good. Maybe also \"68F with left L5 radicular pain\" no label. Could use \"Imaging\" no. \"Plan\" only. Need return facts array."
+   },
+   "status": "ok",
+   "latency_ms": 6230,
+   "created_at": "2026-12-06T16:07:02.040217+00:00"
+  },
+  {
+   "id": 41,
+   "agent_run_id": 10,
+   "tool": "fhir.read:ServiceRequest",
+   "input": {
+    "path": "ServiceRequest/1114819",
+    "params": {}
+   },
+   "output": {
+    "resource": "ServiceRequest/1114819"
+   },
+   "status": "ok",
+   "latency_ms": 923,
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 42,
+   "agent_run_id": 10,
+   "tool": "fhir.read:Condition",
+   "input": {
+    "path": "Condition",
+    "params": {
+     "patient": "1114816"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 142,
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 43,
+   "agent_run_id": 10,
+   "tool": "fhir.read:DocumentReference",
+   "input": {
+    "path": "DocumentReference",
+    "params": {
+     "patient": "1114816"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 142,
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 44,
+   "agent_run_id": 10,
+   "tool": "llm.extract",
+   "input": {
+    "note": "hapi:DocumentReference/1114820",
+    "title": "Clinic visit"
+   },
+   "output": {
+    "kept": 4,
+    "dropped": 0,
+    "model": "deepseek-v4.1-flash",
+    "facts": [
+     {
+      "label": "Symptom duration",
+      "value": "Right lower quadrant pain for 3 weeks"
+     },
+     {
+      "label": "Red flags",
+      "value": "Intermittent fever and weight loss of 4 kg"
+     },
+     {
+      "label": "Imaging",
+      "value": "Ultrasound on 2026-11-20 was nondiagnostic"
+     },
+     {
+      "label": "Plan",
+      "value": "CT abdomen with contrast"
+     }
+    ],
+    "reasoning": "We need answer JSON only. Extract facts labels allowed. Note: 62M with RLQ pain 3 weeks, intermittent fever, weight loss 4 kg. Ultrasound nondiagnostic. Plan CT abdomen contrast.\n\nNeed facts with exact quotes. Labels:\nSymptom duration: right lower quadrant pain for 3 weeks quote \"right lower quadrant pain for 3 weeks\" value max 15 words.\nRed flags? intermittent fever, weight loss maybe red flags. Could label Red flags value \"Intermittent fever and 4 kg weight loss\" quote exact \"intermittent fever, weight loss of 4 kg\". Is weight loss red flag yes.\nImaging: Ultrasound 2026-11-20 nondiagnostic quote \"Ultrasound 2026-11-20 nondiagnostic.\"\nPlan: CT abdomen with contrast quote \"Plan: CT abdomen with contrast.\" value \"CT abdomen with contrast\" (max 15).\nCould pain severity? no.\nNeed perhaps functional limitation none.\nReturn facts array. Ensure quote exact word for word from note. Note includes \"62M with right lower quadrant pain for 3 weeks, intermittent fever, weight loss of 4 kg. Ultrasound 2026-11-20 nondiagnostic. Plan: CT abdomen with contrast.\"\n\nQuotes can be substrings exactly. For symptom quote \"right lower quadrant pain for 3 weeks\" exact. Red flags quote \"intermittent fever, weight loss of 4 kg\" exact substring. Imaging quote \"Ultrasound 2026-11-20 nondiagnostic\" exact no period? Note has period. Quote can omit period? It says copied exactly word for word; punctuation maybe. Better include exact \"Ultrasound 2026-11-20 nondiagnostic.\" includes period. Plan quote \"Plan: CT abdomen with contrast.\" exact. Value \"CT abdomen with contrast\" okay. JSON only."
+   },
+   "status": "ok",
+   "latency_ms": 6797,
+   "created_at": "2026-12-06T16:07:02.266612+00:00"
+  },
+  {
+   "id": 45,
+   "agent_run_id": 11,
+   "tool": "fhir.read:ServiceRequest",
+   "input": {
+    "path": "ServiceRequest/1114824",
+    "params": {}
+   },
+   "output": {
+    "resource": "ServiceRequest/1114824"
+   },
+   "status": "ok",
+   "latency_ms": 469,
+   "created_at": "2026-12-06T16:07:06.255765+00:00"
+  },
+  {
+   "id": 46,
+   "agent_run_id": 11,
+   "tool": "fhir.read:Condition",
+   "input": {
+    "path": "Condition",
+    "params": {
+     "patient": "1114821"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 141,
+   "created_at": "2026-12-06T16:07:06.255765+00:00"
+  },
+  {
+   "id": 47,
+   "agent_run_id": 11,
+   "tool": "fhir.read:DocumentReference",
+   "input": {
+    "path": "DocumentReference",
+    "params": {
+     "patient": "1114821"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 144,
+   "created_at": "2026-12-06T16:07:06.255765+00:00"
+  },
+  {
+   "id": 48,
+   "agent_run_id": 11,
+   "tool": "llm.extract",
+   "input": {
+    "note": "hapi:DocumentReference/1114825",
+    "title": "Progress note"
+   },
+   "output": {
+    "kept": 3,
+    "dropped": 0,
+    "model": "deepseek-v4.1-flash",
+    "facts": [
+     {
+      "label": "Symptom duration",
+      "value": "Low back pain duration 5 weeks"
+     },
+     {
+      "label": "Red flags",
+      "value": "No red flags"
+     },
+     {
+      "label": "Plan",
+      "value": "Refer to physical therapy for 12 visits"
+     }
+    ],
+    "reasoning": "We need answer JSON only. Extract facts labels allowed. Note: 47F with mechanical low back pain for 5 weeks. No red flags. Refer to physical therapy, 12 visits.\n\nFacts:\nSymptom duration: low back pain for 5 weeks quote \"mechanical low back pain for 5 weeks\" or \"low back pain for 5 weeks\". Exact quote from note. Value max 15 words.\nRed flags: No red flags quote \"No red flags\"\nConservative therapy? Refer to physical therapy, 12 visits maybe Plan. Conservative therapy label could be PT referral? It says Conservative therapy. Fact: Referral to physical therapy 12 visits. quote \"Refer to physical therapy, 12 visits.\" Also Plan. Need label one. Conservative therapy likely. Plan maybe \"Refer to physical therapy, 12 visits.\" Could include both? Duplicative? We can include Conservative therapy fact and Plan? The instructions extract clinical facts. It may be appropriate to label referral as Plan, and conservative therapy? Hmm \"Conservative therapy\" is a category for treatments tried, not plan. Since \"Refer to physical therapy\" is a plan/recommendation. Use Plan. Also \"mechanical low back pain\" maybe not allowed label. Symptom duration. Red flags. Maybe no pain severity. No exam finding. No medication. No imaging. Functional limitation none.\n\nNeed JSON only. Value short plain. Quote exact. For symptom duration value \"Low back pain for 5 weeks\" quote \"mechanical low back pain for 5 weeks\" includes mechanical. But value can paraphrase? value short plain statement; quote exact. It says value short plain statement of fact, not necessarily quote. Use \"Low back pain duration 5 weeks\" max 15 words. Quote exact substring. Red flags value \"No red flags\" quote exact. Plan \"Refer to physical therapy for 12 visits\" quote \"Refer to physical therapy, 12 visits.\" Good.\n\nNeed maybe \"Conservative therapy\" label for PT referral? Let's reason. In prior authorization for e.g. lumbar MRI, conservative therapy facts matter. A referral to PT is a plan not completed conservative therapy. The note sa"
+   },
+   "status": "ok",
+   "latency_ms": 10862,
+   "created_at": "2026-12-06T16:07:06.255765+00:00"
+  },
+  {
+   "id": 49,
+   "agent_run_id": 12,
+   "tool": "fhir.read:ServiceRequest",
+   "input": {
+    "path": "ServiceRequest/1114829",
+    "params": {}
+   },
+   "output": {
+    "resource": "ServiceRequest/1114829"
+   },
+   "status": "ok",
+   "latency_ms": 779,
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 50,
+   "agent_run_id": 12,
+   "tool": "fhir.read:Condition",
+   "input": {
+    "path": "Condition",
+    "params": {
+     "patient": "1114826"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 224,
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 51,
+   "agent_run_id": 12,
+   "tool": "fhir.read:DocumentReference",
+   "input": {
+    "path": "DocumentReference",
+    "params": {
+     "patient": "1114826"
+    }
+   },
+   "output": {
+    "entries": 2
+   },
+   "status": "ok",
+   "latency_ms": 157,
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 52,
+   "agent_run_id": 12,
+   "tool": "llm.extract",
+   "input": {
+    "note": "hapi:DocumentReference/1114831",
+    "title": "Radiology report"
+   },
+   "output": {
+    "kept": 3,
+    "dropped": 0,
+    "model": "deepseek-v4.1-flash",
+    "facts": [
+     {
+      "label": "Imaging",
+      "value": "X-ray right knee, weight-bearing, 3 views performed."
+     },
+     {
+      "label": "Imaging",
+      "value": "Mild medial joint space narrowing."
+     },
+     {
+      "label": "Imaging",
+      "value": "No fracture."
+     }
+    ],
+    "reasoning": "We need extract facts from note. Labels allowed. Note is radiology report X-ray right knee weight-bearing 3 views: mild medial joint space narrowing. No fracture. Need facts with label one of list. Imaging fact likely: \"mild medial joint space narrowing\" quote exact. Also \"No fracture\" imaging? Could be imaging finding. We need only facts written. Return JSON only. Value max 15 words. Quote exact word for word. Need maybe one or two facts. Label Imaging for both? Could include \"X-ray right knee, weight-bearing, 3 views\" as Imaging? It's an imaging study. But value short. Fact: Imaging: X-ray right knee weight-bearing 3 views performed. Quote exact \"X-ray right knee, weight-bearing, 3 views\" but value maybe \"X-ray right knee, weight-bearing, 3 views.\" However label Imaging and quote exact. Also \"mild medial joint space narrowing\" as Imaging. \"No fracture\" as Imaging. Need decide. The task extract clinical facts for prior auth. Include relevant imaging findings. We can include multiple facts. Ensure quote exact. Note text: \"X-ray right knee, weight-bearing, 3 views: mild medial joint space narrowing. No fracture.\" Quote for mild: \"mild medial joint space narrowing\" exact? It appears after colon with period. Yes substring. For no fracture: \"No fracture.\" includes period. Quote exact can include period. Value \"No fracture.\" max 15 words. Label Imaging. For study: quote \"X-ray right knee, weight-bearing, 3 views\" exact. Value \"X-ray right knee, weight-bearing, 3 views.\" Is that a fact? Yes. But maybe less necessary. We need JSON only. No markdown. Ensure valid JSON. Facts list.\n\nNeed consider \"Imaging\" label only appropriate. No other labels. Return {\"facts\":[...]}. Use exact quotes. For first quote maybe include colon? \"X-ray right knee, weight-bearing, 3 views\" exact without colon? The note has colon after views. Substring is exact word for word? It includes words exactly. The quote can be substring, no paraphrase. Fine.\n\nCould include \"mild medial joint space narrowin"
+   },
+   "status": "ok",
+   "latency_ms": 8383,
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 53,
+   "agent_run_id": 12,
+   "tool": "llm.extract",
+   "input": {
+    "note": "hapi:DocumentReference/1114830",
+    "title": "Sports medicine consult"
+   },
+   "output": {
+    "kept": 5,
+    "dropped": 0,
+    "model": "deepseek-v4.1-flash",
+    "facts": [
+     {
+      "label": "Symptom duration",
+      "value": "Right knee pain and locking for 8 weeks after twisting injury"
+     },
+     {
+      "label": "Exam finding",
+      "value": "Positive McMurray test."
+     },
+     {
+      "label": "Conservative therapy",
+      "value": "Failed 6 weeks of home exercise and NSAIDs."
+     },
+     {
+      "label": "Medication",
+      "value": "NSAIDs failed over 6 weeks."
+     },
+     {
+      "label": "Plan",
+      "value": "MRI right knee."
+     }
+    ],
+    "reasoning": "We need extract clinical facts from note. Need return JSON only with facts array labels from allowed. Need quote exact copied word for word. Need value short plain statement max 15 words. Only facts in note. Let's parse.\n\nNote: \"Sports medicine consult\n\n55M with right knee pain and locking after a twisting injury 8 weeks ago. Positive McMurray test. Failed 6 weeks of home exercise and NSAIDs. Plan: MRI right knee.\"\n\nFacts:\n- Symptom duration: right knee pain and locking after twisting injury 8 weeks ago? Actually symptom duration 8 weeks. Quote exact \"after a twisting injury 8 weeks ago\" maybe includes duration. Label Symptom duration value \"Right knee pain and locking for 8 weeks.\" Quote: \"right knee pain and locking after a twisting injury 8 weeks ago\" exact? The note has \"55M with right knee pain and locking after a twisting injury 8 weeks ago.\" We can quote \"right knee pain and locking after a twisting injury 8 weeks ago\" word for word contiguous. Value max 15 words: \"Right knee pain and locking for 8 weeks after twisting injury\" 10 words. Good.\n\n- Exam finding: Positive McMurray test. value \"Positive McMurray test.\" quote exact \"Positive McMurray test.\"\n\n- Conservative therapy: Failed 6 weeks of home exercise and NSAIDs. value \"Failed 6 weeks of home exercise and NSAIDs.\" quote exact.\n\n- Medication: NSAIDs? This is part of conservative therapy. Could have label Medication value \"NSAIDs tried.\" quote \"NSAIDs\". But to avoid duplicate? Allowed. But maybe include as Medication? Clinical fact \"Failed ... NSAIDs\" includes medication. The label Conservative therapy covers. The instruction extract clinical facts; don't need every category. Could include Medication with value \"NSAIDs used without success\" quote \"NSAIDs\". But quote exact word. However value should be plain statement; quote exact. If value \"NSAIDs\" max. But fact \"Failed 6 weeks ... NSAIDs\" already. Maybe include both? Better include only conservative therapy. But Medication label could be relevant for pri"
+   },
+   "status": "ok",
+   "latency_ms": 22914,
+   "created_at": "2026-12-06T16:07:18.656699+00:00"
+  },
+  {
+   "id": 54,
+   "agent_run_id": 13,
+   "tool": "policy.load",
+   "input": {
+    "payer": "Lakeshore HMO Select",
+    "cpt": "74160"
+   },
+   "output": {
+    "policy_id": "LKS-IMG-031",
+    "title": "CT of the abdomen with contrast",
+    "criteria": 2
+   },
+   "status": "ok",
+   "latency_ms": null,
+   "created_at": "2026-12-06T17:04:05.948552+00:00"
+  },
+  {
+   "id": 55,
+   "agent_run_id": 13,
+   "tool": "llm.match",
+   "input": {
+    "policy_id": "LKS-IMG-031",
+    "criteria": 2
+   },
+   "output": {
+    "met": 2,
+    "not_met": 0,
+    "unknown": 0,
+    "model": "deepseek-v4-pro",
+    "reasoning": "We need answer JSON only. We need parse criteria. Policy criteria: pain_features: Abdominal pain for 2 weeks or more, or with fever or weight loss, is documented. Evidence: symptom duration 3 weeks right lower quadrant pain; red flags intermittent fever and weight loss 4 kg. So met. evidence_ids 84,85. prior_workup: Prior imaging or lab work was done and did not give diagnosis. Evidence 86 ultrasound nondiagnostic. met. Need output JSON with criteria array. Ensure no extra. Need maybe exact schema object no additional constraints. Compose."
+   },
+   "status": "ok",
+   "latency_ms": 4455,
+   "created_at": "2026-12-06T17:04:05.948552+00:00"
+  },
+  {
+   "id": 56,
+   "agent_run_id": 14,
+   "tool": "policy.load",
+   "input": {
+    "payer": "Northwind Health PPO Gold",
+    "cpt": "72148"
+   },
+   "output": {
+    "policy_id": "NWH-IMG-014",
+    "title": "MRI of the lumbar spine",
+    "criteria": 4
+   },
+   "status": "ok",
+   "latency_ms": null,
+   "created_at": "2026-12-06T17:05:02.552086+00:00"
+  },
+  {
+   "id": 57,
+   "agent_run_id": 14,
+   "tool": "llm.match",
+   "input": {
+    "policy_id": "NWH-IMG-014",
+    "criteria": 4
+   },
+   "output": {
+    "met": 3,
+    "not_met": 1,
+    "unknown": 0,
+    "model": "deepseek-v4-pro",
+    "reasoning": "We need answer JSON only. Need evaluate criteria. We have policy criteria. Need map evidence ids. Need decide met/not_met/unknown.\n\nWe need be careful. Criteria:\n- radiculopathy: \"Low back pain with radiculopathy or a neurological deficit is documented.\" Evidence: diagnosis M54.16 Radiculopathy lumbar region (65), symptom duration low back pain radiating to left leg below knee since mid-August (66), straight leg raise positive (71), EHL weakness 4/5 (72). Clearly met. evidence_ids maybe [65,66,71,72].\n- conservative_6w: \"At least 6 weeks of conservative therapy (physical therapy, medication) were completed without relief.\" Evidence: Naproxen 500 mg BID (67), referred to PT (68), completed 4 weeks PT no lasting relief (70). Date mid-August 2026? no current date? But evidence explicitly completed 4 weeks PT so not 6 weeks. Medication Naproxen but no duration. Conservative therapy not completed 6 weeks. result not_met. Evidence ids [67,68,70] maybe show not met. We can cite 70 central. Rationale: Evidence shows only 4 weeks of PT completed, not at least 6.\n- neuro_exam: \"A neurological examination is documented (strength, reflexes, or straight leg raise).\" Evidence: straight leg raise positive (71), EHL weakness 4/5 (72), Reflexes symmetric (73). Met. evidence_ids [71,72,73].\n- red_flags: \"Red flags were assessed (for example saddle anesthesia, bowel or bladder symptoms).\" Evidence: \"No saddle anesthesia\" (74). This shows assessment of at least one red flag. Met. evidence_ids [74].\n\nNeed JSON only, no markdown. Schema just object. We can produce object with criteria array. Need include id, result, evidence_ids, rationale one sentence. Use exact criterion ids. Ensure valid JSON.\n\nPotential nuance: conservative_6w: Naproxen started maybe from mid-August to current? no current date. Evidence says 4 weeks PT. Medication may count? \"At least 6 weeks of conservative therapy (physical therapy, medication) were completed without relief.\" The patient completed 4 weeks PT \"so far\", no mention medication duration. So not met. Good.\n\nPotential nuance: red flags assessed includes no saddle anesthesia only, not bowel/bladder? Text says \"for example saddle anesthesia, bowel or bladder symptoms\" and assessment \"No saddle anesthesia\" indicates red flags were assessed. Met. Could ask if need all red flags? criterion says red flags were assessed (for example...). \"No saddle anesthesia\" is sufficient.\n\nNeed ensure \"evidence_ids\" as array of numbers.\n\nLet's craft concise rationales.\n\nFinal JSON:\n{\n  \"criteria\": [\n    {\n      \"id\": \"radiculopathy\",\n      \"result\": \"met\",\n      \"evidence_ids\": [65, 66, 71, 72],\n      \"rationale\": \"Documented lumbar radiculopathy with radiating leg pain, positive straight leg raise, and EHL weakness.\"\n    },\n    {\n      \"id\": \"conservative_6w\",\n      \"result\": \"not_met\",\n      \"evidence_ids\": [67, 68, 70],\n      \"rationale\": \"The evidence shows only 4 weeks of physical therapy completed so far without lasting relief, not the required 6 wee"
+   },
+   "status": "ok",
+   "latency_ms": 12378,
+   "created_at": "2026-12-06T17:05:02.552086+00:00"
+  },
+  {
+   "id": 58,
+   "agent_run_id": 15,
+   "tool": "policy.load",
+   "input": {
+    "payer": "Northwind Health PPO Gold",
+    "cpt": "97110"
+   },
+   "output": {
+    "policy_id": "NWH-PT-022",
+    "title": "Outpatient physical therapy",
+    "criteria": 3
+   },
+   "status": "ok",
+   "latency_ms": null,
+   "created_at": "2026-12-06T17:05:14.785066+00:00"
+  },
+  {
+   "id": 59,
+   "agent_run_id": 15,
+   "tool": "llm.match",
+   "input": {
+    "policy_id": "NWH-PT-022",
+    "criteria": 3
+   },
+   "output": {
+    "met": 2,
+    "not_met": 0,
+    "unknown": 1,
+    "model": "deepseek-v4-pro",
+    "reasoning": "We need answer JSON. Need parse policy criteria and evidence. Need decide met/not_met/unknown. Need cite evidence ids. Need return JSON only.\n\nWe have policy criteria:\n- diagnosis: The diagnosis supports physical therapy (musculoskeletal pain or dysfunction). Evidence id 90 diagnosis M54.50 Low back pain unspecified. That supports. met. evidence_ids [90].\n- pt_evaluation: A physical therapy initial evaluation with measurable functional goals is in the record. Evidence: ordered service, provider, diagnosis, symptom duration, red flags, plan. No mention of evaluation or goals. unknown. evidence_ids [].\n- visits_12: request is for 12 visits or fewer. Ordered service 97110 12 visits, Plan refer to PT for 12 visits. Evidence ids 88, 93. met. Need output criteria array.\n\nNeed rationale one sentence. Ensure JSON only. Schema object no required fields but our output object. Let's craft.\n\nNeed maybe include result met/unknown/met. evidence ids.\n\nFinal only JSON."
+   },
+   "status": "ok",
+   "latency_ms": 5356,
+   "created_at": "2026-12-06T17:05:14.785066+00:00"
+  },
+  {
+   "id": 60,
+   "agent_run_id": 16,
+   "tool": "policy.load",
+   "input": {
+    "payer": "Summit Choice EPO",
+    "cpt": "73721"
+   },
+   "output": {
+    "policy_id": "SCH-MSK-009",
+    "title": "MRI of the knee",
+    "criteria": 3
+   },
+   "status": "ok",
+   "latency_ms": null,
+   "created_at": "2026-12-06T17:05:30.022487+00:00"
+  },
+  {
+   "id": 61,
+   "agent_run_id": 16,
+   "tool": "llm.match",
+   "input": {
+    "policy_id": "SCH-MSK-009",
+    "criteria": 3
+   },
+   "output": {
+    "met": 3,
+    "not_met": 0,
+    "unknown": 0,
+    "model": "deepseek-v4-pro",
+    "reasoning": "We need answer JSON. Need decide criteria. We need parse. Policy criteria:\n- mechanical: Mechanical symptoms locking catching or positive meniscal test documented. Evidence: 100 locking 8 weeks, 101 positive McMurray. Met evidence ids [100,101] maybe also 96? But 100 and 101 clear. \n- conservative_6w: At least 6 weeks conservative therapy exercise NSAIDs completed without relief. Evidence 102 failed 6 weeks home exercise and NSAIDs, 103 NSAIDs failed over 6 weeks. Met [102,103].\n- xray: weight-bearing X-ray of knee done. Evidence 97 X-ray right knee weight-bearing 3 views. Met [97].\nNeed JSON only. Include rationale one sentence. Ensure valid JSON."
+   },
+   "status": "ok",
+   "latency_ms": 4693,
+   "created_at": "2026-12-06T17:05:30.022487+00:00"
+  },
+  {
+   "id": 62,
+   "agent_run_id": 17,
+   "tool": "policy.load",
+   "input": {
+    "payer": "Lakeshore HMO Select",
+    "cpt": "62323"
+   },
+   "output": {
+    "policy_id": "LKS-PAIN-012",
+    "title": "Lumbar epidural steroid injection",
+    "criteria": 3
+   },
+   "status": "ok",
+   "latency_ms": null,
+   "created_at": "2026-12-06T17:05:46.238752+00:00"
+  },
+  {
+   "id": 63,
+   "agent_run_id": 17,
+   "tool": "llm.match",
+   "input": {
+    "policy_id": "LKS-PAIN-012",
+    "criteria": 3
+   },
+   "output": {
+    "met": 3,
+    "not_met": 0,
+    "unknown": 0,
+    "model": "deepseek-v4-pro",
+    "reasoning": "We need answer JSON only. Need decide criteria. We have policy criteria: radicular_pain, imaging_root, level_specified. Evidence:\n76 ordered service 62323 with imaging guidance.\n77 provider.\n78 diagnosis M54.16 Radiculopathy, lumbar region. This likely supports radicular pain? \"Radiculopathy, lumbar region\" indicates radicular pain? criterion says Radicular pain is documented (pain radiating along nerve root distribution). Diagnosis is radiculopathy lumbar region, not explicit pain radiating along nerve root distribution. But radiculopathy implies nerve root dysfunction, maybe pain radiating. Need be strict evidence only. Does diagnosis M54.16 Radiculopathy, lumbar region clearly show radicular pain documented? It says radiculopathy, not \"pain radiating along a nerve root distribution\". But radiculopathy generally includes radiating pain, but maybe not explicit. Need infer? \"Radicular pain is documented\" requires pain radiating along nerve root distribution. Evidence 78 diagnosis radiculopathy, lumbar region. Could be considered met? Hmm. The instruction: For each criterion, decide from evidence list only. never outside knowledge. Evidence shows diagnosis M54.16 Radiculopathy, lumbar region. Does that clearly show radicular pain? There is no mention of pain radiating. But radiculopathy is a condition of nerve root, often causing radiating pain; but if strictly, \"radiculopathy\" may be enough? They ask \"pain radiating along a nerve root distribution\" specifically. Evidence label Diagnosis value \"M54.16 Radiculopathy, lumbar region\" might document radiculopathy, not pain. The criterion text not exactly. Result unknown? But medical policy likely diagnosis radiculopathy supports radicular pain. Need decide.\n\nimaging_root: evidence 79 MRI shows L4-5 disc protrusion contacting L5 root. This clearly meets. level_specified: evidence 80 plan left L4-5 transforaminal epidural steroid injection planned. Meets.\n\nNeed produce JSON criteria array. For radicular_pain, we need choose met or unknown. Let's evaluate: policy criterion \"Radicular pain is documented (pain radiating along a nerve root distribution).\" Evidence includes Diagnosis M54.16 Radiculopathy, lumbar region. \"Radiculopathy, lumbar region\" is a diagnosis that usually means disease of nerve root, but criterion specifically says pain radiating along nerve root. Do we have evidence that pain is documented? Not explicit pain. However, radiculopathy includes \"radicular pain\" often, but not always. The medical policy likely uses diagnosis of radiculopathy to satisfy. The instruction says not use outside knowledge. I'd perhaps mark met with evidence 78 because radiculopathy in lumbar region documents radicular pain? But is that an assumption? \"Radiculopathy, lumbar region\" may be interpreted as radicular pain is documented. The coding M54.16 is \"Radiculopathy, lumbar region\". It doesn't say pain. Hmm.\n\nNeed be cautious. The task expects maybe use evidence only. Let's see if any evidence label \"Diagnosis\""
+   },
+   "status": "ok",
+   "latency_ms": 20832,
+   "created_at": "2026-12-06T17:05:46.238752+00:00"
+  },
+  {
+   "id": 64,
+   "agent_run_id": 18,
+   "tool": "request.build_pas",
+   "input": {
+    "cpt": "74160",
+    "supports": 3
+   },
+   "output": {
+    "resources": 4,
+    "payload_hash": "a78e343c6c93"
+   },
+   "status": "ok",
+   "latency_ms": null,
+   "created_at": "2026-12-06T17:11:35.691052+00:00"
+  },
+  {
+   "id": 65,
+   "agent_run_id": 18,
+   "tool": "fhir.read:Patient",
+   "input": {
+    "path": "Patient/1114816",
+    "params": {}
+   },
+   "output": {
+    "resource": "Patient/1114816"
+   },
+   "status": "ok",
+   "latency_ms": 587,
+   "created_at": "2026-12-06T17:11:35.691052+00:00"
+  },
+  {
+   "id": 66,
+   "agent_run_id": 18,
+   "tool": "fhir.read:Coverage",
+   "input": {
+    "path": "Coverage",
+    "params": {
+     "patient": "1114816"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 156,
+   "created_at": "2026-12-06T17:11:35.691052+00:00"
+  },
+  {
+   "id": 67,
+   "agent_run_id": 18,
+   "tool": "fhir.read:ServiceRequest",
+   "input": {
+    "path": "ServiceRequest/1114819",
+    "params": {}
+   },
+   "output": {
+    "resource": "ServiceRequest/1114819"
+   },
+   "status": "ok",
+   "latency_ms": 147,
+   "created_at": "2026-12-06T17:11:35.691052+00:00"
+  },
+  {
+   "id": 68,
+   "agent_run_id": 18,
+   "tool": "llm.letter",
+   "input": {
+    "criteria_met": 3
+   },
+   "output": {
+    "model": "deepseek-v4-pro",
+    "words": 125,
+    "reasoning": "We need answer as medical letter. Need use only facts. Plain text no markdown. Address \"To the utilization review team at Lakeshore HMO Select\". End with requesting clinician's name Dr. Alan Brooks. Mention CPT 74160 and ICD-10 R10.31. 120-200 words. Need write letter of medical necessity. Use given facts only. Include patient Derrick Moss, service CT abdomen with contrast, criteria met evidence. Be careful not add symptoms not input? Input includes right lower quadrant pain for 3 weeks, intermittent fever, weight loss 4 kg, ultrasound nondiagnostic. Criteria says abdominal pain 2 weeks or more or fever/weight loss documented. Mention all. Mention no extra. Plain text, no markdown. Need word count maybe 150. Let's draft.\n\nTo the utilization review team at Lakeshore HMO Select:\n\nI am requesting prior authorization for a CT abdomen with contrast, CPT 74160, for patient Derrick Moss. The patient has right lower quadrant pain for 3 weeks, intermittent fever, and weight loss of 4 kg. These findings meet the criterion that abdominal pain for 2 weeks or more, or with fever or weight loss, is documented. Prior imaging was performed; an ultrasound on 2026-11-20 was nondiagnostic and did not establish a diagnosis. The CT abdomen with contrast is medically necessary to further evaluate the patient's condition. The diagnosis code is R10.31, right lower quadrant abdominal pain. Thank you for your review.\n\nDr. Alan Brooks\n\nNeed maybe mention ICD-10 code R10.31. Good. Need 120-200 words. Count: Let's count. To the utilization review team at Lakeshore HMO Select: 8? I am requesting prior authorization for a CT abdomen with contrast, CPT 74160, for patient Derrick Moss. 17? The patient has right lower quadrant pain for 3 weeks, intermittent fever, and weight loss of 4 kg. 16? These findings meet the criterion that abdominal pain for 2 weeks or more, or with fever or weight loss, is documented. 20? Prior imaging was performed; an ultrasound on 2026-11-20 was nondiagnostic and did not"
+   },
+   "status": "ok",
+   "latency_ms": 17451,
+   "created_at": "2026-12-06T17:11:35.691052+00:00"
+  },
+  {
+   "id": 69,
+   "agent_run_id": 19,
+   "tool": "request.build_pas",
+   "input": {
+    "cpt": "73721",
+    "supports": 5
+   },
+   "output": {
+    "resources": 4,
+    "payload_hash": "87f091feaf7c"
+   },
+   "status": "ok",
+   "latency_ms": null,
+   "created_at": "2026-12-06T17:14:59.261108+00:00"
+  },
+  {
+   "id": 70,
+   "agent_run_id": 19,
+   "tool": "fhir.read:Patient",
+   "input": {
+    "path": "Patient/1114826",
+    "params": {}
+   },
+   "output": {
+    "resource": "Patient/1114826"
+   },
+   "status": "ok",
+   "latency_ms": 447,
+   "created_at": "2026-12-06T17:14:59.261108+00:00"
+  },
+  {
+   "id": 71,
+   "agent_run_id": 19,
+   "tool": "fhir.read:Coverage",
+   "input": {
+    "path": "Coverage",
+    "params": {
+     "patient": "1114826"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 152,
+   "created_at": "2026-12-06T17:14:59.261108+00:00"
+  },
+  {
+   "id": 72,
+   "agent_run_id": 19,
+   "tool": "fhir.read:ServiceRequest",
+   "input": {
+    "path": "ServiceRequest/1114829",
+    "params": {}
+   },
+   "output": {
+    "resource": "ServiceRequest/1114829"
+   },
+   "status": "ok",
+   "latency_ms": 153,
+   "created_at": "2026-12-06T17:14:59.261108+00:00"
+  },
+  {
+   "id": 73,
+   "agent_run_id": 19,
+   "tool": "llm.letter",
+   "input": {
+    "criteria_met": 5
+   },
+   "output": {
+    "model": "deepseek-v4-pro",
+    "words": 125,
+    "reasoning": "We need answer as medical letter. Need use only facts given. 120-200 words. Plain text no markdown. Address to utilization review team at Summit Choice EPO. End with requesting clinician name Dr. Lena Ford. Mention CPT 73721 and ICD-10 M23.211. Include criteria met evidence. Need not add symptoms dates results history not input. Need be careful not add. We can write letter.\n\nNeed produce \"To the utilization review team at Summit Choice EPO:\" then body. Need mention patient James Ortega, service MRI knee without contrast CPT 73721, ICD-10 M23.211. Need include facts: right knee pain and locking after twisting injury 8 weeks ago, positive McMurray test, failed 6 weeks home exercise and NSAIDs, X-ray right knee weight-bearing 3 views. These are enough.\n\nNeed ensure no markdown. Plain text. Word count maybe 150. End with Dr. Lena Ford.\n\nLet's draft:\n\nTo the utilization review team at Summit Choice EPO:\n\nI am requesting prior authorization for an MRI of the right knee without contrast (CPT 73721) for James Ortega. The diagnosis is ICD-10 M23.211.\n\nMr. Ortega has right knee pain and locking after a twisting injury 8 weeks ago. Physical exam shows a positive McMurray test. He has failed 6 weeks of home exercise and NSAIDs without relief. A weight-bearing X-ray of the right knee, 3 views, has been performed.\n\nThese findings support medical necessity for MRI to evaluate for internal derangement.\n\nDr. Lena Ford\n\nNeed maybe include \"mechanical symptoms (locking)\" and \"positive meniscal test\" exactly. Could say \"The patient has documented mechanical symptoms (locking) and a positive McMurray test.\" Good. Need mention conservative therapy. Also xray.\n\nWord count: Let's count. \"To the utilization review team at Summit Choice EPO:\" 8? Body maybe 90. Need final. Ensure no markdown. Plain text.\n\nPotential issue: \"right knee pain and locking after a twisting injury 8 weeks ago\" includes injury date/history that is given. okay.\n\nNeed mention \"MRI knee without contrast\" perhaps service"
+   },
+   "status": "ok",
+   "latency_ms": 30119,
+   "created_at": "2026-12-06T17:14:59.261108+00:00"
+  },
+  {
+   "id": 74,
+   "agent_run_id": 20,
+   "tool": "request.build_pas",
+   "input": {
+    "cpt": "62323",
+    "supports": 3
+   },
+   "output": {
+    "resources": 4,
+    "payload_hash": "209b6bb2967c"
+   },
+   "status": "ok",
+   "latency_ms": null,
+   "created_at": "2026-12-06T17:15:17.862514+00:00"
+  },
+  {
+   "id": 75,
+   "agent_run_id": 20,
+   "tool": "fhir.read:Patient",
+   "input": {
+    "path": "Patient/1114832",
+    "params": {}
+   },
+   "output": {
+    "resource": "Patient/1114832"
+   },
+   "status": "ok",
+   "latency_ms": 435,
+   "created_at": "2026-12-06T17:15:17.862514+00:00"
+  },
+  {
+   "id": 76,
+   "agent_run_id": 20,
+   "tool": "fhir.read:Coverage",
+   "input": {
+    "path": "Coverage",
+    "params": {
+     "patient": "1114832"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 146,
+   "created_at": "2026-12-06T17:15:17.862514+00:00"
+  },
+  {
+   "id": 77,
+   "agent_run_id": 20,
+   "tool": "fhir.read:ServiceRequest",
+   "input": {
+    "path": "ServiceRequest/1114835",
+    "params": {}
+   },
+   "output": {
+    "resource": "ServiceRequest/1114835"
+   },
+   "status": "ok",
+   "latency_ms": 209,
+   "created_at": "2026-12-06T17:15:17.862514+00:00"
+  },
+  {
+   "id": 78,
+   "agent_run_id": 20,
+   "tool": "llm.letter",
+   "input": {
+    "criteria_met": 3
+   },
+   "output": {
+    "model": "deepseek-v4-pro",
+    "words": 117,
+    "reasoning": "We need answer as requested. Need write short letter medical necessity prior auth. Use only facts given. 120-200 words. Plain text no markdown. Address \"To the utilization review team at <payer>\". End with requesting clinician's name. Mention CPT code and ICD-10 codes. Given payer Lakeshore HMO Select, patient Linda Park, service lumbar epidural steroid injection with imaging guidance, cpt 62323, icd10 [\"M54.16\"], requester Dr. Omar Siddiqui, criteria met.\n\nNeed compose letter. Need use only facts. Need mention CPT 62323 and ICD-10 M54.16. Need not add symptoms/dates/results/history not in input. Need maybe include criteria met evidence. Plain text no markdown. 120-200 words.\n\nLet's draft:\n\nTo the utilization review team at Lakeshore HMO Select:\n\nRe: Prior authorization for Linda Park\n\nI am requesting prior authorization for a lumbar epidural steroid injection with imaging guidance, CPT 62323, for Linda Park. The diagnosis is M54.16, radiculopathy, lumbar region.\n\nThis request meets medical necessity criteria. Radicular pain is documented, with pain radiating along a nerve root distribution, consistent with the diagnosis M54.16. Imaging shows a finding that contacts or compresses the affected nerve root: MRI shows L4-5 disc protrusion contacting the L5 root. The planned injection level and approach are specified: left L4-5 transforaminal epidural steroid injection.\n\nThis procedure is intended to reduce inflammation and relieve radicular pain. Please approve the requested service.\n\nSincerely,\n\nDr. Omar Siddiqui\n\nNeed check word count maybe around 130. Good. But \"reduce inflammation and relieve radicular pain\" maybe okay? It is implied by service? Could be considered adding? It is purpose not extra facts. Fine. Need mention CPT and ICD-10 codes. Done. Need no markdown. Plain text. Address exact \"To the utilization review team at Lakeshore HMO Select\". End with requesting clinician's name. Done.\n\nNeed maybe include patient name? yes.\n\nNeed ensure \"imaging guidance\" inc"
+   },
+   "status": "ok",
+   "latency_ms": 10699,
+   "created_at": "2026-12-06T17:15:17.862514+00:00"
+  },
+  {
+   "id": 79,
+   "agent_run_id": 21,
+   "tool": "pas.submit",
+   "input": {
+    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit",
+    "idempotency_key": "AUTH-1004:a78e343c6c931863"
+   },
+   "output": {
+    "review_action": "A1",
+    "display": "Certified in total",
+    "reason": null,
+    "preAuthRef": "PA-8F9C57C3FB"
+   },
+   "status": "ok",
+   "latency_ms": 51,
+   "created_at": "2026-12-06T17:15:36.480910+00:00"
+  },
+  {
+   "id": 80,
+   "agent_run_id": 22,
+   "tool": "pas.submit",
+   "input": {
+    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$submit",
+    "idempotency_key": "AUTH-1006:87f091feaf7cdb8d"
+   },
+   "output": {
+    "review_action": "A4",
+    "display": "Pended",
+    "reason": "Additional information requested: weight-bearing X-ray report",
+    "preAuthRef": "PA-D9B28FE213"
+   },
+   "status": "ok",
+   "latency_ms": 64,
+   "created_at": "2026-12-06T17:15:44.315188+00:00"
+  },
+  {
+   "id": 81,
+   "agent_run_id": 23,
+   "tool": "pas.submit",
+   "input": {
+    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit",
+    "idempotency_key": "AUTH-1007:209b6bb2967c11b6"
+   },
+   "output": {
+    "review_action": "A3",
+    "display": "Not certified",
+    "reason": "Conservative therapy duration not documented",
+    "preAuthRef": "PA-6028F852C9"
+   },
+   "status": "ok",
+   "latency_ms": 51,
+   "created_at": "2026-12-06T17:15:52.978393+00:00"
+  },
+  {
+   "id": 82,
+   "agent_run_id": 24,
+   "tool": "llm.followup",
+   "input": {
+    "kind": "info_reply",
+    "payer_reason": "Additional information requested: weight-bearing X-ray report",
+    "evidence": 11
+   },
+   "output": {
+    "addressed": true,
+    "evidence_ids": [
+     97,
+     98,
+     99
+    ],
+    "explanation": "The weight-bearing X-ray report evidence directly provides the requested imaging findings.",
+    "model": "deepseek-v4-pro",
+    "reasoning": "We need answer only JSON. Need determine if evidence directly answers payer's reason: \"Additional information requested: weight-bearing X-ray report\". Evidence includes Imaging X-ray right knee weight-bearing 3 views performed, mild medial joint space narrowing, no fracture. That directly answers. Need write short letter 100-180 words plain text to payer answering reason and cites only those facts. For info reply, not denial? kind info_reply. Need letter to payer answering info request. Cite only those facts. Need include evidence ids for relevant. Evidence ids likely 97,98,99. Maybe also maybe diagnosis? Payer requested weight-bearing X-ray report, so only imaging evidence. Need letter. Need ensure addressed true. Explanation one sentence. Need output JSON only.\n\nLet's craft letter plain text. Patient James Ortega, service MRI knee without contrast CPT 73721, ICD M23.211. Payer Summit Choice EPO. Need answer additional info requested: weight-bearing X-ray report. Cite: X-ray right knee, weight-bearing, 3 views performed; mild medial joint space narrowing; no fracture. Maybe mention performed. Need 100-180 words. Count.\n\nLetter:\n\"This letter responds to the request for additional information regarding the weight-bearing X-ray report for James Ortega. The requested imaging was performed: X-ray right knee, weight-bearing, 3 views. Findings included mild medial joint space narrowing. No fracture was identified. These findings are consistent with the diagnosis of M23.211, derangement of anterior horn of medial meniscus, right knee, and support the need for MRI right knee without contrast (CPT 73721) to further evaluate suspected internal derangement. We respectfully ask that the prior authorization be reviewed with the requested weight-bearing X-ray report now provided.\"\n\nNeed word count around 100. Let's count maybe 97? \"This letter responds to the request for additional information regarding the weight-bearing X-ray report for James Ortega. The requested imaging was p"
+   },
+   "status": "ok",
+   "latency_ms": 17648,
+   "created_at": "2026-12-06T17:22:25.935636+00:00"
+  },
+  {
+   "id": 83,
+   "agent_run_id": 25,
+   "tool": "llm.followup",
+   "input": {
+    "kind": "appeal",
+    "payer_reason": "Conservative therapy duration not documented",
+    "evidence": 5
+   },
+   "output": {
+    "addressed": false,
+    "evidence_ids": [],
+    "explanation": "The provided evidence does not document any conservative therapy or its duration.",
+    "model": "deepseek-v4-pro",
+    "reasoning": "We need answer JSON only. Need decide if evidence directly answers payer reason \"Conservative therapy duration not documented\". Evidence list has ordered service, provider, diagnosis, imaging, plan. No conservative therapy duration. So addressed false, evidence_ids [], letter \"\", explanation one sentence. Need ensure JSON only."
+   },
+   "status": "ok",
+   "latency_ms": 2799,
+   "created_at": "2026-12-06T17:22:35.736669+00:00"
+  },
+  {
+   "id": 84,
+   "agent_run_id": 26,
+   "tool": "pas.submit",
+   "input": {
+    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$followup",
+    "idempotency_key": "AUTH-1006:37d8450d28687983"
+   },
+   "output": {
+    "review_action": "A1",
+    "display": "Certified in total",
+    "reason": null,
+    "preAuthRef": "PA-D9B28FE213"
+   },
+   "status": "ok",
+   "latency_ms": 157,
+   "created_at": "2026-12-06T17:22:54.900533+00:00"
+  },
+  {
+   "id": 85,
+   "agent_run_id": 27,
+   "tool": "llm.extract",
+   "input": {
+    "note": "upload:CaseDocument/1",
+    "title": "Outside physical therapy discharge summary"
+   },
+   "output": {
+    "kept": 5,
+    "dropped": 0,
+    "model": "deepseek-v4.1-flash",
+    "facts": [
+     {
+      "label": "Conservative therapy",
+      "value": "Physical therapy for lumbar radicular pain, 8 weeks, 14 visits."
+     },
+     {
+      "label": "Conservative therapy",
+      "value": "Core stabilization, nerve glides, home exercise program."
+     },
+     {
+      "label": "Medication",
+      "value": "Gabapentin 300 mg nightly for 6 weeks."
+     },
+     {
+      "label": "Conservative therapy",
+      "value": "No lasting relief of left leg pain."
+     },
+     {
+      "label": "Pain severity",
+      "value": "Pain 6/10 at discharge."
+     }
+    ],
+    "reasoning": "We need answer JSON only. Need extract facts from note with allowed labels, value short plain, quote exact word for word. Need identify facts. Note: \"Outside physical therapy discharge summary\n\nRiverbend Physical Therapy, discharge summary dated 2026-10-30. Patient Linda Park, 68F, attended physical therapy for lumbar radicular pain from 2026-09-04 to 2026-10-30, 8 weeks, 14 visits. Program: core stabilization, nerve glides, home exercise. Also took gabapentin 300 mg nightly for 6 weeks. Outcome: no lasting relief of left leg pain. Pain 6/10 at discharge.\"\n\nNeed extract clinical facts for prior auth. Labels allowed. Facts:\n\nSymptom duration: attended PT for lumbar radicular pain 8 weeks? Could label Symptom duration? It says attended physical therapy 8 weeks, not symptom duration. Could label Conservative therapy: physical therapy for lumbar radicular pain from 2026-09-04 to 2026-10-30, 8 weeks, 14 visits. Value: \"Physical therapy for 8 weeks, 14 visits.\" Quote exact maybe \"attended physical therapy for lumbar radicular pain from 2026-09-04 to 2026-10-30, 8 weeks, 14 visits.\" Need quote exact. Could include program: core stabilization, nerve glides, home exercise under Conservative therapy. Quote \"Program: core stabilization, nerve glides, home exercise.\" Value: \"Core stabilization, nerve glides, home exercise.\" Medication: \"gabapentin 300 mg nightly for 6 weeks.\" Quote exact \"Also took gabapentin 300 mg nightly for 6 weeks.\" Pain severity: \"Pain 6/10 at discharge.\" Quote exact. Functional limitation? \"no lasting relief of left leg pain\" outcome maybe not functional. Could label Conservative therapy outcome? But label must one. \"Outcome: no lasting relief of left leg pain.\" Could label Symptom duration? no. Conservative therapy? value \"No lasting relief of left leg pain after PT.\" quote exact \"Outcome: no lasting relief of left leg pain.\" Is that a fact? yes. Label Conservative therapy maybe. Or Symptom? It's outcome.\n\nNeed not infer. Maybe include Imaging? none. Re"
+   },
+   "status": "ok",
+   "latency_ms": 11712,
+   "created_at": "2026-12-06T17:23:11.913838+00:00"
+  },
+  {
+   "id": 86,
+   "agent_run_id": 28,
+   "tool": "llm.followup",
+   "input": {
+    "kind": "appeal",
+    "payer_reason": "Conservative therapy duration not documented",
+    "evidence": 10
+   },
+   "output": {
+    "addressed": true,
+    "evidence_ids": [
+     105,
+     106,
+     107,
+     108,
+     109
+    ],
+    "explanation": "The evidence documents an 8-week physical therapy course and medication trial, directly answering the payer's conservative therapy duration reason.",
+    "model": "deepseek-v4-pro",
+    "reasoning": "We need answer JSON only per schema. Need decide if evidence directly answers payer reason \"Conservative therapy duration not documented\" for appeal. We have evidence ids 105 conservative therapy physical therapy 8 weeks 14 visits with dates, 106 program, 107 med, 108 no lasting relief. This directly addresses duration. Need write letter 100-180 words plain text, cite only those facts. Need appeal asking overturn. Need return {\"addressed\": true, \"evidence_ids\": [105,106,107,108?], \"letter\": \"...\", \"explanation\": \"...\"}. Need be concise. Ensure letter word count. Need maybe include patient Linda Park, service. Use only facts. We need not mention payer? Let's craft.\n\nEvidence directly answers: conservative therapy duration documented: PT 8 weeks 14 visits from 2026-09-04 to 2026-10-30, core stabilization nerve glides home exercise, gabapentin 300 mg nightly for 6 weeks, no lasting relief, pain 6/10 at discharge. That addresses duration. We can cite 105,106,107,108 maybe 109? Payer reason duration only, but include no relief and med. Might include 105-109? Evidence_ids must only those cited in letter. Need cite only facts. Could cite 105, 106, 107, 108, 109. But duration not documented: 105 directly. The letter should be appeal.\n\nNeed 100-180 words. Let's draft.\n\n\"To Whom It May Concern: I am writing to appeal the denial of 62323 for Linda Park. The payer reason states conservative therapy duration was not documented. The record documents that the patient attended physical therapy for lumbar radicular pain from 2026-09-04 to 2026-10-30, for 8 weeks and 14 visits. The program included core stabilization, nerve glides, and a home exercise program. She also took gabapentin 300 mg nightly for 6 weeks. At discharge, she had no lasting relief of left leg pain, and pain was 6/10. Given this documented duration and lack of response, we ask that the denial be overturned.\"\n\nWord count? Let's count. To Whom It May Concern: (5? \"To\" \"Whom\" \"It\" \"May\" \"Concern:\" maybe 5). I am writ"
+   },
+   "status": "ok",
+   "latency_ms": 19709,
+   "created_at": "2026-12-06T17:23:37.739238+00:00"
+  },
+  {
+   "id": 87,
+   "agent_run_id": 29,
+   "tool": "pas.submit",
+   "input": {
+    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$followup",
+    "idempotency_key": "AUTH-1007:51dc52d111cba614"
+   },
+   "output": {
+    "review_action": "A1",
+    "display": "Certified in total",
+    "reason": "Appeal overturned",
+    "preAuthRef": "PA-6028F852C9"
+   },
+   "status": "ok",
+   "latency_ms": 66,
+   "created_at": "2026-12-06T17:23:54.491916+00:00"
+  },
+  {
+   "id": 88,
+   "agent_run_id": 30,
+   "tool": "llm.extract",
+   "input": {
+    "note": "upload:CaseDocument/2",
+    "title": "Outside PT progress note (scanned, transcribed)"
+   },
+   "output": {
+    "kept": 2,
+    "dropped": 0,
+    "model": "deepseek-v4.1-flash",
+    "facts": [
+     {
+      "label": "Conservative therapy",
+      "value": "Completed 6 weeks of physical therapy with home exercise program"
+     },
+     {
+      "label": "Medication",
+      "value": "Continues naproxen"
+     }
+    ],
+    "reasoning": "We need answer JSON only facts. Need extract from note. Labels allowed. Note text:\n\n\"Lakeview Physical Therapy progress note dated 2026-10-16. Patient Maria Alvarez. Completed physical therapy weeks 5 and 6; total 6 weeks of physical therapy since 2026-09-04 with home exercise program. Radicular pain persists, no lasting relief. Continues naproxen.\"\n\nNeed facts labels. Symptom duration? Radicular pain persists, no lasting relief—not duration. Conservative therapy: Completed PT weeks 5 and 6; total 6 weeks PT since 2026-09-04 with home exercise program. Could label Conservative therapy value \"Completed 6 weeks physical therapy with home exercise program\" quote exact? Need quote copied exactly word for word. We can use quote \"Completed physical therapy weeks 5 and 6; total 6 weeks of physical therapy since 2026-09-04 with home exercise program.\" Value short. Medication: Continues naproxen. quote \"Continues naproxen.\" Symptom? Radicular pain persists, no lasting relief. Label maybe Symptom duration? No duration. Could label \"Exam finding\"? No. \"Functional limitation\"? no. \"Pain severity\"? no. \"Red flags\"? no. \"Plan\"? Continues naproxen maybe plan/med. We should only facts. Could include Conservative therapy and Medication. Also \"Radicular pain persists, no lasting relief\" maybe Symptom duration? It indicates persistence not duration. Label allowed only. Could be \"Symptom duration\" value \"Radicular pain persists with no lasting relief\" quote. But symptom duration label doesn't fit. Could be \"Exam finding\"? Not exam. Maybe no label. But note contains clinical fact; labels limited. \"Conservative therapy\" can include PT. \"Medication\" for naproxen. Also \"Plan\" for continues naproxen? But Medication label better. Need JSON only. Ensure quote exact. Value max 15 words. For conservative: \"Completed 6 weeks of physical therapy with home exercise program\" (10 words) quote exact from note? The quote must be copied exactly word for word; can include whole sentence. \"Completed phys"
+   },
+   "status": "ok",
+   "latency_ms": 9498,
+   "created_at": "2026-12-06T17:24:09.493280+00:00"
+  },
+  {
+   "id": 89,
+   "agent_run_id": 31,
+   "tool": "policy.load",
+   "input": {
+    "payer": "Northwind Health PPO Gold",
+    "cpt": "72148"
+   },
+   "output": {
+    "policy_id": "NWH-IMG-014",
+    "title": "MRI of the lumbar spine",
+    "criteria": 4
+   },
+   "status": "ok",
+   "latency_ms": null,
+   "created_at": "2026-12-06T17:25:17.735991+00:00"
+  },
+  {
+   "id": 90,
+   "agent_run_id": 31,
+   "tool": "llm.match",
+   "input": {
+    "policy_id": "NWH-IMG-014",
+    "criteria": 4
+   },
+   "output": {
+    "met": 4,
+    "not_met": 0,
+    "unknown": 0,
+    "model": "deepseek-v4-pro",
+    "reasoning": "We need answer JSON only. Need evaluate criteria. We need parse evidence. Policy criteria:\n- radiculopathy: Low back pain with radiculopathy or neuro deficit documented. Evidence: diagnosis M54.16 Radiculopathy lumbar region, symptom low back pain radiating to left leg below knee since mid-August 2026, SLR positive, EHL weakness. Met. cite 65,66,71,72 maybe.\n- conservative_6w: At least 6 weeks of conservative therapy (physical therapy, medication) completed without relief. Evidence: id 70 completed 4 weeks PT no lasting relief. id 110 completed 6 weeks of physical therapy total with HEP. Medication naproxen. Is \"without relief\" for 6 weeks? Evidence 110 doesn't say no relief. But evidence 70 says 4 weeks no lasting relief; 110 says completed 6 weeks PT. Need decide if met? It says completed 6 weeks physical therapy, with home exercise program. But relief? Not explicitly says without relief at 6 weeks. However earlier 4 weeks no lasting relief. Conservative therapy includes PT, medication. We can infer completed 6 weeks? The criterion requires \"At least 6 weeks of conservative therapy ... completed without relief.\" Evidence 110 explicitly completed 6 weeks PT. Without relief? Evidence 70 says no lasting relief after 4 weeks, but no statement after 6. Need be careful. The user says evidence clearly shows criterion. If it doesn't mention relief after 6 weeks, maybe unknown? But evidence id 70 says \"so far with no lasting relief\" at 4 weeks, id 110 says completed weeks 5 and 6. Does that show 6 weeks completed but not explicitly outcome. Usually criteria: \"At least 6 weeks conservative therapy completed without relief.\" We have evidence of 6 weeks completed and earlier no relief. But is it enough to show without relief? It says \"Completed physical therapy weeks 5 and 6; total 6 weeks of physical therapy since 2026-09-04 with home exercise program.\" Does not mention relief. The medication continues. Could be \"not_met\" because only 4 weeks no relief? Let's analyze exact.\n\nNeed decide each criterion. The evidence list only:\n63 Ordered\n64 provider\n65 diagnosis radiculopathy\n66 symptom duration low back pain radiate\n67 Naproxen\n68 Referred to PT\n69 pain severity\n70 Completed 4 weeks PT no lasting relief\n71 SLR positive\n72 EHL weakness\n73 Reflexes symmetric\n74 No saddle anesthesia\n75 Plan\n110 Completed 6 weeks PT HEP\n111 Continues naproxen\n\nCriterion 1 radiculopathy: Met. Evidence 65,66,71,72.\nCriterion 2 conservative_6w: At least 6 weeks of conservative therapy completed without relief. Evidence 110: Completed 6 weeks PT, evidence 111 continues naproxen. Evidence 70 no lasting relief at 4 weeks. Does this clearly show without relief? At the 6-week completion record, no mention \"no relief\". But if patient still being planned for MRI (id75) and continuing naproxen, perhaps suggests no relief. But we cannot use outside knowledge or assume missing record. There is evidence plan for MRI after 6 weeks? id75 plan MRI likely before? no date. But we shouldn't assu"
+   },
+   "status": "ok",
+   "latency_ms": 62040,
+   "created_at": "2026-12-06T17:25:17.735991+00:00"
+  },
+  {
+   "id": 91,
+   "agent_run_id": 32,
+   "tool": "request.build_pas",
+   "input": {
+    "cpt": "72148",
+    "supports": 7
+   },
+   "output": {
+    "resources": 4,
+    "payload_hash": "57c8b7734959"
+   },
+   "status": "ok",
+   "latency_ms": null,
+   "created_at": "2026-12-06T17:25:44.810563+00:00"
+  },
+  {
+   "id": 92,
+   "agent_run_id": 32,
+   "tool": "fhir.read:Patient",
+   "input": {
+    "path": "Patient/1114810",
+    "params": {}
+   },
+   "output": {
+    "resource": "Patient/1114810"
+   },
+   "status": "ok",
+   "latency_ms": 479,
+   "created_at": "2026-12-06T17:25:44.810563+00:00"
+  },
+  {
+   "id": 93,
+   "agent_run_id": 32,
+   "tool": "fhir.read:Coverage",
+   "input": {
+    "path": "Coverage",
+    "params": {
+     "patient": "1114810"
+    }
+   },
+   "output": {
+    "entries": 1
+   },
+   "status": "ok",
+   "latency_ms": 151,
+   "created_at": "2026-12-06T17:25:44.810563+00:00"
+  },
+  {
+   "id": 94,
+   "agent_run_id": 32,
+   "tool": "fhir.read:ServiceRequest",
+   "input": {
+    "path": "ServiceRequest/1114813",
+    "params": {}
+   },
+   "output": {
+    "resource": "ServiceRequest/1114813"
+   },
+   "status": "ok",
+   "latency_ms": 140,
+   "created_at": "2026-12-06T17:25:44.810563+00:00"
+  },
+  {
+   "id": 95,
+   "agent_run_id": 32,
+   "tool": "llm.letter",
+   "input": {
+    "criteria_met": 7
+   },
+   "output": {
+    "model": "deepseek-v4-pro",
+    "words": 134,
+    "reasoning": "We need answer letter. Need use only facts given. 120-200 words. Plain text no markdown. Address \"To the utilization review team at <payer>\". End with requesting clinician's name. Mention CPT code and ICD-10 codes. Need craft concise.\n\nWe need parse input. Payer Northwind Health PPO Gold. Patient Maria Alvarez. Service MRI lumbar spine without contrast. CPT 72148. ICD10 [\"M54.16\"]. Requester Dr. Priya Raman. Criteria met includes evidence. Need not add symptoms/dates/results/history not in input. We can use provided evidence. Need include criteria. Need mention CPT and ICD-10 codes. Need letter.\n\nNeed be careful: criteria_met has evidence \"Completed 4 weeks of physical therapy so far with no lasting relief.\" and \"Completed physical therapy weeks 5 and 6; total 6 weeks of physical therapy since 2026-09-04 with home exercise program.\" That implies at least 6 weeks conservative therapy completed. We can say completed 6 weeks physical therapy. Need mention low back pain radiating to left leg below knee since mid-August 2026? Input includes it in evidence. That is a symptom/history given. We can use. Diagnosis M54.16 radiculopathy lumbar region. Positive straight leg raise left at 40 degrees. EHL weakness 4/5 left. No saddle anesthesia. Need maybe mention neurological exam.\n\nNeed plain text no markdown. Word count 120-200. Address exactly. End with requesting clinician name. Need no added dates? We can mention dates from input. The date 2026-09-04 appears. Mid-August 2026. That's okay. Need maybe not add \"request date\" but okay. Need include CPT code 72148 and ICD-10 M54.16. We can write.\n\nPotential letter:\n\nTo the utilization review team at Northwind Health PPO Gold:\n\nI am requesting prior authorization for an MRI lumbar spine without contrast (CPT 72148) for Maria Alvarez. The ICD-10 code is M54.16, radiculopathy, lumbar region.\n\nThe patient has low back pain radiating to the left leg below the knee since mid-August 2026. Neurological examination documents a positive s"
+   },
+   "status": "ok",
+   "latency_ms": 20881,
+   "created_at": "2026-12-06T17:25:44.810563+00:00"
+  },
+  {
+   "id": 96,
+   "agent_run_id": 33,
+   "tool": "portal.submit",
+   "input": {
+    "url": "http://localhost:8000/portal/northwind/auth/NWH-B2B3DAEA",
+    "idempotency_key": "AUTH-1003:57c8b773495910c7"
+   },
+   "output": {
+    "review_action": "A1",
+    "display": "Certified in total",
+    "reason": null,
+    "preAuthRef": "NWH-B2B3DAEA"
+   },
+   "status": "ok",
+   "latency_ms": 9287,
+   "created_at": "2026-12-06T17:41:59.501005+00:00"
+  }
+ ],
+ "case_documents": [
+  {
+   "id": 1,
+   "case_id": "AUTH-1007",
+   "title": "Outside physical therapy discharge summary",
+   "text": "Riverbend Physical Therapy, discharge summary dated 2026-10-30. Patient Linda Park, 68F, attended physical therapy for lumbar radicular pain from 2026-09-04 to 2026-10-30, 8 weeks, 14 visits. Program: core stabilization, nerve glides, home exercise. Also took gabapentin 300 mg nightly for 6 weeks. Outcome: no lasting relief of left leg pain. Pain 6/10 at discharge.",
+   "added_by": "Sara Khan",
+   "created_at": "2026-12-06T17:22:58.705259+00:00"
+  },
+  {
+   "id": 2,
+   "case_id": "AUTH-1003",
+   "title": "Outside PT progress note (scanned, transcribed)",
+   "text": "Lakeview Physical Therapy progress note dated 2026-10-16. Patient Maria Alvarez. Completed physical therapy weeks 5 and 6; total 6 weeks of physical therapy since 2026-09-04 with home exercise program. Radicular pain persists, no lasting relief. Continues naproxen.",
+   "added_by": "Sara Khan",
+   "created_at": "2026-12-06T17:23:58.475947+00:00"
+  }
+ ]
+}
