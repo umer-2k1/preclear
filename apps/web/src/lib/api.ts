@@ -32,8 +32,24 @@ export type Case = {
   stage: CaseStage
   status: CaseStatus
   next_action: string | null
+  coverage: Coverage | null
   created_at: string
   updated_at: string
+}
+
+/** Coverage agent summary (SPEC-004). */
+export type Coverage = {
+  decision: 'required' | 'not_required' | 'unknown'
+  reason: string
+  rule_source: string | null
+  active: boolean | null
+  plan: string | null
+  payer_name: string | null
+  member_id: string | null
+  pa_hints: string[]
+  stedi_control_number: string | null
+  test_member: boolean
+  checked_at: string
 }
 
 export type AuditEvent = {
