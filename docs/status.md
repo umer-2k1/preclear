@@ -16,6 +16,7 @@
 - SPEC-010 follow-up: outside records as text (D-023), info replies and appeals drafted from evidence, approval gate for each, `/follow-up` page. **M5 done.**
 - SPEC-011 audit replay and cost: `/audit` replay player, tokens and estimated cost per agent and case (D-024).
 - SPEC-009 portal and browser agent: fictional Northwind Health portal in the API, Playwright agent by field label with cursor overlay and screenshots (D-025), `/browser` page and case panel. **M4 done.**
+- SPEC-012 demo snapshots: `scripts.snapshot` save, load, rewind; `api/demo/full-story` and `api/demo/portal-ready` (loaded now).
 - Polish: dashboard KPIs (approved, cost per case), product tour (`/tour`), README.
 - GitHub: private repo `umer-2k1/preclear`, pushed.
 
@@ -35,10 +36,9 @@ Demo data: `cd api && .venv/bin/python -m scripts.seed_hapi`, then "Import order
 
 ## Next step
 All planned specs are done. Ideas for later (owner to choose):
-1. Record and replay build: a fixed copy of the demo data so the app runs without sandboxes (cut from SPEC-011).
-2. A `computer` or `vision` model for portals whose labels change, and for scanned PDFs (D-023, D-025).
-3. Portal quirks from the first plan: TOTP sign in, session timeout, layout change.
-4. Demo video and a public deploy (ask the owner first: publishing is public).
+1. A `computer` or `vision` model for portals whose labels change, and for scanned PDFs (D-023, D-025).
+2. Portal quirks from the first plan: TOTP sign in, session timeout, layout change.
+3. Demo video and a public deploy (ask the owner first: publishing is public).
 
 ## Waiting on owner
 - Ideas for the browser agent beyond D-025 (D-011).
@@ -46,7 +46,7 @@ All planned specs are done. Ideas for later (owner to choose):
 - Model choice for `vision` and `computer` roles (not Claude).
 
 ## Notes for the next agent
-- Demo reset: `cd api && .venv/bin/python -m scripts.reset_demo` is a dry run; `--yes` clears all cases and restarts at AUTH-1001. Last reset 2026-12-06. State now: AUTH-1001/1002 Epic (payer unknown, review); AUTH-1003 Maria approved via the Northwind portal (browser session 1); AUTH-1004 approved via PAS; AUTH-1005 missing records (PT evaluation gap); AUTH-1006 pended then approved after reply; AUTH-1007 denied then overturned on appeal; AUTH-1008 X-ray, no auth needed. After a reset, Maria's case stops at the submit gate again, which is the best live demo of the portal run.
+- Demo reset: `cd api && .venv/bin/python -m scripts.reset_demo` is a dry run; `--yes` clears all cases and restarts at AUTH-1001. Last reset 2026-12-06. State now: AUTH-1001/1002 Epic (payer unknown, review); AUTH-1003 Maria approved via the Northwind portal (browser session 1); AUTH-1004 approved via PAS; AUTH-1005 missing records (PT evaluation gap); AUTH-1006 pended then approved after reply; AUTH-1007 denied then overturned on appeal; AUTH-1008 X-ray, no auth needed. Loaded now: snapshot `portal-ready` (same state, but AUTH-1003 waits at the submit gate). `scripts.snapshot load full-story --yes` gives the finished state.
 - Commit small and push often. Real changes only.
 - Browser agent screenshots are in `api/data/screenshots/` (git-ignored). `reset_demo` does not delete them.
 - `pnpm-workspace.yaml` has a `minimumReleaseAgeExclude` for one font package, added by pnpm 12 during install.
