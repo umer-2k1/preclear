@@ -5,5 +5,9 @@
     "dev:web": "pnpm --filter web dev",
     "build:web": "pnpm --filter web build",
     "dev:api": "cd api && .venv/bin/uvicorn app.main:app --reload --port 8000"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22.12"
   }
 }
