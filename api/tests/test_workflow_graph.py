@@ -9,6 +9,9 @@ def test_route_picks_agent_by_stage():
     assert route("policy_match", "agent_working") == "policy_match"
     assert route("prepare", "agent_working") == "prepare"
     assert route("submit", "agent_working") == "submit"
+    assert route("follow_up", "payer_pended") == "follow_up"
+    assert route("follow_up", "denied") == "follow_up"
+    assert route("follow_up", "needs_review") == END
 
 
 def test_route_ends_at_gates_and_unbuilt_stages():
