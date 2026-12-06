@@ -61,6 +61,18 @@ export type AuditEvent = {
   created_at: string
 }
 
+/** A chart fact with its source (SPEC-005). */
+export type Evidence = {
+  id: number
+  label: string
+  value: string
+  source_type: 'fhir' | 'document' | 'human'
+  source_ref: string
+  quote: string | null
+}
+
+export type CaseDetail = Case & { evidence: Evidence[]; audit: AuditEvent[] }
+
 export type ScanResult = {
   source: 'epic' | 'hapi'
   created: number
