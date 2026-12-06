@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.routes import cases, coverage, evidence, health, intake, policy, reviews, workflow
+from app.routes import cases, coverage, evidence, health, intake, mock_payer, policy, reviews, workflow
 
 app = FastAPI(title="Preclear API", version=__version__)
 
@@ -22,3 +22,4 @@ app.include_router(evidence.router)
 app.include_router(workflow.router)
 app.include_router(policy.router)
 app.include_router(reviews.router)
+app.include_router(mock_payer.router)
