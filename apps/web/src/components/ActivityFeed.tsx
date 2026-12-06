@@ -1,4 +1,4 @@
-import { FilePlus2, FileSearch, Inbox, ShieldCheck } from 'lucide-react'
+import { FilePlus2, FileSearch, Inbox, ListChecks, ShieldCheck } from 'lucide-react'
 
 import type { AuditEvent } from '@/lib/api'
 
@@ -15,9 +15,10 @@ const LABEL: Record<string, string> = {
   'coverage.eligibility_checked': 'checked eligibility with Stedi (270/271)',
   'coverage.decided': 'decided prior auth need',
   'evidence.collected': 'collected chart evidence',
+  'policy.matched': 'checked payer policy criteria',
 }
 
-const ICON = { intake: FilePlus2, coverage: ShieldCheck, evidence: FileSearch } as const
+const ICON = { intake: FilePlus2, coverage: ShieldCheck, evidence: FileSearch, policy: ListChecks } as const
 
 export function ActivityFeed({ events }: { events: AuditEvent[] }) {
   if (!events.length) return <div className="px-3.5 py-6 text-center text-ink-3">No agent activity yet.</div>
@@ -40,6 +41,7 @@ export function ActivityFeed({ events }: { events: AuditEvent[] }) {
               {typeof e.detail.source === 'string' && ` · ${e.detail.source}`}
               {typeof e.detail.decision === 'string' && ` · ${e.detail.decision.replace('_', ' ')}`}
               {typeof e.detail.note_facts === 'number' && ` · ${e.detail.note_facts} note facts`}
+              {typeof e.detail.met === 'number' && ` · ${e.detail.met} met, ${Number(e.detail.not_met) + Number(e.detail.unknown)} gaps`}
             </div>
           </div>
         </div>
