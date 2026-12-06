@@ -61,6 +61,7 @@ export type CaseRequest = {
   payload_hash: string
   supports: number
   prepared_at: string
+  followup?: { kind: 'info_reply' | 'appeal'; reason: string; letter: string; evidence_ids: number[]; sent: boolean }
 }
 
 export type ReviewItem = {

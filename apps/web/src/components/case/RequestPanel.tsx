@@ -8,12 +8,20 @@ function Json({ value }: { value: unknown }) {
 /** The prepared request: letter, X12 278 view and the Da Vinci PAS bundle. */
 export function RequestPanel({ request }: { request: CaseRequest }) {
   return (
-    <Tabs defaultValue="letter" className="px-3.5 py-3">
+    <Tabs defaultValue={request.followup ? 'followup' : 'letter'} className="px-3.5 py-3">
       <TabsList>
+        {request.followup && <TabsTrigger value="followup">{request.followup.kind === 'appeal' ? 'Appeal' : 'Reply to payer'}</TabsTrigger>}
         <TabsTrigger value="letter">Letter</TabsTrigger>
         <TabsTrigger value="x12">X12 278</TabsTrigger>
         <TabsTrigger value="pas">PAS bundle</TabsTrigger>
       </TabsList>
+      {request.followup && (
+        <TabsContent value="followup">
+          <p className="mt-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900">Payer: {request.followup.reason}</p>
+          <p className="mt-2 text-[13px] leading-relaxed whitespace-pre-wrap">{request.followup.letter}</p>
+          <p className="mt-1 text-[11px] text-ink-4">Cites evidence {request.followup.evidence_ids.join(', ')} · {request.followup.sent ? 'sent' : 'not sent yet'}</p>
+        </TabsContent>
+      )}
       <TabsContent value="letter">
         {request.letter
           ? <p className="mt-2 text-[13px] leading-relaxed whitespace-pre-wrap">{request.letter}</p>
