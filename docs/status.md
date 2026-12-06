@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-12-06 · **Commits:** ~159 of the 300 target
+**Last updated:** 2026-12-06 · **Commits:** ~194 of the 300 target
 
 ## Done
 - M0: accounts (Epic, Stedi, OpenCode Go, Neon), all tested.
@@ -10,6 +10,7 @@
 - SPEC-003 intake: Epic sandbox + seeded HAPI orders become cases. Dashboard and Cases pages show real data. **M1 done.**
 - SPEC-004 coverage: real Stedi 270/271 per case, PA required / not required / unknown, `coverage_unknown` review for unknowns, eligibility line in the Cases table.
 - SPEC-005 evidence: FHIR facts + LLM note facts with exact quotes, quote check, agent run and tool call records, case detail page. **M2 done.**
+- SPEC-006 workflow: LangGraph graph (load → coverage → evidence), streamed run (`POST /api/cases/{id}/run`), assistant-ui agent thread on the case page with reasoning and tool calls, workflow graph page.
 - GitHub: private repo `umer-2k1/preclear`, pushed.
 
 ## How to run
@@ -27,8 +28,8 @@ Demo data: `cd api && .venv/bin/python -m scripts.seed_hapi`, then "Import order
 - Nothing.
 
 ## Next step
-1. Write and build SPEC-006: LangGraph workflow (intake → coverage → evidence → policy match as graph nodes) and the agent thread on the case page with assistant-ui (reasoning steps, tool calls, artifacts).
-2. Then SPEC-007 policy match (Aisha's PT case must show "missing records": PT initial evaluation not in chart).
+1. Write and build SPEC-007 policy match: payer policy criteria per CPT (fictional payers), match each criterion to evidence (met / not met / unknown with evidence ids), add a `policy_match` node to the graph. Aisha's PT case (AUTH-1009) must show "missing records" (PT initial evaluation not in chart). Maria's MRI case shows the PT weeks gap.
+2. Then SPEC-008 approval gate (LangGraph interrupt + checkpointer), PAS mock, payer portal and browser agent.
 
 ## Waiting on owner
 - Ideas for the browser agent and computer use (D-011).
