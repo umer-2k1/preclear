@@ -205,3 +205,15 @@ class BrowserSession(TimestampMixin, Base):
     portal: Mapped[str] = mapped_column(String(80))
     status: Mapped[str] = mapped_column(String(20), default="running")
     steps: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+
+
+class CaseDocument(TimestampMixin, Base):
+    """An outside record added by staff (SPEC-010). Text until a vision model reads PDFs (D-023)."""
+
+    __tablename__ = "case_documents"
+
+    id: Mapped[int] = mapped_column(Integer, Identity(), primary_key=True)
+    case_id: Mapped[str] = mapped_column(ForeignKey("cases.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    text: Mapped[str] = mapped_column(Text)
+    added_by: Mapped[str] = mapped_column(String(120))
