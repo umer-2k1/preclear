@@ -15,3 +15,4 @@ One spec per feature. Write the spec before the code. Template: [_template.md](_
 | [SPEC-009](SPEC-009-portal-browser-agent.md) | Payer portal and browser agent | M4 | done |
 | [SPEC-010](SPEC-010-follow-up.md) | Follow-up: records, info requests, denials, appeals | M5 | done |
 | [SPEC-011](SPEC-011-audit-replay-cost.md) | Audit replay and cost tracking | M6 | done |
+| [SPEC-012](SPEC-012-demo-snapshots.md) | Record and replay demo snapshots | M6 | done |
