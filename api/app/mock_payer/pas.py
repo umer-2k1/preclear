@@ -11,6 +11,7 @@ REVIEW_ACTION = "https://codesystem.x12.org/005010/306"
 OUTCOMES: dict[tuple[str, str], tuple[str, str, str | None]] = {
     ("Lakeshore HMO", "74160"): ("A1", "Certified in total", None),
     ("Summit Choice", "73721"): ("A4", "Pended", "Additional information requested: weight-bearing X-ray report"),
+    ("Northwind Health", "72148"): ("A1", "Certified in total", None),  # via the portal (SPEC-009)
     ("Lakeshore HMO", "62323"): ("A3", "Not certified", "Conservative therapy duration not documented"),
 }
 DEFAULT = ("A4", "Pended", "Under clinical review")
