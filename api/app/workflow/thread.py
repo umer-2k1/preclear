@@ -13,6 +13,7 @@ AGENT_NAME = {
     "intake_agent": "Intake agent",
     "coverage_agent": "Coverage agent",
     "evidence_agent": "Evidence agent",
+    "policy_agent": "Policy agent",
 }
 
 
@@ -101,6 +102,29 @@ def _evidence(ev: dict, run: dict | None, calls: list[dict]) -> Msg:
     return _msg(ev, parts, meta)
 
 
+def _policy(ev: dict, run: dict | None, calls: list[dict]) -> Msg:
+    d = ev["detail"]
+    if not d.get("policy_id"):
+        return _msg(ev, [{"type": "reasoning", "text": "Look up the payer policy for this payer and CPT."},
+                         {"type": "text", "text": "No policy on file. Sent to human review."}])
+    parts: list[Part] = [{"type": "reasoning", "text": (
+        "Load the payer's medical policy for this service. Check each criterion against the saved evidence only. "
+        "Code rules: 'met' needs at least one cited evidence item; anything not shown stays unknown."
+    )}]
+    for c in calls:
+        out = c.get("output") or {}
+        if c["tool"] == "llm.match" and out.get("reasoning"):
+            parts.append({"type": "reasoning", "text": f"Model reasoning: {out['reasoning']}"})
+        parts.append(_tool(f"tc-{c['id']}", c["tool"], c["input"], {k: v for k, v in out.items() if k != "reasoning"}))
+    gaps = d.get("not_met", 0) + d.get("unknown", 0)
+    parts.append({"type": "text", "text": (
+        f"Policy {d['policy_id']}: {d.get('met', 0)} met, {d.get('not_met', 0)} not met, {d.get('unknown', 0)} unknown. "
+        + ("All criteria met. Ready to prepare the request." if not gaps else f"{gaps} gap(s) sent to the clinic as tasks.")
+    )})
+    meta = {k: run.get(k) for k in ("model", "tokens_in", "tokens_out", "latency_ms")} if run else {}
+    return _msg(ev, parts, meta)
+
+
 def build_thread(case: dict, events: list[dict], runs: dict[int, dict], calls: dict[int, list[dict]]) -> list[Msg]:
     """events: audit rows oldest first. runs/calls keyed by agent_run id."""
     out: list[Msg] = []
@@ -117,6 +141,9 @@ def build_thread(case: dict, events: list[dict], runs: dict[int, dict], calls: d
         elif action == "evidence.collected":
             rid = ev["detail"].get("agent_run_id")
             out.append(_evidence(ev, runs.get(rid), calls.get(rid, [])))
+        elif action == "policy.matched":
+            rid = ev["detail"].get("agent_run_id")
+            out.append(_policy(ev, runs.get(rid), calls.get(rid, [])))
         else:
             out.append(_msg(ev, [{"type": "text", "text": action}]))
     return out
