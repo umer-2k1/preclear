@@ -52,3 +52,6 @@ The Epic sandbox has real orders but no MRI orders and no Coverage, and our app 
 
 ### D-017 · 2026-12-06 · "PA required?" from a payer rule table, not the 271
 Stedi test mode returns only fixed mock members, and their 271s carry no usable prior auth indicator for imaging. The 271 decides "is the patient covered?". A small payer rule table (payer + CPT) decides "PA required?", with a source label on each rule. Any pair not in the table is "unknown" and goes to human review. Our fictional payers map to Stedi mock members. **Status:** active.
+
+### D-018 · 2026-12-06 · OpenCode Go session header on every LLM call
+OpenCode Go rejects chat calls without `x-opencode-session` ("cannot be routed efficiently"). Its docs ask clients to send one stable ID per conversation and their own User-Agent. `app/llm.py` sends `x-opencode-session: preclear-<case>-<node>` (one per agent run) and `User-Agent: preclear/0.1`. Note: the docs say Go is designed for coding agents and traffic is monitored; owner to confirm this use is fine or pick another provider. **Status:** active, owner to confirm.
