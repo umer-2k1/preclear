@@ -49,3 +49,6 @@ Owner did not want "Auth" in the name. Folder and docs use Preclear. Epic app is
 
 ### D-016 · 2026-12-06 · Two FHIR sources: Epic sandbox and seeded HAPI
 The Epic sandbox has real orders but no MRI orders and no Coverage, and our app cannot write to it. Intake reads Epic (real orders, mostly labs and X-rays that become skips or "no auth needed") and a seeded public HAPI FHIR server (our prior auth scenarios). Same FHIR code path for both. **Status:** active.
+
+### D-017 · 2026-12-06 · "PA required?" from a payer rule table, not the 271
+Stedi test mode returns only fixed mock members, and their 271s carry no usable prior auth indicator for imaging. The 271 decides "is the patient covered?". A small payer rule table (payer + CPT) decides "PA required?", with a source label on each rule. Any pair not in the table is "unknown" and goes to human review. Our fictional payers map to Stedi mock members. **Status:** active.
