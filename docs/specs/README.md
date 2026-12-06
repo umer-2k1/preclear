@@ -14,4 +14,4 @@ One spec per feature. Write the spec before the code. Template: [_template.md](_
 | [SPEC-008](SPEC-008-request-approval-submit.md) | Request (PAS bundle, 278), human approval, PAS mock submit | M4 | done |
 | SPEC-009 | Payer portal app and browser agent | M4 | to write (waits on owner ideas) |
 | [SPEC-010](SPEC-010-follow-up.md) | Follow-up: records, info requests, denials, appeals | M5 | done |
-| SPEC-011 | Audit replay, cost tracking, record and replay build | M6 | to write |
+| [SPEC-011](SPEC-011-audit-replay-cost.md) | Audit replay and cost tracking | M6 | done |
