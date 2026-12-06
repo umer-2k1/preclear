@@ -1,4 +1,4 @@
-import { BookOpen, Bot, ChevronRight, Database, Network, Wrench } from 'lucide-react'
+import { BookOpen, Bot, ChevronRight, Database, FileText, Network, Send, Wrench } from 'lucide-react'
 
 const TOOL: Record<string, { label: string; Icon: typeof Wrench; cls: string }> = {
   'fhir.read': { label: 'FHIR read', Icon: Database, cls: 'text-sky-600 bg-sky-50' },
@@ -7,6 +7,9 @@ const TOOL: Record<string, { label: string; Icon: typeof Wrench; cls: string }> 
   'llm.extract': { label: 'LLM extract', Icon: Bot, cls: 'text-violet-700 bg-violet-50' },
   'policy.load': { label: 'Load payer policy', Icon: BookOpen, cls: 'text-amber-700 bg-amber-50' },
   'llm.match': { label: 'LLM criteria match', Icon: Bot, cls: 'text-violet-700 bg-violet-50' },
+  'llm.letter': { label: 'LLM letter', Icon: Bot, cls: 'text-violet-700 bg-violet-50' },
+  'request.build_pas': { label: 'Build PAS bundle', Icon: FileText, cls: 'text-sky-700 bg-sky-50' },
+  'pas.submit': { label: 'PAS Claim/$submit', Icon: Send, cls: 'text-emerald-700 bg-emerald-50' },
 }
 
 function toolInfo(name: string) {
