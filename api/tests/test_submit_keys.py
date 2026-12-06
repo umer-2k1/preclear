@@ -16,3 +16,10 @@ def test_review_actions_map_to_case_states():
     assert RESULT["A1"][:2] == ("closed", "approved")
     assert RESULT["A3"][:2] == ("follow_up", "denied")
     assert RESULT["A4"][:2] == ("follow_up", "payer_pended")
+
+
+def test_channel_for_payer():
+    from app.request.submit import channel_for
+    assert channel_for("Northwind Health PPO Gold") == "portal"
+    assert channel_for("Lakeshore HMO Select") == "pas"
+    assert channel_for(None) == "pas"
