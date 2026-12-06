@@ -170,9 +170,13 @@ def _review(ev: dict) -> Msg:
 
 def _submit(sent: dict | None, responded: dict, run: dict | None, calls: list[dict]) -> Msg:
     d = responded["detail"]
+    how = ("This payer has no PAS API, so the browser agent signs in to its provider portal, fills the form by "
+           "field labels and reads the decision from the page (fictional portal in this demo)."
+           if d.get("channel") == "portal" else
+           "Then POST the bundle to the payer's PAS Claim/$submit endpoint (mock in this demo).")
     parts: list[Part] = [{"type": "reasoning", "text": (
         "Approved by a person. Reserve the submission with an idempotency key first, so a retry can never send "
-        "twice. Then POST the bundle to the payer's PAS Claim/$submit endpoint (mock in this demo)."
+        "twice. " + how
     )}]
     parts += _tool_parts(calls)
     outcome = {"A1": "Approved.", "A4": "Pended by the payer.", "A3": "Denied by the payer."}.get(d.get("review_action"), "")
