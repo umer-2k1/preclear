@@ -55,3 +55,6 @@ Stedi test mode returns only fixed mock members, and their 271s carry no usable 
 
 ### D-018 · 2026-12-06 · OpenCode Go session header on every LLM call
 OpenCode Go rejects chat calls without `x-opencode-session` ("cannot be routed efficiently"). Its docs ask clients to send one stable ID per conversation and their own User-Agent. `app/llm.py` sends `x-opencode-session: preclear-<case>-<node>` (one per agent run) and `User-Agent: preclear/0.1`. Owner confirmed 2026-12-06: keep OpenCode Go for this demo. Quota check: `GET https://opencode.ai/inference/go/v1/usage` (rolling 5 h, weekly, monthly). **Status:** active.
+
+### D-019 · 2026-12-06 · assistant-ui via external store, thread built from saved records
+The thread is read-only and built by the API from `audit_events`, `agent_runs` and `tool_calls`, so past runs and live runs look the same and nothing extra is stored. The web uses assistant-ui's `useExternalStoreRuntime` with our own message list. A run streams Server-Sent Events from FastAPI; the page refetches the thread on each event. The LangGraph graph only routes; agents stay plain services. **Status:** active.
