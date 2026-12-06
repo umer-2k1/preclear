@@ -70,3 +70,6 @@ No free real PAS endpoint accepts our fictional payers. A mock implements the Da
 
 ### D-023 · 2026-12-06 · Outside records as text until a vision model is chosen
 Owner asked the agent to proceed without blocking. Scanned PDFs need the `vision` role, and no non-Claude vision model is chosen yet. Staff add outside records as text (paste or .txt upload). They go through the same extract prompt and quote check as chart notes, with source `upload:CaseDocument/<id>`. A vision step can later turn a PDF into this text without changing the rest. **Status:** active.
+
+### D-024 · 2026-12-06 · Model cost is a list-price estimate
+OpenCode Go is a flat monthly plan, so there is no cost per call to read back. Each agent run stores tokens in and out. A price table in `llm_roles.yaml` (USD per 1M tokens, per model) turns tokens into an estimated cost when the `agent_runs` row is saved. The UI labels it "Est. cost". The prices are estimates for the demo; change them in the YAML, no code change. **Status:** active.
