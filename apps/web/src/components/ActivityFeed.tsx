@@ -22,6 +22,7 @@ export const EVENT_LABEL: Record<string, string> = {
   'payer.responded': 'answered',
   'followup.drafted': 'drafted a payer follow-up',
   'document.added': 'added an outside record',
+  'browser.session': 'ran the browser agent on the payer portal',
 }
 
 const ICON = { intake: FilePlus2, coverage: ShieldCheck, evidence: FileSearch, policy: ListChecks } as const
