@@ -5,7 +5,7 @@ import {
   useExternalStoreRuntime,
   type ThreadMessageLike,
 } from '@assistant-ui/react'
-import { Bot, FilePlus2, FileSearch, ListChecks, ShieldCheck } from 'lucide-react'
+import { Bot, FilePlus2, FileSearch, FileText, ListChecks, Send, ShieldCheck, UserCheck } from 'lucide-react'
 
 import type { ThreadMsg } from '@/lib/thread'
 
@@ -17,14 +17,16 @@ const AGENT_ICON: Record<string, typeof Bot> = {
   'Coverage agent': ShieldCheck,
   'Evidence agent': FileSearch,
   'Policy agent': ListChecks,
+  'Prepare agent': FileText,
+  'Submit agent': Send,
 }
 
 const convert = (m: ThreadMsg): ThreadMessageLike => ({
   id: m.id,
-  role: 'assistant',
+  role: m.role ?? 'assistant',
   createdAt: new Date(m.created_at),
   content: m.parts as ThreadMessageLike['content'],
-  status: { type: 'complete', reason: 'stop' },
+  ...(m.role === 'user' ? {} : { status: { type: 'complete', reason: 'stop' } as const }),
   metadata: { custom: { agent: m.agent, ...m.meta } },
 })
 
@@ -44,12 +46,13 @@ function AgentMessage() {
   )
 }
 
-function Header({ agent, created, meta }: { agent: string; created: Date; meta: Record<string, unknown> }) {
-  const Icon = AGENT_ICON[agent] ?? Bot
+function Header({ agent, created, meta, human }: { agent: string; created: Date; meta: Record<string, unknown>; human: boolean }) {
+  const Icon = human ? UserCheck : AGENT_ICON[agent] ?? Bot
   return (
     <div className="flex items-center gap-2">
-      <span className="grid size-6.5 place-items-center rounded-md bg-brand-bg text-brand"><Icon className="size-3.5" /></span>
+      <span className={`grid size-6.5 place-items-center rounded-md ${human ? 'bg-amber-100 text-amber-800' : 'bg-brand-bg text-brand'}`}><Icon className="size-3.5" /></span>
       <b className="text-[13px] font-semibold">{agent}</b>
+      {human && <span className="rounded bg-amber-100 px-1.5 text-[10.5px] font-medium text-amber-800">Human decision</span>}
       <span className="text-[11px] text-ink-4">{created.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
       {typeof meta.model === 'string' && (
         <span className="ml-auto rounded bg-violet-50 px-1.5 font-mono text-[10.5px] text-violet-700">
@@ -73,7 +76,7 @@ export function AgentThread({ messages, isRunning }: { messages: ThreadMsg[]; is
               const meta = (message.metadata?.custom ?? {}) as Record<string, unknown>
               return (
                 <div className="relative">
-                  <Header agent={String(meta.agent ?? 'Agent')} created={message.createdAt} meta={meta} />
+                  <Header agent={String(meta.agent ?? 'Agent')} created={message.createdAt} meta={meta} human={message.role === 'user'} />
                   <AgentMessage />
                 </div>
               )
