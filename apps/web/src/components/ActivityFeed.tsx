@@ -1,0 +1,38 @@
+import { FilePlus2, Inbox } from 'lucide-react'
+
+import type { AuditEvent } from '@/lib/api'
+
+function ago(iso: string) {
+  const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000)
+  if (s < 60) return 'just now'
+  if (s < 3600) return `${Math.floor(s / 60)} min ago`
+  if (s < 86400) return `${Math.floor(s / 3600)} h ago`
+  return `${Math.floor(s / 86400)} d ago`
+}
+
+const LABEL: Record<string, string> = {
+  'intake.case_created': 'created case from a new order',
+}
+
+export function ActivityFeed({ events }: { events: AuditEvent[] }) {
+  if (!events.length) return <div className="px-3.5 py-6 text-center text-ink-3">No agent activity yet.</div>
+  return (
+    <div className="flex flex-col">
+      {events.map((e) => (
+        <div key={e.id} className="flex gap-2.5 border-b border-[#efeeea] px-3.5 py-2.5 last:border-0">
+          <div className="grid size-6.5 shrink-0 place-items-center rounded-md bg-brand-bg text-brand">
+            {e.action.startsWith('intake') ? <FilePlus2 className="size-3.5" /> : <Inbox className="size-3.5" />}
+          </div>
+          <div className="leading-snug">
+            <b className="font-semibold capitalize">{e.actor.replace('_', ' ')}</b> {LABEL[e.action] ?? e.action}{' '}
+            <span className="font-mono text-xs">{e.case_id}</span>
+            {typeof e.detail.service === 'string' && <span className="text-ink-3"> · {e.detail.service}</span>}
+            <div className="mt-0.5 text-[11px] text-ink-4">
+              {ago(e.created_at)} · {String(e.detail.source ?? '')}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
