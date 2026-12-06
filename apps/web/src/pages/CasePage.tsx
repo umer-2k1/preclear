@@ -1,10 +1,11 @@
-import { Activity, ArrowLeft, ClipboardList, FilePlus2, FileSearch, FileText, ListChecks, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
+import { Activity, ArrowLeft, ClipboardList, FilePlus2, FileSearch, FileText, Globe, ListChecks, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { ActivityFeed } from '@/components/ActivityFeed'
 import { AddRecordForm } from '@/components/case/AddRecordForm'
 import { ApprovalBar } from '@/components/case/ApprovalBar'
+import { BrowserReplay } from '@/components/browser/BrowserReplay'
 import { CoverageCard } from '@/components/case/CoverageCard'
 import { CriteriaChecklist } from '@/components/case/CriteriaChecklist'
 import { EvidenceList } from '@/components/case/EvidenceList'
@@ -18,7 +19,7 @@ import { StatusPill } from '@/components/StatusPill'
 import { AgentThread } from '@/components/thread/AgentThread'
 import { useCaseRun } from '@/components/thread/useCaseRun'
 import { Button } from '@/components/ui/button'
-import type { CaseDetail } from '@/lib/api'
+import type { BrowserSession, CaseDetail } from '@/lib/api'
 import { STATUS, sourceOf } from '@/lib/caseStatus'
 import type { ThreadMsg } from '@/lib/thread'
 import { useApi } from '@/lib/useApi'
@@ -27,11 +28,14 @@ export function CasePage() {
   const { id = '' } = useParams()
   const { data: c, error, reload } = useApi<CaseDetail>(`/cases/${id}`)
   const thread = useApi<ThreadMsg[]>(`/cases/${id}/thread`)
+  const portal = useApi<BrowserSession[]>(`/browser-sessions?case_id=${id}`)
   const reloadThread = thread.reload
+  const reloadPortal = portal.reload
   const refresh = useCallback(() => {
     void reload()
     void reloadThread()
-  }, [reload, reloadThread])
+    void reloadPortal()
+  }, [reload, reloadThread, reloadPortal])
   const { run, running, line } = useCaseRun(id, refresh)
 
   if (error) return <Page><p className="text-st-red">Could not load {id}: {error}</p></Page>
@@ -86,6 +90,11 @@ export function CasePage() {
             )}
             {thread.data?.length ? <AgentThread messages={thread.data} isRunning={running} /> : <div className="px-4 py-8 text-center text-ink-3">{thread.loading ? 'Loading agent steps…' : thread.error ? `Could not load the thread: ${thread.error}` : 'No agent steps yet.'}</div>}
           </Panel>
+          {portal.data?.[0] && (
+            <Panel icon={Globe} title="Payer portal session" meta={`browser agent · ${portal.data[0].portal} · ${portal.data[0].steps.length} steps`}>
+              <BrowserReplay key={portal.data[0].id} session={portal.data[0]} />
+            </Panel>
+          )}
           {c.request && (
             <Panel icon={FileText} title="Prior auth request" meta="Da Vinci PAS · X12 278 · letter">
               <RequestPanel request={c.request} />
