@@ -6,6 +6,7 @@ import { DashboardPage } from '@/pages/DashboardPage'
 import { IntegrationsPage } from '@/pages/IntegrationsPage'
 import { CasePage } from '@/pages/CasePage'
 import { Placeholder } from '@/pages/Placeholder'
+import { ReviewPage } from '@/pages/ReviewPage'
 import { WorkflowPage } from '@/pages/WorkflowPage'
 
 export default function App() {
@@ -17,7 +18,7 @@ export default function App() {
           <Route path="tour" element={<Placeholder title="Product tour" spec="SPEC-010" note="Feature overview." />} />
           <Route path="cases" element={<CasesPage />} />
           <Route path="cases/:id" element={<CasePage />} />
-          <Route path="review" element={<Placeholder title="Review queue" spec="SPEC-008" note="Human approval gates." />} />
+          <Route path="review" element={<ReviewPage />} />
           <Route path="browser" element={<Placeholder title="Browser sessions" spec="SPEC-008" note="Live payer portal runs." />} />
           <Route path="follow-up" element={<Placeholder title="Payer follow-up" spec="SPEC-009" note="Pended, info requests, decisions." />} />
           <Route path="graph" element={<WorkflowPage />} />
