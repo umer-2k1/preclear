@@ -4,7 +4,7 @@ import { DownloadCloud, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { postJson, type ScanResult } from '@/lib/api'
 
-/** Runs the Intake agent on both FHIR sources (Epic sandbox, seeded HAPI). */
+/** Runs the Intake agent on both FHIR sources, then the Coverage agent on the new cases. */
 export function ImportOrdersButton({ onDone }: { onDone: () => void }) {
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<string | null>(null)
@@ -16,10 +16,13 @@ export function ImportOrdersButton({ onDone }: { onDone: () => void }) {
       const res = await Promise.all(
         (['epic', 'hapi'] as const).map((source) => postJson<ScanResult>('/intake/scan', { source })),
       )
+      // Coverage agent: one Stedi eligibility check per new case (SPEC-004).
+      const checked = Object.keys(await postJson<Record<string, unknown>>('/coverage/run', {})).length
       setMsg(
-        res
-          .map((r) => `${r.source === 'epic' ? 'Epic' : 'Demo EHR'}: ${r.created} new, ${r.duplicate} existing, ${r.skipped} skipped${r.error ? `, ${r.error} errors` : ''}`)
-          .join(' · '),
+        [
+          ...res.map((r) => `${r.source === 'epic' ? 'Epic' : 'Demo EHR'}: ${r.created} new, ${r.duplicate} existing, ${r.skipped} skipped${r.error ? `, ${r.error} errors` : ''}`),
+          `Eligibility: ${checked} checked`,
+        ].join(' · '),
       )
       onDone()
     } catch (e) {
