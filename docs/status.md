@@ -37,5 +37,6 @@ Demo data: `cd api && .venv/bin/python -m scripts.seed_hapi`, then "Import order
 - Model choice for `vision` and `computer` roles (not Claude).
 
 ## Notes for the next agent
+- Demo reset: `cd api && .venv/bin/python -m scripts.reset_demo` is a dry run; `--yes` clears all cases and restarts at AUTH-1001. Last reset 2026-12-06: AUTH-1001/1002 Epic (payer unknown, review), AUTH-1003 to 1007 demo (at policy match), AUTH-1008 X-ray (closed, no auth needed).
 - Commit small and push often (owner target: 300 commits). Real changes only.
 - `pnpm-workspace.yaml` has a `minimumReleaseAgeExclude` for one font package, added by pnpm 12 during install.
