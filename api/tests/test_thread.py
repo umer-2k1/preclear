@@ -62,3 +62,17 @@ def test_policy_step_shows_counts_and_gaps():
     assert m["agent"] == "Policy agent"
     assert kinds(m) == ["reasoning", "reasoning", "tool-call", "text"]
     assert "1 gap(s)" in m["parts"][-1]["text"]
+
+
+def test_approval_is_a_user_message_and_submit_shows_payer_answer():
+    events = [
+        ev(1, "Sara Khan", "review.decided", {"gate": "submit", "decision": "approved", "comment": None}),
+        ev(2, "submit_agent", "submission.sent", {"channel": "pas"}),
+        ev(3, "payer", "payer.responded", {"review_action": "A4", "display": "Pended", "reason": "Need X-ray",
+                                           "preAuthRef": "PA-1", "agent_run_id": 4}),
+    ]
+    calls = {4: [{"id": 1, "tool": "pas.submit", "input": {"url": "u"}, "output": {"review_action": "A4"}, "status": "ok"}]}
+    approve, sub = build_thread(CASE, events, {}, calls)
+    assert approve["role"] == "user" and approve["agent"] == "Sara Khan"
+    assert sub["agent"] == "Submit agent" and sub["id"] == "evt-2"
+    assert "A4 Pended: Need X-ray" in sub["parts"][-1]["text"]
