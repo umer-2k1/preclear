@@ -34,7 +34,6 @@ Demo data: `cd api && .venv/bin/python -m scripts.seed_hapi`, then "Import order
 - Ideas for the browser agent and computer use (D-011).
 - Final product name (D-015). Folder and repo are `preclear`.
 - Model choice for `vision` and `computer` roles (not Claude).
-- OpenCode Go use for a non-coding app (D-018): confirm it is fine, or choose another provider.
 
 ## Notes for the next agent
 - Commit small and push often (owner target: 300 commits). Real changes only.
