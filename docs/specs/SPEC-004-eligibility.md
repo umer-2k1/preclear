@@ -1,6 +1,6 @@
 # SPEC-004 · Coverage: Stedi eligibility and "PA required?"
 
-- **Status:** in progress
+- **Status:** done
 - **Milestone:** M2
 - **Related decisions:** D-005, D-016, D-017
 
@@ -51,11 +51,16 @@ Any pair not in the table → **unknown**.
 8. Running again on a case that is past `coverage` does nothing (idempotent).
 
 ## Acceptance criteria
-- [ ] 271 parser unit tests: active, inactive, plan name, PA hints, errors.
-- [ ] Decision unit tests: required, not required, unknown (no payer, unmapped payer, CPT not in table, inactive).
-- [ ] Live test: one real Stedi call for the Northwind mock returns active coverage.
-- [ ] X-ray case (72100) closes as `no_auth_needed`. Epic cases go to `needs_review` with a `coverage_unknown` review.
-- [ ] Case API returns the coverage summary. The case table and dashboard show it.
+- [x] 271 parser unit tests: active, inactive, plan name, PA hints, errors.
+- [x] Decision unit tests: required, not required, unknown (no payer, unmapped payer, CPT not in table, inactive).
+- [x] Live test: one real Stedi call for the Northwind mock returns active coverage.
+- [x] X-ray case (72100) closes as `no_auth_needed`. Epic cases go to `needs_review` with a `coverage_unknown` review.
+- [x] Case API returns the coverage summary. The case table and dashboard show it.
 
 ## Verification
-(filled when done)
+- 2026-12-06 unit: `tests/test_eligibility_parse.py` 5 passed, `tests/test_coverage_rules.py` 7 passed. Full unit suite 25 passed.
+- Live: `tests/test_stedi_live.py` 1 passed (Northwind → Humana mock, active, "Humana Gold Plan").
+- `POST /api/coverage/run` on 8 cases: 8 real Stedi calls for the 6 demo cases, 5 `required` → `stage=evidence`, AUTH-1012 X-ray 72100 → `closed / no_auth_needed`. Epic cases AUTH-1005 and AUTH-1006 → `needs_review` with a `coverage_unknown` review ("Payer unknown"), no Stedi call.
+- Second run returns `{}`. `POST /api/cases/AUTH-1012/coverage` returns 409.
+- Audit: `intake.case_created` → `coverage.eligibility_checked` → `coverage.decided`.
+- Browser: Cases table shows "PA required · Active · Humana Gold Plan" style lines under the payer. "Import orders" now also runs the Coverage agent.
