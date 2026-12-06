@@ -46,3 +46,6 @@ Use Graphify (knowledge graph of the repo for coding agents). Install and run it
 
 ### D-015 · 2026-12-06 · Product name "Preclear" (working)
 Owner did not want "Auth" in the name. Folder and docs use Preclear. Epic app is still named AuthPilot until renamed. **Status:** working name, confirm.
+
+### D-016 · 2026-12-06 · Two FHIR sources: Epic sandbox and seeded HAPI
+The Epic sandbox has real orders but no MRI orders and no Coverage, and our app cannot write to it. Intake reads Epic (real orders, mostly labs and X-rays that become skips or "no auth needed") and a seeded public HAPI FHIR server (our prior auth scenarios). Same FHIR code path for both. **Status:** active.
