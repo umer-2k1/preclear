@@ -5,7 +5,7 @@ import {
   useExternalStoreRuntime,
   type ThreadMessageLike,
 } from '@assistant-ui/react'
-import { Bot, FilePlus2, FileSearch, ShieldCheck } from 'lucide-react'
+import { Bot, FilePlus2, FileSearch, ListChecks, ShieldCheck } from 'lucide-react'
 
 import type { ThreadMsg } from '@/lib/thread'
 
@@ -16,6 +16,7 @@ const AGENT_ICON: Record<string, typeof Bot> = {
   'Intake agent': FilePlus2,
   'Coverage agent': ShieldCheck,
   'Evidence agent': FileSearch,
+  'Policy agent': ListChecks,
 }
 
 const convert = (m: ThreadMsg): ThreadMessageLike => ({

@@ -5,6 +5,8 @@ const TOOL: Record<string, { label: string; Icon: typeof Wrench; cls: string }> 
   'stedi.eligibility': { label: 'Stedi 270/271', Icon: Network, cls: 'text-emerald-700 bg-emerald-50' },
   'policy.rule_lookup': { label: 'Payer rule lookup', Icon: BookOpen, cls: 'text-amber-700 bg-amber-50' },
   'llm.extract': { label: 'LLM extract', Icon: Bot, cls: 'text-violet-700 bg-violet-50' },
+  'policy.load': { label: 'Load payer policy', Icon: BookOpen, cls: 'text-amber-700 bg-amber-50' },
+  'llm.match': { label: 'LLM criteria match', Icon: Bot, cls: 'text-violet-700 bg-violet-50' },
 }
 
 function toolInfo(name: string) {
