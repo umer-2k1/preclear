@@ -1,6 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 import { AppLayout } from '@/components/layout/AppLayout'
+import { CasesPage } from '@/pages/CasesPage'
+import { DashboardPage } from '@/pages/DashboardPage'
 import { IntegrationsPage } from '@/pages/IntegrationsPage'
 import { Placeholder } from '@/pages/Placeholder'
 
@@ -9,9 +11,9 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<AppLayout />}>
-          <Route index element={<Placeholder title="Dashboard" spec="SPEC-003" note="KPIs, case table, live agent activity." />} />
+          <Route index element={<DashboardPage />} />
           <Route path="tour" element={<Placeholder title="Product tour" spec="SPEC-010" note="Feature overview." />} />
-          <Route path="cases" element={<Placeholder title="Cases" spec="SPEC-003" note="All prior auth cases." />} />
+          <Route path="cases" element={<CasesPage />} />
           <Route path="cases/:id" element={<Placeholder title="Case" spec="SPEC-006" note="Agent thread and artifacts." />} />
           <Route path="review" element={<Placeholder title="Review queue" spec="SPEC-008" note="Human approval gates." />} />
           <Route path="browser" element={<Placeholder title="Browser sessions" spec="SPEC-008" note="Live payer portal runs." />} />
