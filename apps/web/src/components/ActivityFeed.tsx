@@ -16,6 +16,12 @@ const LABEL: Record<string, string> = {
   'coverage.decided': 'decided prior auth need',
   'evidence.collected': 'collected chart evidence',
   'policy.matched': 'checked payer policy criteria',
+  'request.prepared': 'prepared the PAS request',
+  'review.decided': 'decided a human approval',
+  'submission.sent': 'sent to the payer',
+  'payer.responded': 'answered',
+  'followup.drafted': 'drafted a payer follow-up',
+  'document.added': 'added an outside record',
 }
 
 const ICON = { intake: FilePlus2, coverage: ShieldCheck, evidence: FileSearch, policy: ListChecks } as const
