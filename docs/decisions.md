@@ -61,3 +61,9 @@ The thread is read-only and built by the API from `audit_events`, `agent_runs` a
 
 ### D-020 · 2026-12-06 · Fictional payer policies, LLM match with code guards
 Fictional payers (D-003) get short fictional medical policies in code, labelled "Demo policy". The `reasoning` model matches each criterion to evidence. Code guards the output: unknown IDs are dropped, and "met" without a valid evidence ID becomes "unknown". Any gap creates a task; the case never moves on with a gap. **Status:** active.
+
+### D-021 · 2026-12-06 · Approval gate lives in the database
+A human approves every submission (D-001 demo, but the gate is real). The gate is a `reviews` row, not a LangGraph interrupt with a checkpointer. The graph ends at `human_review`; after approval the next run starts at `submit`. This survives server restarts, needs no extra tables and matches how the graph already routes from case stage and status. **Status:** active.
+
+### D-022 · 2026-12-06 · PAS mock payer inside the API
+No free real PAS endpoint accepts our fictional payers. A mock implements the Da Vinci PAS `Claim/$submit` shape and returns a `ClaimResponse` with X12 review action codes (A1, A3, A4) per payer and CPT, so the demo shows approved, pended and denied paths. It is labelled as a mock in the UI. **Status:** active.
