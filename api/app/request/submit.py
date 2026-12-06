@@ -14,7 +14,9 @@ from app.coverage.eligibility import payer_key
 from app.db import SessionLocal
 from sqlalchemy.orm.attributes import flag_modified
 
-from app.db.models import AgentRun, AuditEvent, Case, EvidenceItem, PayerResponse, Submission, ToolCall
+from app.browser.agent import submit_on_portal
+from app.browser.form import portal_form
+from app.db.models import AgentRun, AuditEvent, BrowserSession, Case, EvidenceItem, PayerResponse, Submission, ToolCall
 from app.mock_payer.pas import review_action
 
 ACTOR = "submit_agent"
@@ -24,6 +26,14 @@ RESULT = {
     "A4": ("follow_up", "payer_pended", "Answer payer's information request"),
     "A3": ("follow_up", "denied", "Review denial and draft appeal"),
 }
+
+
+# Payers with no PAS API: the browser agent uses their provider portal (SPEC-009, D-025).
+PORTAL_PAYERS = {"Northwind Health": "northwind"}
+
+
+def channel_for(payer: str | None) -> str:
+    return "portal" if payer_key(payer) in PORTAL_PAYERS else "pas"
 
 
 def idempotency_key(case_id: str, payload_hash: str) -> str:
@@ -51,15 +61,19 @@ def _claim_send(case_id: str) -> dict | None:
         key = idempotency_key(case_id, phash)
         if s.scalar(select(Submission.id).where(Submission.idempotency_key == key)):
             return {"duplicate": True, "key": key}
-        sub = Submission(case_id=case_id, channel="pas", idempotency_key=key, payload_hash=phash, status="sending")
+        channel = "pas" if op == "$followup" else channel_for(c.payer)
+        sub = Submission(case_id=case_id, channel=channel, idempotency_key=key, payload_hash=phash, status="sending")
         s.add(sub)
         s.commit()  # the unique key now blocks a second send, even from another worker
         return {"duplicate": False, "key": key, "submission_id": sub.id, "payload": payload, "op": op,
-                "kind": payload.get("kind", "request") if op == "$followup" else "request", "payer": c.payer}
+                "kind": payload.get("kind", "request") if op == "$followup" else "request", "payer": c.payer,
+                "channel": channel, "request": c.request, "coverage": c.coverage}
 
 
-def _finish(case_id: str, sub_id: int, url: str, resp: dict | None, error: str | None, latency: int, started: datetime,
-            kind: str = "request") -> dict:
+def _finish(case_id: str, sub_id: int, url: str, answer: dict | None, error: str | None, latency: int, started: datetime,
+            kind: str = "request", channel: str = "pas") -> dict:
+    """`answer` = {code, display, reason, preAuthRef, receipt} from the PAS API or the portal page."""
+    tool = "portal.submit" if channel == "portal" else "pas.submit"
     with SessionLocal() as s:
         c = s.get(Case, case_id)
         sub = s.get(Submission, sub_id)
@@ -67,9 +81,9 @@ def _finish(case_id: str, sub_id: int, url: str, resp: dict | None, error: str |
                        latency_ms=latency, cost=Decimal(0))
         s.add(run)
         s.flush()
-        if error or resp is None:
+        if error or answer is None:
             sub.status = "error"
-            s.add(ToolCall(agent_run_id=run.id, tool="pas.submit", input={"url": url}, output={"error": error},
+            s.add(ToolCall(agent_run_id=run.id, tool=tool, input={"url": url}, output={"error": error},
                            status="error", latency_ms=latency))
             c.status, c.next_action = "needs_review", "Submission failed: retry or check the payer"
             summary = {"error": error, "agent_run_id": run.id}
@@ -77,23 +91,23 @@ def _finish(case_id: str, sub_id: int, url: str, resp: dict | None, error: str |
             s.commit()
             return summary
 
-        code, display, reason = review_action(resp)
-        sub.status, sub.external_id, sub.receipt_ref = "accepted", resp.get("preAuthRef"), resp.get("id")
+        code, display, reason, ref = answer["code"], answer["display"], answer["reason"], answer["preAuthRef"]
+        sub.status, sub.external_id, sub.receipt_ref = "accepted", ref, answer["receipt"]
         s.add(PayerResponse(submission_id=sub.id, status=display, review_action_code=code, reason=reason,
-                            raw_ref=f"ClaimResponse/{resp.get('id')}"))
-        s.add(ToolCall(agent_run_id=run.id, tool="pas.submit", input={"url": url, "idempotency_key": sub.idempotency_key},
+                            raw_ref=answer["receipt"]))
+        s.add(ToolCall(agent_run_id=run.id, tool=tool, input={"url": url, "idempotency_key": sub.idempotency_key},
                        output={"review_action": code, "display": display, "reason": reason,
-                               "preAuthRef": resp.get("preAuthRef")}, latency_ms=latency))
+                               "preAuthRef": ref}, latency_ms=latency))
         if kind == "request":
             c.stage, c.status, c.next_action = RESULT.get(code, RESULT["A4"])
         else:  # after a reply or an appeal the payer's answer is final in this demo
             c.stage, c.status, c.next_action = "closed", ("approved" if code == "A1" else "denied"), None
             c.request = {**c.request, "followup": {**c.request["followup"], "sent": True}}
             flag_modified(c, "request")
-        summary = {"channel": "pas", "kind": kind, "review_action": code, "display": display, "reason": reason,
-                   "preAuthRef": resp.get("preAuthRef"), "agent_run_id": run.id}
+        summary = {"channel": channel, "kind": kind, "review_action": code, "display": display, "reason": reason,
+                   "preAuthRef": ref, "agent_run_id": run.id}
         s.add(AuditEvent(case_id=case_id, actor=ACTOR, action="submission.sent",
-                         detail={"channel": "pas", "kind": kind, "idempotency_key": sub.idempotency_key, "url": url}))
+                         detail={"channel": channel, "kind": kind, "idempotency_key": sub.idempotency_key, "url": url}))
         s.add(AuditEvent(case_id=case_id, actor="payer", action="payer.responded", detail=summary))
         s.commit()
         return summary
@@ -107,16 +121,63 @@ async def run_case(case_id: str) -> dict | None:
         return {"duplicate": True, "idempotency_key": claim["key"]}
 
     started = datetime.now(UTC)
-    url = f"{get_settings().pas_base_url}/{quote((payer_key(claim['payer']) or 'unknown').lower().replace(' ', '-'))}/Claim/{claim['op']}"
     t0 = time.monotonic()
-    resp = error = None
+    if claim["channel"] == "portal":
+        url, answer, error = await _via_portal(case_id, claim)
+    else:
+        url, answer, error = await _via_pas(claim)
+    latency = int((time.monotonic() - t0) * 1000)
+    return await asyncio.to_thread(_finish, case_id, claim["submission_id"], url, answer, error, latency, started,
+                                   claim["kind"], claim["channel"])
+
+
+async def _via_pas(claim: dict) -> tuple[str, dict | None, str | None]:
+    url = f"{get_settings().pas_base_url}/{quote((payer_key(claim['payer']) or 'unknown').lower().replace(' ', '-'))}/Claim/{claim['op']}"
     try:
         async with httpx.AsyncClient(timeout=30) as http:
             r = await http.post(url, json=claim["payload"], headers={"Content-Type": "application/fhir+json"})
             r.raise_for_status()
             resp = r.json()
     except Exception as e:  # noqa: BLE001
-        error = str(e)[:200]
-    latency = int((time.monotonic() - t0) * 1000)
-    return await asyncio.to_thread(_finish, case_id, claim["submission_id"], url, resp, error, latency, started,
-                                   claim["kind"])
+        return url, None, str(e)[:200]
+    code, display, reason = review_action(resp)
+    return url, {"code": code, "display": display, "reason": reason, "preAuthRef": resp.get("preAuthRef"),
+                 "receipt": f"ClaimResponse/{resp.get('id')}"}, None
+
+
+def _new_browser_session(case_id: str, portal: str) -> int:
+    with SessionLocal() as s:
+        bs = BrowserSession(case_id=case_id, portal=portal, status="running", steps=[])
+        s.add(bs)
+        s.commit()
+        return bs.id
+
+
+def _end_browser_session(case_id: str, bs_id: int, status: str, steps: list[dict], result: dict | None,
+                         error: str | None) -> None:
+    with SessionLocal() as s:
+        bs = s.get(BrowserSession, bs_id)
+        bs.status, bs.steps = status, steps
+        flag_modified(bs, "steps")
+        s.add(AuditEvent(case_id=case_id, actor=ACTOR, action="browser.session",
+                         detail={"browser_session_id": bs_id, "portal": bs.portal, "status": status,
+                                 "steps": len(steps), "result": result, "error": error},
+                         screenshot_ref=steps[-1]["screenshot"] if steps else None))
+        s.commit()
+
+
+async def _via_portal(case_id: str, claim: dict) -> tuple[str, dict | None, str | None]:
+    portal = PORTAL_PAYERS[payer_key(claim["payer"])]
+    bs_id = await asyncio.to_thread(_new_browser_session, case_id, portal)
+    folder = get_settings().screenshots_dir / str(bs_id)
+    steps: list[dict] = []
+    url = f"{get_settings().portal_base_url}/{portal}"
+    try:
+        form = portal_form(claim["request"], claim["coverage"])
+        result, steps = await submit_on_portal(form, folder, f"/api/screenshots/{bs_id}", on_step=None)
+    except Exception as e:  # noqa: BLE001
+        await asyncio.to_thread(_end_browser_session, case_id, bs_id, "error", steps, None, str(e)[:200])
+        return url, None, f"portal: {str(e)[:180]}"
+    await asyncio.to_thread(_end_browser_session, case_id, bs_id, "done", steps, result, None)
+    return result["url"], {"code": result["code"], "display": result["display"], "reason": result["reason"],
+                           "preAuthRef": result["ref"], "receipt": f"portal:{result['ref']}"}, None
