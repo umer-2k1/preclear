@@ -33,6 +33,7 @@ export type Case = {
   status: CaseStatus
   next_action: string | null
   coverage: Coverage | null
+  request: CaseRequest | null
   created_at: string
   updated_at: string
 }
@@ -50,6 +51,26 @@ export type Coverage = {
   stedi_control_number: string | null
   test_member: boolean
   checked_at: string
+}
+
+/** Prepared prior auth request (SPEC-008). */
+export type CaseRequest = {
+  pas_bundle: Record<string, unknown>
+  x12_278: Record<string, unknown>
+  letter: string | null
+  payload_hash: string
+  supports: number
+  prepared_at: string
+}
+
+export type ReviewItem = {
+  id: number
+  gate: 'submit' | 'appeal' | 'info_reply' | 'conflict' | 'coverage_unknown'
+  decision: string
+  comment: string | null
+  reviewer: string | null
+  created_at: string
+  case: Case
 }
 
 export type AuditEvent = {
