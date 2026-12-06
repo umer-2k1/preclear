@@ -26,14 +26,15 @@ const CODE: Record<string, string> = {
 
 /** Every payer answer (X12 306 review action) and where each case stands now. */
 export function FollowUpPage() {
-  const { data, error } = useApi<PayerResponse[]>('/payer-responses')
+  const { data, error, loading } = useApi<PayerResponse[]>('/payer-responses')
   const rows = data ?? []
   return (
     <Page>
       <PageHeader title="Payer follow-up" subtitle="Payer answers from the PAS API (mock payer). Pended cases get a reply; denied cases get an appeal. Both need human approval." />
       {error && <p className="text-st-red">{error}</p>}
       <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
-        {!rows.length && <div className="px-4 py-10 text-center text-ink-3">No payer answers yet.</div>}
+        {loading && !data && <div className="px-4 py-10 text-center text-ink-3">Loading…</div>}
+        {!loading && !rows.length && <div className="px-4 py-10 text-center text-ink-3">No payer answers yet.</div>}
         {rows.map((r) => (
           <Link key={r.id} to={`/cases/${r.case.id}`} className="flex items-center gap-3 border-b border-[#efeeea] px-3.5 py-3 last:border-0 hover:bg-[#fcfcfa]">
             <span className={`w-12 shrink-0 rounded border py-0.5 text-center font-mono text-xs font-semibold ${CODE[r.review_action_code] ?? 'border-line'}`}>{r.review_action_code}</span>
