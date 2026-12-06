@@ -1,6 +1,6 @@
 # SPEC-003 · Intake: EHR order to case
 
-- **Status:** in progress
+- **Status:** done
 - **Milestone:** M1
 - **Related decisions:** D-002, D-016
 
@@ -30,12 +30,17 @@ Out: eligibility (SPEC-004), evidence (SPEC-005), LangGraph (SPEC-006). Intake r
 5. Seed: `python -m scripts.seed_hapi` creates the demo patients from `docs/product.md` on HAPI with conditional create (safe to re-run). HAPI purges data; re-run the seed when needed.
 
 ## Acceptance criteria
-- [ ] Mapping unit tests: CPT extraction, lab skip, closed-order skip, missing coverage → payer `null`.
-- [ ] Scanning Epic twice creates cases once (second scan: all duplicate or skipped).
-- [ ] HAPI seed creates 6 demo orders; scanning HAPI creates 6 cases with CPT codes and payers.
-- [ ] Every created case has an `intake.case_created` audit event.
-- [ ] Dashboard shows KPIs and the case table from the API. "Import orders" runs both scans and shows the result.
-- [ ] Cases page lists all cases.
+- [x] Mapping unit tests: CPT extraction, lab skip, closed-order skip, missing coverage → payer `null`.
+- [x] Scanning Epic twice creates cases once (second scan: all duplicate or skipped).
+- [x] HAPI seed creates 6 demo orders; scanning HAPI creates 6 cases with CPT codes and payers.
+- [x] Every created case has an `intake.case_created` audit event.
+- [x] Dashboard shows KPIs and the case table from the API. "Import orders" runs both scans and shows the result.
+- [x] Cases page lists all cases.
 
 ## Verification
-To be filled when done.
+- 2026-12-06 unit: `tests/test_intake_mapping.py` 6 passed.
+- Live: `tests/test_intake_live.py` 2 passed (second Epic scan creates nothing; HAPI cases have payers, CPTs and audit events).
+- Epic scan: 31 orders, 2 cases (Tissue exam CPT 88300, Cast application), 29 skipped (labs, completed or revoked orders).
+- HAPI seed: 6 patients, 33 resources; re-run creates nothing. HAPI scan: 6 cases (72148, 74160, 97110, 73721, 62323, 72100).
+- Browser: Dashboard KPIs, case table and activity feed load from the API. "Import orders" shows `Epic: 0 new, 2 existing, 29 skipped · Demo EHR: 0 new, 6 existing`. Cases page filters work.
+- Note: case numbers started at AUTH-1005 because live DB tests used 1001-1004. Reset the sequence before recording the demo.
