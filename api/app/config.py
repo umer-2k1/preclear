@@ -25,6 +25,11 @@ class Settings(BaseSettings):
     epic_fhir_base: str
     hapi_fhir_base: str = "https://hapi.fhir.org/baseR4"
     pas_base_url: str = "http://localhost:8000/mock/pas"  # D-022 mock; a real PAS endpoint would go here
+    # SPEC-009 fictional payer portal (mock, in this API). Test login only, not a real account.
+    portal_base_url: str = "http://localhost:8000/portal"
+    portal_user: str = "riverside.staff"
+    portal_password: str = "demo-portal"
+    screenshots_dir: Path = Field(default=ROOT / "api" / "data" / "screenshots")
     llm_roles_file: Path = Field(default=ROOT / "api" / "llm_roles.yaml")
 
     @property
