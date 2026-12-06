@@ -35,7 +35,7 @@ Out: scanned PDFs and the `vision` role (later, model not chosen). Policy match 
 - [x] Case detail page shows coverage, evidence (with source and quote) and the audit timeline.
 
 ## Verification
-- 2026-12-06 unit: 12 new tests (`test_evidence_facts.py` 3, `test_evidence_notes.py` 4, `test_evidence_extract.py` 4, plus spacing case). Full unit suite 36 passed.
+- 2026-12-06 unit: 11 new tests (`test_evidence_facts.py` 3, `test_evidence_notes.py` 4, `test_evidence_extract.py` 4). Full unit suite 36 passed.
 - Live: `tests/test_evidence_live.py` 1 passed. Every saved note quote was found again in its HAPI note.
 - `POST /api/evidence/run` on the 5 PA-required cases, model `deepseek-v4.1-flash` (role `extract`):
   - AUTH-1007 Maria: 3 FHIR + 11 note facts (2 notes). AUTH-1008: 3 + 4. AUTH-1009: 3 + 3. AUTH-1010: 3 + 6 (2 notes). AUTH-1011: 3 + 2.
