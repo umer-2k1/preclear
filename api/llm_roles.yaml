@@ -1,0 +1,16 @@
+# Model roles. Code uses only the role names. Change models here, no code change.
+# Provider: OpenCode Go (OpenAI-compatible). See docs/integrations.md and D-009.
+# Rule: vision and computer roles must not use Claude models (owner request).
+
+reasoning:
+  model: deepseek-v4-pro
+  fallbacks: [qwen3.8-max]
+extract:
+  model: deepseek-v4.1-flash
+  fallbacks: [qwen3.8-flash]
+vision:
+  model: null   # to be chosen, not Claude
+  fallbacks: []
+computer:
+  model: null   # to be chosen, not Claude
+  fallbacks: []
