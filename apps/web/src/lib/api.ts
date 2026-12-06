@@ -12,3 +12,46 @@ export type IntegrationCheck = {
 }
 
 export type IntegrationsHealth = { status: 'ok' | 'degraded'; integrations: IntegrationCheck[] }
+
+export type CaseStatus =
+  | 'agent_working' | 'needs_review' | 'missing_records' | 'submitted' | 'payer_pended'
+  | 'approved' | 'denied' | 'no_auth_needed' | 'closed'
+
+export type CaseStage =
+  | 'intake' | 'coverage' | 'evidence' | 'policy_match' | 'prepare' | 'human_review' | 'submit' | 'follow_up' | 'closed'
+
+export type Case = {
+  id: string
+  source_order_ref: string
+  patient_ref: string
+  patient_name: string | null
+  service_code: string
+  service_display: string | null
+  diagnosis_codes: string[]
+  payer: string | null
+  stage: CaseStage
+  status: CaseStatus
+  next_action: string | null
+  created_at: string
+  updated_at: string
+}
+
+export type AuditEvent = {
+  id: number
+  case_id: string
+  actor: string
+  action: string
+  detail: Record<string, unknown>
+  created_at: string
+}
+
+export type ScanResult = {
+  source: 'epic' | 'hapi'
+  created: number
+  duplicate: number
+  skipped: number
+  error: number
+}
+
+export const postJson = <T,>(path: string, body: unknown) =>
+  api<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
