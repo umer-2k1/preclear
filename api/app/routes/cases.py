@@ -3,7 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_session
-from app.db.models import AuditEvent, Case
+from app.db.models import AuditEvent, Case, Requirement, Task
 from app.intake.service import list_cases
 from app.schemas import AuditEventOut, CaseDetailOut, CaseOut
 
@@ -21,8 +21,11 @@ def get_case(case_id: str, s: Session = Depends(get_session)) -> CaseDetailOut:
     if not case:
         raise HTTPException(404, f"case {case_id} not found")
     audit = s.scalars(select(AuditEvent).where(AuditEvent.case_id == case_id).order_by(AuditEvent.id)).all()
+    reqs = s.scalars(select(Requirement).where(Requirement.case_id == case_id).order_by(Requirement.id)).all()
+    tasks = s.scalars(select(Task).where(Task.case_id == case_id).order_by(Task.id)).all()
     return CaseDetailOut.model_validate(
-        {**CaseOut.model_validate(case).model_dump(), "evidence": case.evidence, "audit": audit}
+        {**CaseOut.model_validate(case).model_dump(), "evidence": case.evidence, "audit": audit,
+         "requirements": reqs, "tasks": tasks}
     )
 
 
