@@ -6,7 +6,7 @@ One spec per feature. Write the spec before the code. Template: [_template.md](_
 |---|---|---|---|
 | [SPEC-001](SPEC-001-repo-scaffold.md) | Repo scaffold (web, api, env, tooling) | M1 | done |
 | [SPEC-002](SPEC-002-data-model.md) | Data model and Neon migrations | M1 | done |
-| [SPEC-003](SPEC-003-epic-intake.md) | Intake: EHR order to case (Epic + HAPI) | M1 | in progress |
+| [SPEC-003](SPEC-003-epic-intake.md) | Intake: EHR order to case (Epic + HAPI) | M1 | done |
 | SPEC-004 | Eligibility via Stedi | M2 | to write |
 | SPEC-005 | Evidence and vision extraction | M2/M3 | to write |
 | SPEC-006 | LangGraph workflow and agent thread UI (assistant-ui) | M3 | to write |
