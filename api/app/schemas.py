@@ -23,6 +23,7 @@ class CaseOut(_Orm):
     status: str
     next_action: str | None
     coverage: dict[str, Any] | None = None
+    request: dict[str, Any] | None = None
     created_at: datetime
     updated_at: datetime
 
