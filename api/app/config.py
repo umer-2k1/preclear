@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     epic_jwks_url: str
     epic_token_url: str
     epic_fhir_base: str
+    hapi_fhir_base: str = "https://hapi.fhir.org/baseR4"
     llm_roles_file: Path = Field(default=ROOT / "api" / "llm_roles.yaml")
 
     @property
