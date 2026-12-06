@@ -60,7 +60,7 @@ Any pair not in the table → **unknown**.
 ## Verification
 - 2026-12-06 unit: `tests/test_eligibility_parse.py` 5 passed, `tests/test_coverage_rules.py` 7 passed. Full unit suite 25 passed.
 - Live: `tests/test_stedi_live.py` 1 passed (Northwind → Humana mock, active, "Humana Gold Plan").
-- `POST /api/coverage/run` on 8 cases: 8 real Stedi calls for the 6 demo cases, 5 `required` → `stage=evidence`, AUTH-1012 X-ray 72100 → `closed / no_auth_needed`. Epic cases AUTH-1005 and AUTH-1006 → `needs_review` with a `coverage_unknown` review ("Payer unknown"), no Stedi call.
+- `POST /api/coverage/run` on 8 cases: 6 real Stedi calls (one per demo case), 5 `required` → `stage=evidence`, AUTH-1012 X-ray 72100 → `closed / no_auth_needed`. Epic cases AUTH-1005 and AUTH-1006 → `needs_review` with a `coverage_unknown` review ("Payer unknown"), no Stedi call.
 - Second run returns `{}`. `POST /api/cases/AUTH-1012/coverage` returns 409.
 - Audit: `intake.case_created` → `coverage.eligibility_checked` → `coverage.decided`.
 - Browser: Cases table shows "PA required · Active · Humana Gold Plan" style lines under the payer. "Import orders" now also runs the Coverage agent.
