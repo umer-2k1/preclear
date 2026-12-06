@@ -73,7 +73,7 @@ export function CasePage() {
                 {running && <Loader2 className="size-3.5 animate-spin" />} {line}
               </div>
             )}
-            {thread.data?.length ? <AgentThread messages={thread.data} isRunning={running} /> : <div className="px-4 py-8 text-center text-ink-3">No agent steps yet.</div>}
+            {thread.data?.length ? <AgentThread messages={thread.data} isRunning={running} /> : <div className="px-4 py-8 text-center text-ink-3">{thread.loading ? 'Loading agent steps…' : thread.error ? `Could not load the thread: ${thread.error}` : 'No agent steps yet.'}</div>}
           </Panel>
           {(c.requirements.length > 0 || ['policy_match', 'prepare'].includes(c.stage)) && (
             <Panel icon={ListChecks} title="Payer criteria"
