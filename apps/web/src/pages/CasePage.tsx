@@ -1,8 +1,9 @@
-import { Activity, ArrowLeft, ClipboardList, FileSearch, FileText, ListChecks, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
+import { Activity, ArrowLeft, ClipboardList, FilePlus2, FileSearch, FileText, ListChecks, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { ActivityFeed } from '@/components/ActivityFeed'
+import { AddRecordForm } from '@/components/case/AddRecordForm'
 import { ApprovalBar } from '@/components/case/ApprovalBar'
 import { CoverageCard } from '@/components/case/CoverageCard'
 import { CriteriaChecklist } from '@/components/case/CriteriaChecklist'
@@ -37,7 +38,9 @@ export function CasePage() {
   if (!c) return <Page><p className="text-ink-3">Loading {id}…</p></Page>
 
   const noteFacts = c.evidence.filter((e) => e.source_type === 'document').length
-  const canRun = c.status === 'agent_working' && ['coverage', 'evidence', 'policy_match', 'prepare', 'submit'].includes(c.stage)
+  // Mirrors the graph router: agent stages, plus payer answers waiting for the follow-up agent.
+  const canRun = (c.status === 'agent_working' && ['coverage', 'evidence', 'policy_match', 'prepare', 'submit', 'follow_up'].includes(c.stage))
+    || (c.stage === 'follow_up' && ['payer_pended', 'denied'].includes(c.status))
   return (
     <Page>
       <Link to="/cases" className="mb-3 inline-flex items-center gap-1 text-xs text-ink-3 hover:text-neutral-900">
@@ -63,7 +66,10 @@ export function CasePage() {
         </div>
       </div>
       <PayerResponseCard audit={c.audit} />
-      {c.stage === 'human_review' && c.request && <ApprovalBar caseId={c.id} onDone={refresh} />}
+      {c.status === 'needs_review' && c.request && (c.stage === 'human_review' || c.stage === 'follow_up') && (
+        <ApprovalBar caseId={c.id} onDone={refresh}
+          label={c.stage === 'follow_up' ? (c.request.followup?.kind === 'appeal' ? 'Send appeal to payer' : 'Send reply to payer') : 'Submit request to payer'} />
+      )}
       {c.next_action && (
         <div className="mb-4 rounded-lg border border-line bg-white px-3.5 py-2.5 text-[13px]">
           <span className="text-ink-3">Next action:</span> <b className="font-semibold">{c.next_action}</b>
@@ -99,6 +105,11 @@ export function CasePage() {
           {c.tasks.length > 0 && (
             <Panel icon={ClipboardList} title="Open tasks" meta={`${c.tasks.length}`}>
               <TaskList tasks={c.tasks} />
+            </Panel>
+          )}
+          {c.stage !== 'closed' && (
+            <Panel icon={FilePlus2} title="Add outside record">
+              <AddRecordForm caseId={c.id} onDone={refresh} />
             </Panel>
           )}
           <Panel icon={ShieldCheck} title="Coverage">
