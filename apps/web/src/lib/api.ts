@@ -118,3 +118,28 @@ export type ScanResult = {
 
 export const postJson = <T,>(path: string, body: unknown) =>
   api<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+
+export type AgentRunStep = {
+  kind: 'agent_run'
+  id: number
+  node: string
+  model: string | null
+  tokens_in: number
+  tokens_out: number
+  cost: number
+  latency_ms: number | null
+  tool_calls: { id: number; tool: string; input: unknown; output: unknown; status: string; latency_ms: number | null }[]
+}
+export type EventStep = { kind: 'event'; id: number; actor: string; action: string; detail: Record<string, unknown> }
+export type ReplayStep = (AgentRunStep | EventStep) & { step: number; t: number; at: string }
+
+export type CostTotals = {
+  runs: number
+  tokens_in: number
+  tokens_out: number
+  cost: number
+  latency_ms: number
+}
+export type NodeCost = CostTotals & { node: string }
+export type Replay = { case: Case; steps: ReplayStep[]; totals: CostTotals & { by_node: NodeCost[] } }
+export type Costs = CostTotals & { by_node: NodeCost[]; cases: (CostTotals & { case_id: string })[] }
