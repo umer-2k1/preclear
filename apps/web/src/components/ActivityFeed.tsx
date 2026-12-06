@@ -10,7 +10,7 @@ function ago(iso: string) {
   return `${Math.floor(s / 86400)} d ago`
 }
 
-const LABEL: Record<string, string> = {
+export const EVENT_LABEL: Record<string, string> = {
   'intake.case_created': 'created case from a new order',
   'coverage.eligibility_checked': 'checked eligibility with Stedi (270/271)',
   'coverage.decided': 'decided prior auth need',
@@ -39,7 +39,7 @@ export function ActivityFeed({ events }: { events: AuditEvent[] }) {
             })()}
           </div>
           <div className="leading-snug">
-            <b className="font-semibold capitalize">{e.actor.replace('_', ' ')}</b> {LABEL[e.action] ?? e.action}{' '}
+            <b className="font-semibold capitalize">{e.actor.replace('_', ' ')}</b> {EVENT_LABEL[e.action] ?? e.action}{' '}
             <span className="font-mono text-xs">{e.case_id}</span>
             {typeof e.detail.service === 'string' && <span className="text-ink-3"> · {e.detail.service}</span>}
             <div className="mt-0.5 text-[11px] text-ink-4">
