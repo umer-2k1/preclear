@@ -7,7 +7,8 @@ const NODE_LABEL: Record<string, string> = {
   evidence: 'Evidence agent is reading the chart and notes…',
   policy_match: 'Policy agent is checking payer criteria…',
   prepare: 'Prepare agent is building the PAS request and letter…',
-  submit: 'Submit agent is sending the request to the payer…',
+  submit: 'Submit agent is sending to the payer…',
+  follow_up: 'Follow-up agent is reading the payer answer…',
 }
 
 /** Runs the LangGraph workflow on a case and reports live progress. */

@@ -10,6 +10,7 @@ const TOOL: Record<string, { label: string; Icon: typeof Wrench; cls: string }> 
   'llm.letter': { label: 'LLM letter', Icon: Bot, cls: 'text-violet-700 bg-violet-50' },
   'request.build_pas': { label: 'Build PAS bundle', Icon: FileText, cls: 'text-sky-700 bg-sky-50' },
   'pas.submit': { label: 'PAS Claim/$submit', Icon: Send, cls: 'text-emerald-700 bg-emerald-50' },
+  'llm.followup': { label: 'LLM reply / appeal', Icon: Bot, cls: 'text-violet-700 bg-violet-50' },
 }
 
 function toolInfo(name: string) {
