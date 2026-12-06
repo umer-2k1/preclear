@@ -1,4 +1,5 @@
-import { Activity, ArrowLeft, FileSearch, ShieldCheck } from 'lucide-react'
+import { Activity, ArrowLeft, FileSearch, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
+import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { ActivityFeed } from '@/components/ActivityFeed'
@@ -8,18 +9,30 @@ import { Panel } from '@/components/case/Panel'
 import { Page } from '@/components/PageHeader'
 import { StageBar } from '@/components/StageBar'
 import { StatusPill } from '@/components/StatusPill'
+import { AgentThread } from '@/components/thread/AgentThread'
+import { useCaseRun } from '@/components/thread/useCaseRun'
+import { Button } from '@/components/ui/button'
 import type { CaseDetail } from '@/lib/api'
 import { STATUS, sourceOf } from '@/lib/caseStatus'
+import type { ThreadMsg } from '@/lib/thread'
 import { useApi } from '@/lib/useApi'
 
 export function CasePage() {
   const { id = '' } = useParams()
-  const { data: c, error } = useApi<CaseDetail>(`/cases/${id}`)
+  const { data: c, error, reload } = useApi<CaseDetail>(`/cases/${id}`)
+  const thread = useApi<ThreadMsg[]>(`/cases/${id}/thread`)
+  const reloadThread = thread.reload
+  const refresh = useCallback(() => {
+    void reload()
+    void reloadThread()
+  }, [reload, reloadThread])
+  const { run, running, line } = useCaseRun(id, refresh)
 
   if (error) return <Page><p className="text-st-red">Could not load {id}: {error}</p></Page>
   if (!c) return <Page><p className="text-ink-3">Loading {id}…</p></Page>
 
   const noteFacts = c.evidence.filter((e) => e.source_type === 'document').length
+  const canRun = c.status === 'agent_working' && ['coverage', 'evidence'].includes(c.stage)
   return (
     <Page>
       <Link to="/cases" className="mb-3 inline-flex items-center gap-1 text-xs text-ink-3 hover:text-neutral-900">
@@ -38,6 +51,10 @@ export function CasePage() {
         <div className="ml-auto flex items-center gap-3">
           <StageBar c={c} />
           <StatusPill tone={STATUS[c.status].tone}>{STATUS[c.status].label}</StatusPill>
+          <Button size="sm" onClick={run} disabled={running || !canRun} className="bg-neutral-900 text-white hover:bg-neutral-800"
+            title={canRun ? 'Run the LangGraph workflow' : 'No agent step is waiting on this case'}>
+            {running ? <Loader2 className="animate-spin" /> : <Play />} {running ? 'Agents working…' : 'Run agents'}
+          </Button>
         </div>
       </div>
       {c.next_action && (
@@ -47,9 +64,19 @@ export function CasePage() {
       )}
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_360px]">
-        <Panel icon={FileSearch} title="Evidence" meta={`${c.evidence.length} facts · ${noteFacts} quoted from notes`}>
-          <EvidenceList items={c.evidence} />
-        </Panel>
+        <div className="flex flex-col gap-4">
+          <Panel icon={Workflow} title="Agent thread" meta={`${thread.data?.length ?? 0} steps · LangGraph`}>
+            {line && (
+              <div className="flex items-center gap-2 border-b border-[#efeeea] bg-brand-bg px-3.5 py-2 text-[12.5px] text-brand">
+                {running && <Loader2 className="size-3.5 animate-spin" />} {line}
+              </div>
+            )}
+            {thread.data?.length ? <AgentThread messages={thread.data} isRunning={running} /> : <div className="px-4 py-8 text-center text-ink-3">No agent steps yet.</div>}
+          </Panel>
+          <Panel icon={FileSearch} title="Evidence" meta={`${c.evidence.length} facts · ${noteFacts} quoted from notes`}>
+            <EvidenceList items={c.evidence} />
+          </Panel>
+        </div>
         <div className="flex flex-col gap-4">
           <Panel icon={ShieldCheck} title="Coverage">
             <CoverageCard payer={c.payer} coverage={c.coverage} />
