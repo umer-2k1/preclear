@@ -10,6 +10,7 @@ from app.coverage import service as coverage
 from app.db import SessionLocal
 from app.db.models import Case
 from app.evidence import service as evidence
+from app.followup import service as followup
 from app.policy import service as policy
 from app.request import service as prepare
 from app.request import submit
@@ -29,11 +30,14 @@ AGENTS = {
     "policy_match": policy.run_case,
     "prepare": prepare.run_case,
     "submit": submit.run_case,  # only after a person approves (D-021)
+    "follow_up": followup.run_case,
 }
 
 
 def route(stage: str | None, status: str | None) -> str:
     """Which agent runs next. Anything that is not an agent's job ends the run."""
+    if stage == "follow_up" and status in ("agent_working", "payer_pended", "denied"):
+        return "follow_up"  # a payer answer is the follow-up agent's job
     if status == "agent_working" and stage in AGENTS:
         return stage
     return END
@@ -74,7 +78,8 @@ def build_graph():
     g.add_conditional_edges("evidence", _next, {"policy_match": "policy_match", END: END})
     g.add_conditional_edges("policy_match", _next, {"prepare": "prepare", END: END})
     g.add_conditional_edges("prepare", _next, {END: END})
-    g.add_conditional_edges("submit", _next, {END: END})
+    g.add_conditional_edges("submit", _next, {"follow_up": "follow_up", END: END})
+    g.add_conditional_edges("follow_up", _next, {END: END})
     return g.compile()
 
 
