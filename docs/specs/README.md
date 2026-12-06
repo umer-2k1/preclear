@@ -11,6 +11,7 @@ One spec per feature. Write the spec before the code. Template: [_template.md](_
 | [SPEC-005](SPEC-005-evidence.md) | Evidence: chart facts with a source on each | M2 | done |
 | [SPEC-006](SPEC-006-workflow-thread.md) | LangGraph workflow and agent thread UI (assistant-ui) | M3 | done |
 | [SPEC-007](SPEC-007-policy-match.md) | Policy match: payer criteria against evidence | M3 | done |
-| SPEC-008 | Request preparation (PAS bundle, 278), approval gate, PAS mock, payer portal, browser agent | M4 | to write |
-| SPEC-009 | Follow-up, info requests, denial and appeal | M5 | to write |
-| SPEC-010 | Audit replay, cost tracking, record and replay build | M6 | to write |
+| [SPEC-008](SPEC-008-request-approval-submit.md) | Request (PAS bundle, 278), human approval, PAS mock submit | M4 | in progress |
+| SPEC-009 | Payer portal app and browser agent | M4 | to write (waits on owner ideas) |
+| SPEC-010 | Follow-up, info requests, denial and appeal | M5 | to write |
+| SPEC-011 | Audit replay, cost tracking, record and replay build | M6 | to write |
