@@ -128,3 +128,25 @@
     @apply font-sans;
     }
 }
+/* Preclear brand and status colors (match design/ui-mockup.html) */
+@theme {
+    --color-brand: #0f766e;
+    --color-brand-2: #14b8a6;
+    --color-brand-bg: #e8f6f4;
+    --color-canvas: #f7f7f5;
+    --color-line: #e8e7e3;
+    --color-ink-3: #86847d;
+    --color-ink-4: #b3b1aa;
+    --color-st-blue: #2563eb;
+    --color-st-blue-bg: #eaf1fe;
+    --color-st-amber: #b45309;
+    --color-st-amber-bg: #fdf3e2;
+    --color-st-red: #c2410c;
+    --color-st-red-bg: #fdece4;
+    --color-st-green: #15803d;
+    --color-st-green-bg: #e7f6ec;
+    --color-st-violet: #6d28d9;
+    --color-st-violet-bg: #f1ebfd;
+    --color-st-gray: #6b6a64;
+    --color-st-gray-bg: #f1f0ec;
+}
