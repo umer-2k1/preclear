@@ -7,6 +7,7 @@ export type ThreadPart =
 
 export type ThreadMsg = {
   id: string
+  role: 'assistant' | 'user'
   agent: string
   created_at: string
   parts: ThreadPart[]
