@@ -43,7 +43,7 @@ export function ReplayStepRow({ s, active }: { s: ReplayStep; active: boolean })
     <div className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-[13px] ${ring}`}>
       <Icon className={`size-3.5 ${human ? 'text-amber-600' : 'text-ink-4'}`} />
       <b className="font-semibold capitalize">{s.actor.replace('_', ' ')}</b>
-      <span className="truncate text-ink">{EVENT_LABEL[s.action] ?? s.action}</span>
+      <span className="truncate">{EVENT_LABEL[s.action] ?? s.action}</span>
       <span className="ml-auto shrink-0 font-mono text-[11px] text-ink-4">+{s.t.toFixed(1)}s</span>
     </div>
   )
