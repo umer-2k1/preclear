@@ -16,6 +16,7 @@ AGENT_NAME = {
     "policy_agent": "Policy agent",
     "prepare_agent": "Prepare agent",
     "submit_agent": "Submit agent",
+    "followup_agent": "Follow-up agent",
 }
 
 
@@ -82,9 +83,11 @@ def _coverage(checked: dict | None, decided: dict, case: dict) -> Msg:
 
 def _evidence(ev: dict, run: dict | None, calls: list[dict]) -> Msg:
     d = ev["detail"]
+    source = ("the outside record staff added" if d.get("document_id")
+              else "the order, active diagnoses and clinical notes from FHIR")
     parts: list[Part] = [{"type": "reasoning", "text": (
-        "Read the order, active diagnoses and clinical notes from FHIR. Extract facts from each note with the "
-        "extract model. Keep a fact only if its quote is found word for word in the note."
+        f"Read {source}. Extract facts with the extract model. "
+        "Keep a fact only if its quote is found word for word in the text."
     )}]
     for c in calls:
         out = c.get("output") or {}
@@ -180,6 +183,28 @@ def _submit(sent: dict | None, responded: dict, run: dict | None, calls: list[di
     return _msg(sent or responded, parts, _run_meta(run))
 
 
+def _followup(ev: dict, run: dict | None, calls: list[dict]) -> Msg:
+    d = ev["detail"]
+    what = "appeal the denial" if d.get("kind") == "appeal" else "answer the payer's information request"
+    parts: list[Part] = [{"type": "reasoning", "text": (
+        f"The payer said: \"{d.get('reason')}\". Check whether the evidence answers it, then {what} "
+        "using only cited evidence. If the evidence does not answer it, ask the clinic for records instead."
+    )}]
+    parts += _tool_parts(calls)
+    if d.get("addressed"):
+        text = f"Drafted the {'appeal' if d.get('kind') == 'appeal' else 'reply'} citing {len(d.get('evidence_ids') or [])} facts. Waiting for human approval."
+    else:
+        text = f"The evidence does not answer the payer yet: {d.get('explanation')} Task sent to the clinic."
+    parts.append({"type": "text", "text": text})
+    return _msg(ev, parts, _run_meta(run))
+
+
+def _document(ev: dict) -> Msg:
+    d = ev["detail"]
+    return _msg(ev, [{"type": "text", "text": f"Added outside record \"{d.get('title')}\" ({d.get('chars')} characters)."}],
+                role="user")
+
+
 def build_thread(case: dict, events: list[dict], runs: dict[int, dict], calls: dict[int, list[dict]]) -> list[Msg]:
     """events: audit rows oldest first. runs/calls keyed by agent_run id."""
     out: list[Msg] = []
@@ -207,6 +232,13 @@ def build_thread(case: dict, events: list[dict], runs: dict[int, dict], calls: d
         elif action == "payer.responded":
             rid = ev["detail"].get("agent_run_id")
             out.append(_submit(pending_sent, ev, runs.get(rid), calls.get(rid, [])))
+        elif action == "followup.drafted":
+            rid = ev["detail"].get("agent_run_id")
+            out.append(_followup(ev, runs.get(rid), calls.get(rid, [])))
+        elif action == "document.added":
+            out.append(_document(ev))
+        elif action == "submission.failed":
+            out.append(_msg(ev, [{"type": "text", "text": f"Submission failed: {ev['detail'].get('error')}"}]))
         elif action == "policy.matched":
             rid = ev["detail"].get("agent_run_id")
             out.append(_policy(ev, runs.get(rid), calls.get(rid, [])))
