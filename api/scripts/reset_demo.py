@@ -12,7 +12,7 @@ from app.db import SessionLocal
 from app.db.models import Case
 
 # Children first. audit_events has no cascade (append-only in the app); only this script clears it.
-TABLES = ("tool_calls", "agent_runs", "browser_sessions", "payer_responses", "submissions",
+TABLES = ("case_documents", "tool_calls", "agent_runs", "browser_sessions", "payer_responses", "submissions",
           "reviews", "tasks", "requirements", "evidence_items", "audit_events", "cases")
 
 
