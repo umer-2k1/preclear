@@ -10,7 +10,7 @@ One spec per feature. Write the spec before the code. Template: [_template.md](_
 | [SPEC-004](SPEC-004-eligibility.md) | Coverage: Stedi eligibility and PA required? | M2 | done |
 | [SPEC-005](SPEC-005-evidence.md) | Evidence: chart facts with a source on each | M2 | done |
 | [SPEC-006](SPEC-006-workflow-thread.md) | LangGraph workflow and agent thread UI (assistant-ui) | M3 | done |
-| [SPEC-007](SPEC-007-policy-match.md) | Policy match: payer criteria against evidence | M3 | in progress |
-| SPEC-008 | Approval gate, PAS mock, payer portal, browser agent | M4 | to write |
+| [SPEC-007](SPEC-007-policy-match.md) | Policy match: payer criteria against evidence | M3 | done |
+| SPEC-008 | Request preparation (PAS bundle, 278), approval gate, PAS mock, payer portal, browser agent | M4 | to write |
 | SPEC-009 | Follow-up, info requests, denial and appeal | M5 | to write |
 | SPEC-010 | Audit replay, cost tracking, record and replay build | M6 | to write |
