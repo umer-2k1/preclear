@@ -143,3 +143,15 @@ export type CostTotals = {
 export type NodeCost = CostTotals & { node: string }
 export type Replay = { case: Case; steps: ReplayStep[]; totals: CostTotals & { by_node: NodeCost[] } }
 export type Costs = CostTotals & { by_node: NodeCost[]; cases: (CostTotals & { case_id: string })[] }
+
+export type BrowserStep = { n: number; action: string; target: string; value: string | null; url: string; screenshot: string }
+export type BrowserSession = {
+  id: number
+  case_id: string
+  portal: string
+  status: 'running' | 'done' | 'error' | string
+  steps: BrowserStep[]
+  created_at: string
+  patient_name: string | null
+  service_display: string | null
+}
