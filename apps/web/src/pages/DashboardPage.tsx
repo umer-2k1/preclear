@@ -1,10 +1,11 @@
-import { Activity, FolderOpen, HelpCircle, Hourglass, Send, UserCheck, type LucideIcon } from 'lucide-react'
+import { Activity, CircleCheck, FolderOpen, HelpCircle, Hourglass, UserCheck, Wallet, type LucideIcon } from 'lucide-react'
 
 import { ActivityFeed } from '@/components/ActivityFeed'
 import { CaseTable } from '@/components/CaseTable'
 import { ImportOrdersButton } from '@/components/ImportOrdersButton'
 import { Page, PageHeader } from '@/components/PageHeader'
-import type { AuditEvent, Case } from '@/lib/api'
+import { usd } from '@/components/audit/CostTable'
+import type { AuditEvent, Case, Costs } from '@/lib/api'
 import { useApi } from '@/lib/useApi'
 
 function Kpi({ icon: Icon, label, value, note, tone }: { icon: LucideIcon; label: string; value: number | string; note: string; tone?: string }) {
@@ -22,6 +23,8 @@ const OPEN = (c: Case) => !['approved', 'denied', 'no_auth_needed', 'closed'].in
 export function DashboardPage() {
   const cases = useApi<Case[]>('/cases')
   const audit = useApi<AuditEvent[]>('/audit/recent?limit=8')
+  const costs = useApi<Costs>('/costs')
+  const perCase = costs.data?.cases.length ? costs.data.cost / costs.data.cases.length : 0
   const all = cases.data ?? []
   const today = all.filter((c) => new Date(c.created_at).toDateString() === new Date().toDateString()).length
   const count = (s: Case['status']) => all.filter((c) => c.status === s).length
@@ -29,6 +32,7 @@ export function DashboardPage() {
   const refresh = () => {
     void cases.reload()
     void audit.reload()
+    void costs.reload()
   }
 
   return (
@@ -40,13 +44,14 @@ export function DashboardPage() {
       />
       {cases.error && <p className="mb-4 text-st-red">API not reachable: {cases.error}</p>}
 
-      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-7">
         <Kpi icon={FolderOpen} label="Open cases" value={all.filter(OPEN).length} note={`+${today} new today`} />
         <Kpi icon={UserCheck} label="Awaiting review" value={count('needs_review')} note="Human approval gates" tone="text-st-amber" />
         <Kpi icon={Activity} label="Agent working" value={count('agent_working')} note="Running now" />
-        <Kpi icon={Send} label="Submitted" value={count('submitted')} note="Waiting on payer" />
+        <Kpi icon={CircleCheck} label="Approved" value={count('approved')} note="Payer certified (A1)" tone="text-st-green" />
         <Kpi icon={Hourglass} label="Payer pended" value={count('payer_pended')} note="Follow-up agent" />
         <Kpi icon={HelpCircle} label="Payer unknown" value={all.filter((c) => !c.payer).length} note="No coverage on file" />
+        <Kpi icon={Wallet} label="Model cost / case" value={costs.data ? usd(perCase) : '–'} note="Estimate (D-024)" />
       </div>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_360px]">
