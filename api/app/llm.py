@@ -1,0 +1,61 @@
+"""LiteLLM access by role name. Code never names a model directly (D-009)."""
+
+from functools import lru_cache
+from typing import Any
+
+import httpx
+import litellm
+import yaml
+
+from app.config import get_settings
+
+ROLES = ("reasoning", "extract", "vision", "computer")
+
+
+class RoleNotConfigured(RuntimeError):
+    pass
+
+
+@lru_cache
+def load_roles() -> dict[str, dict[str, Any]]:
+    data = yaml.safe_load(get_settings().llm_roles_file.read_text()) or {}
+    unknown = set(data) - set(ROLES)
+    if unknown:
+        raise ValueError(f"unknown roles in llm_roles.yaml: {sorted(unknown)}")
+    return data
+
+
+def models_for(role: str) -> list[str]:
+    cfg = load_roles().get(role) or {}
+    if not cfg.get("model"):
+        raise RoleNotConfigured(f"no model set for role '{role}' in llm_roles.yaml")
+    if role in ("vision", "computer") and "claude" in cfg["model"].lower():
+        raise ValueError(f"role '{role}' must not use a Claude model")
+    return [cfg["model"], *cfg.get("fallbacks", [])]
+
+
+async def complete(role: str, messages: list[dict[str, Any]], **kw: Any) -> Any:
+    """Chat completion for a role. Tries the main model, then each fallback."""
+    s = get_settings()
+    last: Exception | None = None
+    for model in models_for(role):
+        try:
+            return await litellm.acompletion(
+                model=f"openai/{model}",
+                api_base=s.opencode_base_url,
+                api_key=s.opencode_api_key,
+                messages=messages,
+                metadata={"role": role},
+                **kw,
+            )
+        except Exception as e:  # noqa: BLE001 - try the next fallback
+            last = e
+    raise last  # type: ignore[misc]
+
+
+async def list_models() -> list[str]:
+    s = get_settings()
+    async with httpx.AsyncClient(timeout=20) as http:
+        r = await http.get(f"{s.opencode_base_url}/models", headers={"Authorization": f"Bearer {s.opencode_api_key}"})
+        r.raise_for_status()
+        return sorted(m["id"] for m in r.json().get("data", []))
