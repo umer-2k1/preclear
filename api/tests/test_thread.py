@@ -51,3 +51,14 @@ def test_unknown_payer_has_no_stedi_call():
     [m] = build_thread({**CASE, "payer": None}, events, {}, {})
     assert kinds(m) == ["reasoning", "text"]
     assert "never treated as no" in m["parts"][-1]["text"]
+
+
+def test_policy_step_shows_counts_and_gaps():
+    events = [ev(9, "policy_agent", "policy.matched",
+                 {"policy_id": "NWH-IMG-014", "met": 3, "not_met": 1, "unknown": 0, "agent_run_id": 3})]
+    calls = {3: [{"id": 5, "tool": "llm.match", "input": {"policy_id": "NWH-IMG-014"},
+                  "output": {"met": 3, "reasoning": "Check each"}, "status": "ok"}]}
+    [m] = build_thread(CASE, events, {3: {"model": "pro"}}, calls)
+    assert m["agent"] == "Policy agent"
+    assert kinds(m) == ["reasoning", "reasoning", "tool-call", "text"]
+    assert "1 gap(s)" in m["parts"][-1]["text"]
