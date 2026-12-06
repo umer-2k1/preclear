@@ -98,6 +98,8 @@ class Requirement(TimestampMixin, Base):
     text: Mapped[str] = mapped_column(Text)
     result: Mapped[str] = mapped_column(String(10), default="unknown")
     evidence_ids: Mapped[list[int]] = mapped_column(JSON, default=list)
+    criterion_id: Mapped[str | None] = mapped_column(String(60))
+    rationale: Mapped[str | None] = mapped_column(Text)  # SPEC-007: why met / not met / unknown
 
 
 class Task(TimestampMixin, Base):
