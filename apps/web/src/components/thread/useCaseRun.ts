@@ -5,6 +5,7 @@ import { streamRun } from '@/lib/thread'
 const NODE_LABEL: Record<string, string> = {
   coverage: 'Coverage agent is checking eligibility with Stedi…',
   evidence: 'Evidence agent is reading the chart and notes…',
+  policy_match: 'Policy agent is checking payer criteria…',
 }
 
 /** Runs the LangGraph workflow on a case and reports live progress. */
