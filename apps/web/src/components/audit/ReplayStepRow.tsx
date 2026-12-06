@@ -6,7 +6,7 @@ import type { ReplayStep } from '@/lib/api'
 
 /** One replay step: an audit event (who did what) or an agent run (model, tokens, tools). */
 export function ReplayStepRow({ s, active }: { s: ReplayStep; active: boolean }) {
-  const ring = active ? 'border-accent bg-[#f6f8ff]' : 'border-transparent'
+  const ring = active ? 'border-brand-2 bg-brand-bg' : 'border-transparent'
   if (s.kind === 'agent_run') {
     return (
       <div className={`rounded-lg border px-3 py-2 ${ring}`}>

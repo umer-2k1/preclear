@@ -34,7 +34,7 @@ export function AuditPage() {
             <button
               key={c.case_id}
               onClick={() => setParams({ case: c.case_id })}
-              className={`flex w-full items-center justify-between border-b border-[#efeeea] px-3 py-2.5 text-left text-[13px] last:border-0 ${c.case_id === caseId ? 'bg-[#f6f8ff] font-semibold' : 'hover:bg-[#fcfcfa]'}`}
+              className={`flex w-full items-center justify-between border-b border-[#efeeea] px-3 py-2.5 text-left text-[13px] last:border-0 ${c.case_id === caseId ? 'bg-brand-bg font-semibold' : 'hover:bg-[#fcfcfa]'}`}
             >
               <span className="font-mono">{c.case_id}</span>
               <span className="font-mono text-[11px] text-ink-3">{c.runs} runs · {usd(c.cost)}</span>
@@ -90,10 +90,10 @@ function CaseReplay({ caseId }: { caseId: string }) {
     <Panel
       icon={ScrollText}
       title={`${data.case.id} · ${data.case.patient_name ?? 'Unknown patient'}`}
-      meta={<Link to={`/cases/${caseId}`} className="text-accent hover:underline">Open case</Link>}
+      meta={<Link to={`/cases/${caseId}`} className="text-brand hover:underline">Open case</Link>}
     >
       <div className="flex items-center gap-2 border-b border-[#efeeea] px-3.5 pb-3">
-        <button onClick={playing ? () => setPlaying(false) : play} className="flex items-center gap-1.5 rounded-md bg-accent px-2.5 py-1 text-xs font-semibold text-white">
+        <button onClick={playing ? () => setPlaying(false) : play} className="flex items-center gap-1.5 rounded-md bg-brand px-2.5 py-1 text-xs font-semibold text-white">
           {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />} {playing ? 'Pause' : 'Replay'}
         </button>
         <button onClick={() => { setPlaying(false); setShown(null) }} className="flex items-center gap-1 rounded-md border border-line px-2 py-1 text-xs" title="Show all steps">
@@ -105,7 +105,7 @@ function CaseReplay({ caseId }: { caseId: string }) {
           max={steps.length}
           value={n}
           onChange={(e) => { setPlaying(false); setShown(Number(e.target.value)) }}
-          className="flex-1 accent-[var(--color-accent)]"
+          className="flex-1 accent-[var(--color-brand)]"
           aria-label="Replay position"
         />
         <span className="w-14 text-right font-mono text-[11px] text-ink-3">{n} / {steps.length}</span>
