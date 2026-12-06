@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.routes import cases, health, intake
+from app.routes import cases, coverage, health, intake
 
 app = FastAPI(title="Preclear API", version=__version__)
 
@@ -17,3 +17,4 @@ app.add_middleware(
 app.include_router(health.router)
 app.include_router(cases.router)
 app.include_router(intake.router)
+app.include_router(coverage.router)
