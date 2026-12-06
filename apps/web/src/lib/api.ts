@@ -71,7 +71,20 @@ export type Evidence = {
   quote: string | null
 }
 
-export type CaseDetail = Case & { evidence: Evidence[]; audit: AuditEvent[] }
+/** One payer criterion result (SPEC-007). */
+export type Requirement = {
+  id: number
+  policy_id: string
+  criterion_id: string | null
+  text: string
+  result: 'met' | 'not_met' | 'unknown'
+  evidence_ids: number[]
+  rationale: string | null
+}
+
+export type CaseTask = { id: number; kind: string; title: string; owner: string | null; status: string }
+
+export type CaseDetail = Case & { evidence: Evidence[]; audit: AuditEvent[]; requirements: Requirement[]; tasks: CaseTask[] }
 
 export type ScanResult = {
   source: 'epic' | 'hapi'
