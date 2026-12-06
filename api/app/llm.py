@@ -19,6 +19,7 @@ class RoleNotConfigured(RuntimeError):
 @lru_cache
 def load_roles() -> dict[str, dict[str, Any]]:
     data = yaml.safe_load(get_settings().llm_roles_file.read_text()) or {}
+    data.pop("prices", None)
     unknown = set(data) - set(ROLES)
     if unknown:
         raise ValueError(f"unknown roles in llm_roles.yaml: {sorted(unknown)}")
@@ -32,6 +33,22 @@ def models_for(role: str) -> list[str]:
     if role in ("vision", "computer") and "claude" in cfg["model"].lower():
         raise ValueError(f"role '{role}' must not use a Claude model")
     return [cfg["model"], *cfg.get("fallbacks", [])]
+
+
+@lru_cache
+def load_prices() -> dict[str, tuple[float, float]]:
+    data = yaml.safe_load(get_settings().llm_roles_file.read_text()) or {}
+    return {k: (float(v[0]), float(v[1])) for k, v in (data.get("prices") or {}).items()}
+
+
+def estimate_cost(model: str | None, tokens_in: int, tokens_out: int) -> float:
+    """List-price estimate in USD (D-024). Unknown model -> 0."""
+    if not model:
+        return 0.0
+    price = load_prices().get(model.removeprefix("openai/"))
+    if not price:
+        return 0.0
+    return round((tokens_in * price[0] + tokens_out * price[1]) / 1_000_000, 6)
 
 
 USER_AGENT = "preclear/0.1"
