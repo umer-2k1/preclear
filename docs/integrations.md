@@ -14,6 +14,8 @@ All secrets live in `.env` (git-ignored). This file names the variables, never t
 - Incoming APIs selected (R4): Patient, ServiceRequest (Orders), Coverage, Condition.Search (Problems, Encounter Diagnosis), Procedure.Search, MedicationRequest.Search, Observation.Search (Labs, Vitals), Encounter, DocumentReference (Clinical Notes), Binary.Read (Clinical Notes), DiagnosticReport.Search (Results), Practitioner.Read (Organizational Directory), Organization.Read.
 - Gotchas: a new app or key takes up to 1 hour to activate (`invalid_client` until then). Saving the app again can restart that timer. Sandbox apps stay in "Draft"; that is normal. JWT `exp` must be at most 5 minutes after `iat`.
 - Limits: sandbox patients are fixed and read-only for our use. Messy scenarios come from HAPI.
+- Data found (2026-12-06): real `ServiceRequest` orders exist (chest X-rays, labs, tissue exam, cast application), **no MRI orders**, **no Coverage** for the test patients. So Epic cases show payer "Unknown" (D-016).
+- Scanned patients are listed in `api/app/fhir/sources.py` (`EPIC_PATIENTS`).
 
 ## Stedi (eligibility) · working
 
@@ -41,9 +43,12 @@ All secrets live in `.env` (git-ignored). This file names the variables, never t
 - Connection string in `DATABASE_URL`. Verified: PostgreSQL 18.
 - Holds app tables, audit events and LangGraph checkpoints.
 
-## HAPI FHIR public test server · planned
+## HAPI FHIR public test server · working
 
-- For synthetic "messy" patients (missing notes, conflicts, denials). Data is purged from time to time, so `scripts/seed_hapi.py` reloads it. Backup: Medplum free tier.
+- Base URL in `HAPI_FHIR_BASE` (default `https://hapi.fhir.org/baseR4`). No auth.
+- Seed: `cd api && .venv/bin/python -m scripts.seed_hapi`. Six patients from `api/scripts/demo_patients.py`, each with Patient, Coverage, Condition, ServiceRequest (CPT + ICD-10) and clinical notes (DocumentReference, base64 text).
+- All seeded resources carry tag `urn:preclear:demo|preclear-demo` and identifier system `urn:preclear:demo:id`. Conditional create makes the seed safe to re-run.
+- HAPI purges data from time to time. If a scan finds no demo patients, re-run the seed. Backup: Medplum free tier.
 
 ## Mock payers · planned
 
