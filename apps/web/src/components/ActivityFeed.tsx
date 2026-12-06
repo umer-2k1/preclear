@@ -1,4 +1,4 @@
-import { FilePlus2, Inbox } from 'lucide-react'
+import { FilePlus2, FileSearch, Inbox, ShieldCheck } from 'lucide-react'
 
 import type { AuditEvent } from '@/lib/api'
 
@@ -12,7 +12,12 @@ function ago(iso: string) {
 
 const LABEL: Record<string, string> = {
   'intake.case_created': 'created case from a new order',
+  'coverage.eligibility_checked': 'checked eligibility with Stedi (270/271)',
+  'coverage.decided': 'decided prior auth need',
+  'evidence.collected': 'collected chart evidence',
 }
+
+const ICON = { intake: FilePlus2, coverage: ShieldCheck, evidence: FileSearch } as const
 
 export function ActivityFeed({ events }: { events: AuditEvent[] }) {
   if (!events.length) return <div className="px-3.5 py-6 text-center text-ink-3">No agent activity yet.</div>
@@ -21,14 +26,20 @@ export function ActivityFeed({ events }: { events: AuditEvent[] }) {
       {events.map((e) => (
         <div key={e.id} className="flex gap-2.5 border-b border-[#efeeea] px-3.5 py-2.5 last:border-0">
           <div className="grid size-6.5 shrink-0 place-items-center rounded-md bg-brand-bg text-brand">
-            {e.action.startsWith('intake') ? <FilePlus2 className="size-3.5" /> : <Inbox className="size-3.5" />}
+            {(() => {
+              const Icon = ICON[e.action.split('.')[0] as keyof typeof ICON] ?? Inbox
+              return <Icon className="size-3.5" />
+            })()}
           </div>
           <div className="leading-snug">
             <b className="font-semibold capitalize">{e.actor.replace('_', ' ')}</b> {LABEL[e.action] ?? e.action}{' '}
             <span className="font-mono text-xs">{e.case_id}</span>
             {typeof e.detail.service === 'string' && <span className="text-ink-3"> · {e.detail.service}</span>}
             <div className="mt-0.5 text-[11px] text-ink-4">
-              {ago(e.created_at)} · {String(e.detail.source ?? '')}
+              {ago(e.created_at)}
+              {typeof e.detail.source === 'string' && ` · ${e.detail.source}`}
+              {typeof e.detail.decision === 'string' && ` · ${e.detail.decision.replace('_', ' ')}`}
+              {typeof e.detail.note_facts === 'number' && ` · ${e.detail.note_facts} note facts`}
             </div>
           </div>
         </div>
