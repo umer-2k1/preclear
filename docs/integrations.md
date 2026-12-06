@@ -23,6 +23,10 @@ All secrets live in `.env` (git-ignored). This file names the variables, never t
 - Endpoint: `POST https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3`, header `Authorization: <key>`.
 - Test mode accepts only Stedi's **mock requests** (predefined payers and members). Mock requests are free.
 - Verified 2026-12-06: key accepted (empty body returned a field error, not an auth error).
+- Only service type code `30` works in test mode. Provider NPI `1999999984` passes the check digit.
+- The newer `2026-06-01/eligibility-check` endpoint rejects the mocks ("Member is not in the model"). We use the `v3` endpoint.
+- Fictional payer → mock member map: Northwind Health → Humana (61101), Summit Choice → Aetna (60054), Lakeshore HMO → Ambetter (68069). See SPEC-004.
+- Mock 271s carry no usable prior auth indicator, so "PA required?" uses a payer rule table (D-017).
 
 ## OpenCode Go via LiteLLM (LLM) · working
 
