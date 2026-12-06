@@ -45,9 +45,29 @@ class AuditEventOut(_Orm):
     created_at: datetime
 
 
+class RequirementOut(_Orm):
+    id: int
+    policy_id: str
+    criterion_id: str | None
+    text: str
+    result: Literal["met", "not_met", "unknown"]
+    evidence_ids: list[int]
+    rationale: str | None
+
+
+class TaskOut(_Orm):
+    id: int
+    kind: str
+    title: str
+    owner: str | None
+    status: str
+
+
 class CaseDetailOut(CaseOut):
     evidence: list[EvidenceOut]
     audit: list[AuditEventOut]
+    requirements: list[RequirementOut] = []
+    tasks: list[TaskOut] = []
 
 
 class ScanRequest(BaseModel):
