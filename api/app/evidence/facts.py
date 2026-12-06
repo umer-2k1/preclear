@@ -3,9 +3,6 @@
 from dataclasses import dataclass
 from typing import Any
 
-ICD10 = "http://hl7.org/fhir/sid/icd-10-cm"
-
-
 @dataclass
 class Fact:
     label: str
@@ -31,4 +28,14 @@ def condition_facts(source: str, conditions: list[dict[str, Any]]) -> list[Fact]
         if status not in (None, "active", "recurrence", "relapse"):
             continue
         out.append(Fact("Diagnosis", _coding_text(c.get("code") or {}), "fhir", f"{source}:Condition/{c['id']}"))
+    return out
+
+
+def order_facts(source: str, order: dict[str, Any]) -> list[Fact]:
+    """The ordered service and who ordered it. Order notes are not evidence."""
+    ref = f"{source}:ServiceRequest/{order['id']}"
+    out = [Fact("Ordered service", _coding_text(order.get("code") or {}), "fhir", ref)]
+    requester = (order.get("requester") or {}).get("display")
+    if requester:
+        out.append(Fact("Ordering provider", requester, "fhir", ref))
     return out
