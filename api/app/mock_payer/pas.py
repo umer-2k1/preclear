@@ -62,3 +62,23 @@ def review_action(resp: dict[str, Any]) -> tuple[str, str, str | None]:
     coding = ext[0]["valueCodeableConcept"]["coding"][0]
     reason = next((e["valueCodeableConcept"]["text"] for e in ext if e["url"] == "reasonCode"), None)
     return coding["code"], coding["display"], reason
+
+
+def followup_response(body: dict[str, Any]) -> dict[str, Any]:
+    """Answer to an info reply or an appeal (SPEC-010). Same ClaimResponse shape as respond()."""
+    kind, ref = body.get("kind"), body.get("preAuthRef")
+    if kind not in ("info_reply", "appeal") or not ref:
+        raise InvalidRequest("body needs kind (info_reply | appeal) and preAuthRef")
+    labels = {str(a.get("label", "")).lower() for a in body.get("attachments") or []}
+    if kind == "info_reply" or "conservative therapy" in labels:
+        code, display, reason = "A1", "Certified in total", ("Appeal overturned" if kind == "appeal" else None)
+    else:
+        code, display, reason = "A3", "Not certified", "Appeal upheld: conservative therapy still not documented"
+    review = {"url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-reviewAction",
+              "extension": [{"url": "code", "valueCodeableConcept": {"coding": [
+                  {"system": REVIEW_ACTION, "code": code, "display": display}]}}]}
+    if reason:
+        review["extension"].append({"url": "reasonCode", "valueCodeableConcept": {"text": reason}})
+    return {"resourceType": "ClaimResponse", "id": f"resp-{ref}-{kind}", "status": "active", "use": "preauthorization",
+            "outcome": "complete", "preAuthRef": ref, "item": [{"itemSequence": 1, "extension": [review]}],
+            "disposition": display + (f": {reason}" if reason else "")}
