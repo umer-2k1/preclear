@@ -1,6 +1,6 @@
 # SPEC-005 · Evidence: chart facts with a source on each
 
-- **Status:** in progress
+- **Status:** done
 - **Milestone:** M2
 - **Related decisions:** D-009, D-016
 
@@ -29,10 +29,17 @@ Out: scanned PDFs and the `vision` role (later, model not chosen). Policy match 
 10. The LLM is down or returns bad JSON → that note gives no facts and the audit says so. The case still moves on with FHIR facts. Unknown stays unknown.
 
 ## Acceptance criteria
-- [ ] Unit tests: condition and order facts, note decoding, quote check (kept, dropped, spacing).
-- [ ] Unit test: LLM JSON parse handles code fences and bad JSON.
-- [ ] Live: running on the 5 demo cases saves facts with quotes; every note fact quote is in its note.
-- [ ] Case detail page shows coverage, evidence (with source and quote) and the audit timeline.
+- [x] Unit tests: condition and order facts, note decoding, quote check (kept, dropped, spacing).
+- [x] Unit test: LLM JSON parse handles code fences and bad JSON.
+- [x] Live: running on the 5 demo cases saves facts with quotes; every note fact quote is in its note.
+- [x] Case detail page shows coverage, evidence (with source and quote) and the audit timeline.
 
 ## Verification
-(filled when done)
+- 2026-12-06 unit: 12 new tests (`test_evidence_facts.py` 3, `test_evidence_notes.py` 4, `test_evidence_extract.py` 4, plus spacing case). Full unit suite 36 passed.
+- Live: `tests/test_evidence_live.py` 1 passed. Every saved note quote was found again in its HAPI note.
+- `POST /api/evidence/run` on the 5 PA-required cases, model `deepseek-v4.1-flash` (role `extract`):
+  - AUTH-1007 Maria: 3 FHIR + 11 note facts (2 notes). AUTH-1008: 3 + 4. AUTH-1009: 3 + 3. AUTH-1010: 3 + 6 (2 notes). AUTH-1011: 3 + 2.
+  - 0 facts dropped by the quote check. 0 LLM errors. All 5 cases → `stage=policy_match`.
+- Each run wrote an `agent_runs` row and `tool_calls` rows (3 FHIR reads + 1 LLM call per note).
+- OpenCode Go needs an `x-opencode-session` header (D-018). We send `preclear-<case>-<node>`.
+- Browser: `/cases/AUTH-1007` shows the evidence list with quotes and sources, the coverage card and the audit trail.
