@@ -1,6 +1,6 @@
 # SPEC-002 · Data model and migrations
 
-- **Status:** in progress
+- **Status:** done
 - **Milestone:** M1
 - **Related decisions:** D-007, D-008
 
@@ -20,10 +20,12 @@ Out: LangGraph checkpoint tables (created by the official checkpointer in SPEC-0
 - `alembic upgrade head` creates everything on an empty database.
 
 ## Acceptance criteria
-- [ ] `alembic upgrade head` succeeds on Neon.
-- [ ] Inserting two cases with the same `source_order_ref` fails.
-- [ ] Test creates a case, adds evidence and an audit event, and reads them back.
-- [ ] `alembic downgrade base` then `upgrade head` works.
+- [x] `alembic upgrade head` succeeds on Neon.
+- [x] Inserting two cases with the same `source_order_ref` fails.
+- [x] Test creates a case, adds evidence and an audit event, and reads them back.
+- [x] `alembic downgrade base` then `upgrade head` works.
 
 ## Verification
-To be filled when done.
+- 2026-12-06: `alembic upgrade head`, `downgrade base`, `upgrade head` all succeeded on Neon.
+- `tests/test_db_live.py` (3 tests): readable `AUTH-` IDs from a sequence starting at 1001, duplicate `source_order_ref` rejected, invalid status rejected by CHECK constraint.
+- Migration: `api/migrations/versions/984ed48b2886_initial_schema.py`.
