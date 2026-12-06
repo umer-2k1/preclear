@@ -89,3 +89,10 @@ preclear/
 - **Live:** run locally, real agent runs.
 - **Record:** every run saves events and screenshots.
 - **Replay:** a static build of `apps/web` plays a recorded run. Hosted free (for example Vercel) for founders.
+
+
+## Workflow and thread (SPEC-006)
+- `api/app/workflow/graph.py`: LangGraph `StateGraph`. Nodes `load`, `coverage`, `evidence`. A router reads the case stage and status after each node. Agents are plain services the nodes call.
+- `POST /api/cases/{id}/run` streams Server-Sent Events from `GRAPH.astream(stream_mode=["custom", "updates"])`.
+- `GET /api/cases/{id}/thread` builds assistant-ui messages from `audit_events`, `agent_runs`, `tool_calls` (`app/workflow/thread.py`).
+- Web: `components/thread/AgentThread.tsx` uses `useExternalStoreRuntime` (read-only). `useCaseRun` reads the stream and refetches the thread on each node.
