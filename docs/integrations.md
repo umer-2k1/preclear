@@ -57,10 +57,10 @@ All secrets live in `.env` (git-ignored). This file names the variables, never t
 - All seeded resources carry tag `urn:preclear:demo|preclear-demo` and identifier system `urn:preclear:demo:id`. Conditional create makes the seed safe to re-run.
 - HAPI purges data from time to time. If a scan finds no demo patients, re-run the seed. Backup: Medplum free tier.
 
-## Mock payers · planned
+## Mock payers · built (D-022, D-025)
 
-- **PAS router** in FastAPI: `Claim/$submit`, `Claim/$inquire`, returns Da Vinci PAS shapes with real review action codes.
-- **Payer portals** in `apps/payer-portal`: Northwind Health, Summit Choice, Lakeshore HMO. Fictional brands. Quirks: TOTP login, session timeout, upload limits, layout change, info request letters.
+- **PAS mock** in FastAPI: `/mock/pas/{payer}/Claim/$submit` and `$followup`, returns Da Vinci PAS `ClaimResponse` with X12 306 review action codes (A1, A3, A4).
+- **Payer portal** in FastAPI at `/portal/northwind`: fictional Northwind Health provider portal with sign in, new request form and decision page. Test login from config. Used by the browser agent (Playwright). Later ideas: TOTP login, session timeout, layout change.
 
 ## NPPES NPI registry · planned
 
