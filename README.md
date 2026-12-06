@@ -75,6 +75,12 @@ Open http://localhost:5173. To load demo data, seed the synthetic patients and t
 cd api && .venv/bin/python -m scripts.seed_hapi
 ```
 
+To load a recorded demo without calling any sandbox or model (`portal-ready` stops Maria's case at the approval gate; `full-story` has every path finished):
+
+```bash
+cd api && .venv/bin/python -m scripts.snapshot load portal-ready --yes
+```
+
 To start again from an empty database (dry run without `--yes`):
 
 ```bash
