@@ -9,7 +9,7 @@ One spec per feature. Write the spec before the code. Template: [_template.md](_
 | [SPEC-003](SPEC-003-epic-intake.md) | Intake: EHR order to case (Epic + HAPI) | M1 | done |
 | [SPEC-004](SPEC-004-eligibility.md) | Coverage: Stedi eligibility and PA required? | M2 | done |
 | [SPEC-005](SPEC-005-evidence.md) | Evidence: chart facts with a source on each | M2 | done |
-| SPEC-006 | LangGraph workflow and agent thread UI (assistant-ui) | M3 | to write |
+| [SPEC-006](SPEC-006-workflow-thread.md) | LangGraph workflow and agent thread UI (assistant-ui) | M3 | in progress |
 | SPEC-007 | Policy match and request preparation (PAS, 278) | M3/M4 | to write |
 | SPEC-008 | Approval gate, PAS mock, payer portal, browser agent | M4 | to write |
 | SPEC-009 | Follow-up, info requests, denial and appeal | M5 | to write |
