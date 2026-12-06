@@ -4,10 +4,10 @@ import { useApi } from '@/lib/useApi'
 type Graph = { nodes: string[]; edges: { source: string; target: string; conditional: boolean }[] }
 
 const LABEL: Record<string, string> = {
-  __start__: 'Start', load: 'Load case', coverage: 'Coverage agent', evidence: 'Evidence agent', __end__: 'Stop · human gate or next spec',
+  __start__: 'Start', load: 'Load case', coverage: 'Coverage agent', evidence: 'Evidence agent', __end__: 'End',
 }
 const NOTE: Record<string, string> = {
-  load: 'Read stage and status', coverage: 'Stedi 270/271 + payer rules', evidence: 'FHIR facts + LLM note facts',
+  __end__: 'Human gate or next step', load: 'Read stage and status', coverage: 'Stedi 270/271 + payer rules', evidence: 'FHIR facts + LLM note facts',
 }
 const W = 170, H = 58, GAP = 70, Y = 90
 
@@ -31,15 +31,16 @@ export function WorkflowPage() {
           </defs>
           {data?.edges.map((e) => {
             const a = x(e.source), b = x(e.target)
-            const adjacent = b - a === W + GAP
-            const d = adjacent
+            const hops = Math.round((b - a) / (W + GAP))
+            const depth = 30 + hops * 22 // longer jumps curve lower, so arcs do not overlap
+            const d = hops === 1
               ? `M${a + W},${Y + H / 2} L${b},${Y + H / 2}`
-              : `M${a + W / 2},${Y + H} C${a + W / 2},${Y + H + 90} ${b + W / 2},${Y + H + 90} ${b + W / 2},${Y + H + 4}`
+              : `M${a + W / 2 + 12},${Y + H} C${a + W / 2 + 12},${Y + H + depth} ${b + W / 2 - 12},${Y + H + depth} ${b + W / 2 - 12},${Y + H + 4}`
             return <path key={`${e.source}-${e.target}`} d={d} fill="none" stroke="#9a9890" strokeWidth={1.4}
               strokeDasharray={e.conditional ? '5 4' : undefined} markerEnd="url(#arrow)" />
           })}
           {nodes.map((n) => {
-            const agent = n in NOTE && n !== 'load'
+            const agent = ['coverage', 'evidence'].includes(n)
             return (
               <g key={n} transform={`translate(${x(n)},${Y})`}>
                 <rect width={W} height={H} rx={10} fill={agent ? '#eef6f4' : '#fbfbfa'} stroke={agent ? '#0f766e' : '#e6e4de'} />
