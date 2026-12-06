@@ -11,6 +11,8 @@ from app.db import SessionLocal
 from app.db.models import Case
 from app.evidence import service as evidence
 from app.policy import service as policy
+from app.request import service as prepare
+from app.request import submit
 
 
 class CaseState(TypedDict, total=False):
@@ -21,7 +23,13 @@ class CaseState(TypedDict, total=False):
     last: dict[str, Any] | None
 
 
-AGENTS = {"coverage": coverage.run_case, "evidence": evidence.run_case, "policy_match": policy.run_case}
+AGENTS = {
+    "coverage": coverage.run_case,
+    "evidence": evidence.run_case,
+    "policy_match": policy.run_case,
+    "prepare": prepare.run_case,
+    "submit": submit.run_case,  # only after a person approves (D-021)
+}
 
 
 def route(stage: str | None, status: str | None) -> str:
@@ -60,11 +68,13 @@ def build_graph():
     for name in AGENTS:
         g.add_node(name, _node(name))
     g.add_edge(START, "load")
-    # Only the moves that can happen. Request preparation joins after policy match in SPEC-008.
+    # Only the moves that can happen. prepare ends at the human approval gate; submit starts a new run.
     g.add_conditional_edges("load", _next, {n: n for n in AGENTS} | {END: END})
     g.add_conditional_edges("coverage", _next, {"evidence": "evidence", END: END})
     g.add_conditional_edges("evidence", _next, {"policy_match": "policy_match", END: END})
-    g.add_conditional_edges("policy_match", _next, {END: END})
+    g.add_conditional_edges("policy_match", _next, {"prepare": "prepare", END: END})
+    g.add_conditional_edges("prepare", _next, {END: END})
+    g.add_conditional_edges("submit", _next, {END: END})
     return g.compile()
 
 
