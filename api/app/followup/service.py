@@ -16,13 +16,13 @@ from app.followup.draft import Draft, messages_for, parse_draft
 from app.llm import complete
 
 ACTOR = "followup_agent"
-KIND = {"payer_pended": "info_reply", "denied": "appeal"}
+READY = ("agent_working", "payer_pended", "denied")  # a payer answer starts the follow-up
 
 
 def _load(case_id: str) -> dict | None:
     with SessionLocal() as s:
         c = s.get(Case, case_id)
-        if c is None or c.stage != "follow_up" or c.status != "agent_working":
+        if c is None or c.stage != "follow_up" or c.status not in READY:
             return None
         last = s.scalar(select(PayerResponse).join(Submission, Submission.id == PayerResponse.submission_id)
                         .where(Submission.case_id == case_id).order_by(PayerResponse.id.desc()))
@@ -58,7 +58,7 @@ async def _draft(case_id: str, d: dict) -> tuple[Draft, dict]:
 def _save(case_id: str, d: dict, draft: Draft, call: dict, started: datetime) -> dict:
     with SessionLocal() as s:
         c = s.get(Case, case_id)
-        if c is None or c.stage != "follow_up" or c.status != "agent_working":
+        if c is None or c.stage != "follow_up" or c.status not in READY:
             return {}
         run = AgentRun(case_id=case_id, node="follow_up", model_role="reasoning", model=call["model"],
                        tokens_in=call["tokens_in"], tokens_out=call["tokens_out"], cost=Decimal(0),
