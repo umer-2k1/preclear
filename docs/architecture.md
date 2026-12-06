@@ -12,12 +12,12 @@
 | Orchestration | LangGraph (Python) | Postgres checkpointer, `interrupt()` for human approval (D-008). |
 | LLM access | LiteLLM | Named model roles; provider is OpenCode Go (D-009). |
 | Database | Neon Postgres (cloud) | No local Docker (D-007). |
-| Browser agent | Playwright (Python) + vision model | Cursor overlay injected by init script (D-011). |
+| Browser agent | Playwright (Python), DOM-based by field label | Cursor overlay injected by init script. No vision model yet (D-025). |
 | EHR | Epic on FHIR sandbox, R4, backend app | JWT client credentials. |
 | Extra FHIR data | Public HAPI FHIR test server + seed script | For messy synthetic patients. Backup: Medplum. |
 | Eligibility | Stedi sandbox (X12 270/271 JSON API) | |
 | Payer API | Mock Da Vinci PAS router inside FastAPI | |
-| Payer portals | Separate React + Vite app, fictional brands | |
+| Payer portal | Server-rendered pages in the API at `/portal/northwind`, fictional brand | D-025 |
 
 ## Components
 
@@ -37,7 +37,7 @@ flowchart LR
   HAPI[HAPI FHIR test server]
   STEDI[Stedi sandbox]
   PAS[Mock PAS router]
-  PORTAL[apps/payer-portal · fictional]
+  PORTAL[Fictional portal /portal · in API]
   OC[OpenCode Go models]
 
   UI <-->|REST + SSE| R
@@ -55,7 +55,7 @@ flowchart LR
 3. After every node, the checkpointer saves state in Postgres. Each agent event is also written to `audit_events`.
 4. The API streams events to the UI with Server-Sent Events. assistant-ui renders them as messages, reasoning and tool cards.
 5. At `human_review`, the graph calls `interrupt()`. The UI shows the approval card. "Approve" resumes the graph.
-6. `execute` chooses the PAS API or the browser agent. The browser agent saves a screenshot before and after each action.
+6. The Submit agent chooses the PAS API or the browser agent by payer (`channel_for`). The browser agent saves a screenshot at each step.
 7. `follow_up` runs on a schedule until the payer decides.
 
 ## Graph nodes
@@ -73,14 +73,17 @@ preclear/
   design/              UI mockup
   apps/
     web/               React + Vite dashboard (pnpm)
-    payer-portal/      fictional payer portals (pnpm)
   api/                 FastAPI + LangGraph (venv)
     app/
-      graph/           nodes, state, edges
-      tools/           epic, stedi, pas, portal, vision
-      llm/             LiteLLM config and roles
-      db/              models, migrations
-  scripts/             seed HAPI, token tests
+      workflow/        LangGraph graph, SSE stream, thread builder
+      intake/ coverage/ evidence/ policy/ request/ followup/   one folder per agent
+      browser/         Playwright portal agent
+      portal/          fictional payer portal (mock)
+      mock_payer/      PAS mock (mock)
+      audit/           replay timeline and cost totals
+      llm.py           LiteLLM roles and cost estimate
+      db/              models; migrations in api/alembic
+    scripts/           seed HAPI, reset demo, backfill cost
   .env.example
 ```
 
