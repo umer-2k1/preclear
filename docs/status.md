@@ -23,7 +23,7 @@ Tests: `cd api && .venv/bin/pytest` (unit) and `.venv/bin/pytest -m live` (Neon,
 Demo data: `cd api && .venv/bin/python -m scripts.seed_hapi`, then "Import orders" on the Dashboard.
 
 ## In progress
-- Nothing.
+- SPEC-005 evidence agent (FHIR facts + LLM note extraction with quote check).
 
 ## Next step
 1. Write and build SPEC-005 evidence: for cases in `stage=evidence`, read FHIR Conditions and DocumentReference notes, extract facts with a source on each (LLM `extract` role).
