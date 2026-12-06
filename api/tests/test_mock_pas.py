@@ -13,7 +13,7 @@ def bundle(payer, cpt):
     ("Lakeshore HMO Select", "74160", "A1"),
     ("Summit Choice EPO", "73721", "A4"),
     ("Lakeshore HMO Select", "62323", "A3"),
-    ("Northwind Health PPO Gold", "72148", "A4"),
+    ("Northwind Health PPO Gold", "72148", "A1"), ("Northwind Health PPO Gold", "97110", "A4"),
 ])
 def test_outcomes_by_payer_and_cpt(payer, cpt, code):
     r = respond(bundle(payer, cpt))
