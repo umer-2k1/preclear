@@ -26,3 +26,13 @@ def read_notes(source: str, docs: list[dict[str, Any]]) -> list[Note]:
             title = (d.get("type") or {}).get("text") or a.get("title") or "Clinical note"
             out.append(Note(f"{source}:DocumentReference/{d['id']}", title, d.get("date"), text))
     return sorted(out, key=lambda n: n.date or "")
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def quote_found(quote: str | None, text: str) -> bool:
+    """A fact from a note is kept only if its quote is really in the note."""
+    q = _norm(quote or "")
+    return len(q) >= 4 and q in _norm(text)
