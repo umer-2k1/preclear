@@ -1,6 +1,6 @@
 import pytest
 
-from app.mock_payer.pas import InvalidRequest, respond, review_action
+from app.mock_payer.pas import InvalidRequest, followup_response, respond, review_action
 from app.request.context import RequestContext
 from app.request.pas import build_bundle
 
@@ -31,3 +31,13 @@ def test_rejects_non_preauth_claims():
     b["entry"][0]["resource"]["use"] = "claim"
     with pytest.raises(InvalidRequest):
         respond(b)
+
+
+def test_followup_rules():
+    assert review_action(followup_response({"kind": "info_reply", "preAuthRef": "PA-1"}))[0] == "A1"
+    win = followup_response({"kind": "appeal", "preAuthRef": "PA-1", "attachments": [{"label": "Conservative therapy"}]})
+    lose = followup_response({"kind": "appeal", "preAuthRef": "PA-1", "attachments": [{"label": "Imaging"}]})
+    assert review_action(win)[:2] == ("A1", "Certified in total")
+    assert review_action(lose)[0] == "A3"
+    with pytest.raises(InvalidRequest):
+        followup_response({"kind": "appeal"})
