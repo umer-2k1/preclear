@@ -33,6 +33,7 @@ All secrets live in `.env` (git-ignored). This file names the variables, never t
 - Subscription key in `OPENCODE_API_KEY`.
 - Base URL `OPENCODE_BASE_URL=https://opencode.ai/inference/go/openai/v1` (OpenAI-compatible). The older `zen/go/v1` URL is outdated.
 - Chat calls need header `x-opencode-session` (stable ID per conversation) or they fail with 400. We also send `User-Agent: preclear/0.1` (D-018).
+- Quota: `GET https://opencode.ai/inference/go/v1/usage` with the same key. Shows rolling 5 h, weekly and monthly percent used.
 - Verified 2026-12-06: `deepseek-v4.1-flash` (role `extract`) returns JSON facts, about 10 s per note.
 - Verified 2026-12-06: `/models` returned 38 models (DeepSeek, Qwen, GLM, Kimi, Gemini, GPT, MiniMax and others).
 - Model roles (set in the LiteLLM config, change without code changes):
