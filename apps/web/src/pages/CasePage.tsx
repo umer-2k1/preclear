@@ -1,11 +1,13 @@
-import { Activity, ArrowLeft, FileSearch, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
+import { Activity, ArrowLeft, ClipboardList, FileSearch, ListChecks, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { ActivityFeed } from '@/components/ActivityFeed'
 import { CoverageCard } from '@/components/case/CoverageCard'
+import { CriteriaChecklist } from '@/components/case/CriteriaChecklist'
 import { EvidenceList } from '@/components/case/EvidenceList'
 import { Panel } from '@/components/case/Panel'
+import { TaskList } from '@/components/case/TaskList'
 import { Page } from '@/components/PageHeader'
 import { StageBar } from '@/components/StageBar'
 import { StatusPill } from '@/components/StatusPill'
@@ -32,7 +34,7 @@ export function CasePage() {
   if (!c) return <Page><p className="text-ink-3">Loading {id}…</p></Page>
 
   const noteFacts = c.evidence.filter((e) => e.source_type === 'document').length
-  const canRun = c.status === 'agent_working' && ['coverage', 'evidence'].includes(c.stage)
+  const canRun = c.status === 'agent_working' && ['coverage', 'evidence', 'policy_match'].includes(c.stage)
   return (
     <Page>
       <Link to="/cases" className="mb-3 inline-flex items-center gap-1 text-xs text-ink-3 hover:text-neutral-900">
@@ -73,11 +75,22 @@ export function CasePage() {
             )}
             {thread.data?.length ? <AgentThread messages={thread.data} isRunning={running} /> : <div className="px-4 py-8 text-center text-ink-3">No agent steps yet.</div>}
           </Panel>
+          {(c.requirements.length > 0 || ['policy_match', 'prepare'].includes(c.stage)) && (
+            <Panel icon={ListChecks} title="Payer criteria"
+              meta={c.requirements.length ? `${c.requirements[0].policy_id} · demo policy · ${c.requirements.filter((r) => r.result === 'met').length}/${c.requirements.length} met` : undefined}>
+              <CriteriaChecklist items={c.requirements} evidence={c.evidence} />
+            </Panel>
+          )}
           <Panel icon={FileSearch} title="Evidence" meta={`${c.evidence.length} facts · ${noteFacts} quoted from notes`}>
             <EvidenceList items={c.evidence} />
           </Panel>
         </div>
         <div className="flex flex-col gap-4">
+          {c.tasks.length > 0 && (
+            <Panel icon={ClipboardList} title="Open tasks" meta={`${c.tasks.length}`}>
+              <TaskList tasks={c.tasks} />
+            </Panel>
+          )}
           <Panel icon={ShieldCheck} title="Coverage">
             <CoverageCard payer={c.payer} coverage={c.coverage} />
           </Panel>
