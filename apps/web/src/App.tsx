@@ -4,6 +4,7 @@ import { AppLayout } from '@/components/layout/AppLayout'
 import { CasesPage } from '@/pages/CasesPage'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { IntegrationsPage } from '@/pages/IntegrationsPage'
+import { CasePage } from '@/pages/CasePage'
 import { Placeholder } from '@/pages/Placeholder'
 
 export default function App() {
@@ -14,7 +15,7 @@ export default function App() {
           <Route index element={<DashboardPage />} />
           <Route path="tour" element={<Placeholder title="Product tour" spec="SPEC-010" note="Feature overview." />} />
           <Route path="cases" element={<CasesPage />} />
-          <Route path="cases/:id" element={<Placeholder title="Case" spec="SPEC-006" note="Agent thread and artifacts." />} />
+          <Route path="cases/:id" element={<CasePage />} />
           <Route path="review" element={<Placeholder title="Review queue" spec="SPEC-008" note="Human approval gates." />} />
           <Route path="browser" element={<Placeholder title="Browser sessions" spec="SPEC-008" note="Live payer portal runs." />} />
           <Route path="follow-up" element={<Placeholder title="Payer follow-up" spec="SPEC-009" note="Pended, info requests, decisions." />} />
