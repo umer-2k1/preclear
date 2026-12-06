@@ -5,6 +5,7 @@ import { CasesPage } from '@/pages/CasesPage'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { IntegrationsPage } from '@/pages/IntegrationsPage'
 import { CasePage } from '@/pages/CasePage'
+import { AuditPage } from '@/pages/AuditPage'
 import { FollowUpPage } from '@/pages/FollowUpPage'
 import { Placeholder } from '@/pages/Placeholder'
 import { ReviewPage } from '@/pages/ReviewPage'
@@ -23,7 +24,7 @@ export default function App() {
           <Route path="browser" element={<Placeholder title="Browser sessions" spec="SPEC-008" note="Live payer portal runs." />} />
           <Route path="follow-up" element={<FollowUpPage />} />
           <Route path="graph" element={<WorkflowPage />} />
-          <Route path="audit" element={<Placeholder title="Audit replay" spec="SPEC-010" note="Every event, replayable." />} />
+          <Route path="audit" element={<AuditPage />} />
           <Route path="integrations" element={<IntegrationsPage />} />
         </Route>
       </Routes>
