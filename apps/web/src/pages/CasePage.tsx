@@ -1,12 +1,15 @@
-import { Activity, ArrowLeft, ClipboardList, FileSearch, ListChecks, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
+import { Activity, ArrowLeft, ClipboardList, FileSearch, FileText, ListChecks, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { ActivityFeed } from '@/components/ActivityFeed'
+import { ApprovalBar } from '@/components/case/ApprovalBar'
 import { CoverageCard } from '@/components/case/CoverageCard'
 import { CriteriaChecklist } from '@/components/case/CriteriaChecklist'
 import { EvidenceList } from '@/components/case/EvidenceList'
 import { Panel } from '@/components/case/Panel'
+import { PayerResponseCard } from '@/components/case/PayerResponseCard'
+import { RequestPanel } from '@/components/case/RequestPanel'
 import { TaskList } from '@/components/case/TaskList'
 import { Page } from '@/components/PageHeader'
 import { StageBar } from '@/components/StageBar'
@@ -34,7 +37,7 @@ export function CasePage() {
   if (!c) return <Page><p className="text-ink-3">Loading {id}…</p></Page>
 
   const noteFacts = c.evidence.filter((e) => e.source_type === 'document').length
-  const canRun = c.status === 'agent_working' && ['coverage', 'evidence', 'policy_match'].includes(c.stage)
+  const canRun = c.status === 'agent_working' && ['coverage', 'evidence', 'policy_match', 'prepare', 'submit'].includes(c.stage)
   return (
     <Page>
       <Link to="/cases" className="mb-3 inline-flex items-center gap-1 text-xs text-ink-3 hover:text-neutral-900">
@@ -59,6 +62,8 @@ export function CasePage() {
           </Button>
         </div>
       </div>
+      <PayerResponseCard audit={c.audit} />
+      {c.stage === 'human_review' && c.request && <ApprovalBar caseId={c.id} onDone={refresh} />}
       {c.next_action && (
         <div className="mb-4 rounded-lg border border-line bg-white px-3.5 py-2.5 text-[13px]">
           <span className="text-ink-3">Next action:</span> <b className="font-semibold">{c.next_action}</b>
@@ -75,6 +80,11 @@ export function CasePage() {
             )}
             {thread.data?.length ? <AgentThread messages={thread.data} isRunning={running} /> : <div className="px-4 py-8 text-center text-ink-3">{thread.loading ? 'Loading agent steps…' : thread.error ? `Could not load the thread: ${thread.error}` : 'No agent steps yet.'}</div>}
           </Panel>
+          {c.request && (
+            <Panel icon={FileText} title="Prior auth request" meta="Da Vinci PAS · X12 278 · letter">
+              <RequestPanel request={c.request} />
+            </Panel>
+          )}
           {(c.requirements.length > 0 || ['policy_match', 'prepare'].includes(c.stage)) && (
             <Panel icon={ListChecks} title="Payer criteria"
               meta={c.requirements.length ? `${c.requirements[0].policy_id} · demo policy · ${c.requirements.filter((r) => r.result === 'met').length}/${c.requirements.length} met` : undefined}>
