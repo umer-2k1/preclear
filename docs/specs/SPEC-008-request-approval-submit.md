@@ -1,6 +1,6 @@
 # SPEC-008 · Request, human approval, PAS submission
 
-- **Status:** in progress
+- **Status:** done
 - **Milestone:** M4
 - **Related decisions:** D-002, D-003, D-021, D-022
 
@@ -41,10 +41,17 @@ Out: payer portal app and browser agent (SPEC-009, waits on owner ideas). Follow
 - Audit `submission.sent` and `payer.responded`.
 
 ## Acceptance criteria
-- [ ] Unit tests: bundle has Claim use=preauthorization with CPT, ICD-10 and supportingInfo; 278 view fields; mock payer outcomes; idempotency key stable.
-- [ ] Live: AUTH-1004 (CT) approved, AUTH-1006 (knee MRI) pended, AUTH-1007 (epidural) denied, each after a human approval.
-- [ ] Re-submitting does not create a second submission.
-- [ ] UI: Request panel (bundle, 278, letter), Approve / Reject on the case page, Review queue page, thread shows prepare, approval and submit steps.
+- [x] Unit tests: bundle has Claim use=preauthorization with CPT, ICD-10 and supportingInfo; 278 view fields; mock payer outcomes; idempotency key stable.
+- [x] Live: AUTH-1004 (CT) approved, AUTH-1006 (knee MRI) pended, AUTH-1007 (epidural) denied, each after a human approval.
+- [x] Re-submitting does not create a second submission.
+- [x] UI: Request panel (bundle, 278, letter), Approve / Reject on the case page, Review queue page, thread shows prepare, approval and submit steps.
 
 ## Verification
-(filled when done)
+- 2026-12-06 unit: builders 3, PAS mock 6, submit keys 3, thread 1 new, graph router updated. Full unit suite 63 passed.
+- Live: prepare agent read Patient, Coverage and ServiceRequest from HAPI (real member id LKS-220871 for Derrick), built the PAS bundle and 278, and `deepseek-v4-pro` wrote the letter from met criteria only.
+- Gate: approving a case with no open gate returns 409. After "Sara Khan" approved AUTH-1004, 1006, 1007, one graph run each submitted to the PAS mock:
+  - AUTH-1004 CT → **A1 Certified**, case closed / approved.
+  - AUTH-1006 knee MRI → **A4 Pended** ("weight-bearing X-ray report"), follow up.
+  - AUTH-1007 epidural → **A3 Not certified** ("conservative therapy duration not documented"), follow up.
+- A second run on each case sends nothing; the database has exactly 3 submissions.
+- Browser: payer response card, request panel (letter, 278, PAS bundle), human decision in the thread, review queue page.
