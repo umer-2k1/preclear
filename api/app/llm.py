@@ -34,8 +34,15 @@ def models_for(role: str) -> list[str]:
     return [cfg["model"], *cfg.get("fallbacks", [])]
 
 
-async def complete(role: str, messages: list[dict[str, Any]], **kw: Any) -> Any:
-    """Chat completion for a role. Tries the main model, then each fallback."""
+USER_AGENT = "preclear/0.1"
+
+
+async def complete(role: str, messages: list[dict[str, Any]], session: str = "preclear", **kw: Any) -> Any:
+    """Chat completion for a role. Tries the main model, then each fallback.
+
+    `session` is a stable ID per conversation (one agent run on one case). OpenCode Go
+    routes and caches by it via the `x-opencode-session` header.
+    """
     s = get_settings()
     last: Exception | None = None
     for model in models_for(role):
@@ -46,6 +53,7 @@ async def complete(role: str, messages: list[dict[str, Any]], **kw: Any) -> Any:
                 api_key=s.opencode_api_key,
                 messages=messages,
                 metadata={"role": role},
+                extra_headers={"x-opencode-session": session, "User-Agent": USER_AGENT},
                 **kw,
             )
         except Exception as e:  # noqa: BLE001 - try the next fallback
