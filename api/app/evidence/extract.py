@@ -47,6 +47,7 @@ class LlmCall:
     tokens_out: int = 0
     latency_ms: int = 0
     error: str | None = None
+    reasoning: str | None = None  # the model's own reasoning text, when it returns one
 
 
 async def extract_note(note: Note, session: str) -> tuple[NoteResult, LlmCall]:
@@ -65,7 +66,9 @@ async def extract_note(note: Note, session: str) -> tuple[NoteResult, LlmCall]:
         usage = getattr(resp, "usage", None)
         call.tokens_in = getattr(usage, "prompt_tokens", 0) or 0
         call.tokens_out = getattr(usage, "completion_tokens", 0) or 0
-        result = grounded_facts(note, parse_facts(resp.choices[0].message.content))
+        msg = resp.choices[0].message
+        call.reasoning = (getattr(msg, "reasoning_content", None) or "")[:2000] or None
+        result = grounded_facts(note, parse_facts(msg.content))
     except Exception as e:  # noqa: BLE001
         call.error = str(e)[:200]
         result = NoteResult()
