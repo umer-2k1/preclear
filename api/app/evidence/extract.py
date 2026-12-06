@@ -38,3 +38,36 @@ def grounded_facts(note: Note, items: list[dict[str, Any]]) -> NoteResult:
             continue
         out.facts.append(Fact(label, str(value)[:300], "document", note.ref, str(quote), NOTE_CONFIDENCE))
     return out
+
+
+@dataclass
+class LlmCall:
+    model: str | None = None
+    tokens_in: int = 0
+    tokens_out: int = 0
+    latency_ms: int = 0
+    error: str | None = None
+
+
+async def extract_note(note: Note, session: str) -> tuple[NoteResult, LlmCall]:
+    """One `extract` role call per note. Failure -> no facts, error recorded (never guessed)."""
+    import time
+
+    from app.evidence.prompts import messages_for
+    from app.llm import complete
+
+    call = LlmCall()
+    t0 = time.monotonic()
+    try:
+        resp = await complete("extract", messages_for(note.title, note.text), session=session, temperature=0,
+                              response_format={"type": "json_object"})
+        call.model = getattr(resp, "model", None)
+        usage = getattr(resp, "usage", None)
+        call.tokens_in = getattr(usage, "prompt_tokens", 0) or 0
+        call.tokens_out = getattr(usage, "completion_tokens", 0) or 0
+        result = grounded_facts(note, parse_facts(resp.choices[0].message.content))
+    except Exception as e:  # noqa: BLE001
+        call.error = str(e)[:200]
+        result = NoteResult()
+    call.latency_ms = int((time.monotonic() - t0) * 1000)
+    return result, call
