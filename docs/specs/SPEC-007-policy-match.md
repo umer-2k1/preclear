@@ -2,13 +2,13 @@
 
 - **Status:** done
 - **Milestone:** M3
-- **Related decisions:** D-005, D-017, D-020
+- **Related decisions:** D-003, D-017, D-020
 
 ## Goal
 The Policy agent loads the payer's medical policy for the ordered service. It checks each criterion against the saved evidence: **met**, **not met** or **unknown**, with the evidence that supports the result. Gaps become tasks. A case with all criteria met moves on to request preparation.
 
 ## Policies (`api/app/policy/policies.py`)
-Fictional payers need fictional policies (D-005). Each policy has an ID, a title and 2 to 4 criteria, written in the style of real imaging and therapy policies. The UI labels them "Demo policy".
+Fictional payers need fictional policies (D-003). Each policy has an ID, a title and 2 to 4 criteria, written in the style of real imaging and therapy policies. The UI labels them "Demo policy".
 
 | Payer | CPT | Policy | Criteria (short) |
 |---|---|---|---|

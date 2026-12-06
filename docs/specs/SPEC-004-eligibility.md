@@ -2,7 +2,7 @@
 
 - **Status:** done
 - **Milestone:** M2
-- **Related decisions:** D-005, D-016, D-017
+- **Related decisions:** D-003, D-016, D-017
 
 ## Goal
 The Coverage agent sends a real X12 270 eligibility check to Stedi for each new case. It reads the 271. It then decides: prior auth **required**, **not required**, or **unknown**. Unknown is never stored as "no".
@@ -14,7 +14,7 @@ The Coverage agent sends a real X12 270 eligibility check to Stedi for each new 
 - So the 271 answers "is the patient covered?". The "PA required?" answer comes from a **payer rule table** (decision D-017). Each rule has a source label. Free-text PA hints from the 271 are kept as evidence.
 
 ## Payer to mock member map
-Our payers are fictional (D-005). Each maps to one Stedi mock member:
+Our payers are fictional (D-003). Each maps to one Stedi mock member:
 
 | Our payer | Stedi mock | Trading partner | Member |
 |---|---|---|---|
