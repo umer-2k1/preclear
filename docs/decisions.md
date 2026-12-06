@@ -33,7 +33,7 @@ All LLM calls go through LiteLLM. Code uses role names (`reasoning`, `extract`, 
 Reasoning steps, tool calls and the thread use assistant-ui (https://www.assistant-ui.com/). Connection method to FastAPI + LangGraph to be decided in its spec. **Status:** active.
 
 ### D-011 · 2026-12-06 · Browser agent: Playwright + vision model + cursor overlay
-Playwright (Python) is the control layer. A vision model handles changed layouts. The owner's cursor overlay is injected with an init script. Owner will add more ideas before this is built. **Status:** active, details pending.
+Playwright (Python) is the control layer. A vision model handles changed layouts. The owner's cursor overlay is injected with an init script. Owner will add more ideas before this is built. **Status:** partly replaced by D-025 (no vision model in the first build).
 
 ### D-012 · 2026-12-06 · Epic backend app with JWKS on a public Gist
 Backend Systems audience, JWT RS384. Public key served from a GitHub Gist. Private key outside the repo. **Status:** active.
@@ -73,3 +73,6 @@ Owner asked the agent to proceed without blocking. Scanned PDFs need the `vision
 
 ### D-024 · 2026-12-06 · Model cost is a list-price estimate
 OpenCode Go is a flat monthly plan, so there is no cost per call to read back. Each agent run stores tokens in and out. A price table in `llm_roles.yaml` (USD per 1M tokens, per model) turns tokens into an estimated cost when the `agent_runs` row is saved. The UI labels it "Est. cost". The prices are estimates for the demo; change them in the YAML, no code change. **Status:** active.
+
+### D-025 · 2026-12-06 · Browser agent is DOM-based on a fictional portal
+Owner asked the agent to finish without blocking, and no non-Claude `computer` or `vision` model is chosen. Payers with no PAS API (in the demo, Northwind Health) get the request through a fictional provider portal that this API serves at `/portal/northwind` (labelled "Demo portal · fictional payer", test login from config). The Submit agent picks the channel by payer. The browser agent is Playwright (headless Chromium). It finds fields by their visible label and buttons by their name, the same way a person reads the page, so it needs no model. An init script draws a "Preclear agent" cursor, and every step saves a screenshot to `api/data/screenshots/<session>/NN.png` (git-ignored). Steps are stored in `browser_sessions`; the password is never stored, only "••••••". A `computer` model can later handle portals whose labels change, without changing the rest. **Status:** active.
