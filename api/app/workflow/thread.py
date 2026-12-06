@@ -14,6 +14,8 @@ AGENT_NAME = {
     "coverage_agent": "Coverage agent",
     "evidence_agent": "Evidence agent",
     "policy_agent": "Policy agent",
+    "prepare_agent": "Prepare agent",
+    "submit_agent": "Submit agent",
 }
 
 
@@ -21,9 +23,10 @@ def _tool(call_id: str, name: str, args: dict, result: Any) -> Part:
     return {"type": "tool-call", "toolCallId": call_id, "toolName": name, "args": args, "result": result}
 
 
-def _msg(ev: dict, parts: list[Part], meta: dict | None = None) -> Msg:
+def _msg(ev: dict, parts: list[Part], meta: dict | None = None, role: str = "assistant") -> Msg:
     return {
         "id": f"evt-{ev['id']}",
+        "role": role,
         "agent": AGENT_NAME.get(ev["actor"], ev["actor"]),
         "created_at": ev["created_at"],
         "parts": parts,
@@ -125,10 +128,63 @@ def _policy(ev: dict, run: dict | None, calls: list[dict]) -> Msg:
     return _msg(ev, parts, meta)
 
 
+def _run_meta(run: dict | None) -> dict:
+    return {k: run.get(k) for k in ("model", "tokens_in", "tokens_out", "latency_ms")} if run else {}
+
+
+def _tool_parts(calls: list[dict]) -> list[Part]:
+    parts: list[Part] = []
+    for c in calls:
+        out = c.get("output") or {}
+        if out.get("reasoning"):
+            parts.append({"type": "reasoning", "text": f"Model reasoning: {out['reasoning']}"})
+        parts.append(_tool(f"tc-{c['id']}", c["tool"], c["input"], {k: v for k, v in out.items() if k != "reasoning"}))
+    return parts
+
+
+def _prepare(ev: dict, run: dict | None, calls: list[dict]) -> Msg:
+    d = ev["detail"]
+    parts: list[Part] = [{"type": "reasoning", "text": (
+        "All criteria are met. Read patient, coverage and requester from FHIR. Build a Da Vinci PAS Claim bundle "
+        "(use=preauthorization) with each met criterion and its quote as supportingInfo, an X12 278 view, and a "
+        "letter written only from those facts. Then stop: a person must approve before anything is sent."
+    )}]
+    parts += _tool_parts(calls)
+    parts.append({"type": "text", "text": (
+        f"Request ready: PAS bundle with {d.get('supports', 0)} supporting items"
+        + (", 278 view and letter." if d.get("letter") else ", 278 view (letter failed).")
+        + " Waiting for human approval."
+    )})
+    return _msg(ev, parts, _run_meta(run))
+
+
+def _review(ev: dict) -> Msg:
+    d = ev["detail"]
+    verb = "Approved" if d.get("decision") == "approved" else "Rejected"
+    text = f"{verb} the submission." + (f" Comment: {d['comment']}" if d.get("comment") else "")
+    return _msg(ev, [{"type": "text", "text": text}], role="user")
+
+
+def _submit(sent: dict | None, responded: dict, run: dict | None, calls: list[dict]) -> Msg:
+    d = responded["detail"]
+    parts: list[Part] = [{"type": "reasoning", "text": (
+        "Approved by a person. Reserve the submission with an idempotency key first, so a retry can never send "
+        "twice. Then POST the bundle to the payer's PAS Claim/$submit endpoint (mock in this demo)."
+    )}]
+    parts += _tool_parts(calls)
+    outcome = {"A1": "Approved.", "A4": "Pended by the payer.", "A3": "Denied by the payer."}.get(d.get("review_action"), "")
+    parts.append({"type": "text", "text": (
+        f"Payer answered {d.get('review_action')} {d.get('display')}"
+        + (f": {d['reason']}" if d.get("reason") else "") + f". Auth ref {d.get('preAuthRef')}. {outcome}"
+    )})
+    return _msg(sent or responded, parts, _run_meta(run))
+
+
 def build_thread(case: dict, events: list[dict], runs: dict[int, dict], calls: dict[int, list[dict]]) -> list[Msg]:
     """events: audit rows oldest first. runs/calls keyed by agent_run id."""
     out: list[Msg] = []
     pending_check: dict | None = None
+    pending_sent: dict | None = None
     for ev in events:
         action = ev["action"]
         if action == "intake.case_created":
@@ -141,6 +197,16 @@ def build_thread(case: dict, events: list[dict], runs: dict[int, dict], calls: d
         elif action == "evidence.collected":
             rid = ev["detail"].get("agent_run_id")
             out.append(_evidence(ev, runs.get(rid), calls.get(rid, [])))
+        elif action == "request.prepared":
+            rid = ev["detail"].get("agent_run_id")
+            out.append(_prepare(ev, runs.get(rid), calls.get(rid, [])))
+        elif action == "review.decided":
+            out.append(_review(ev))
+        elif action == "submission.sent":
+            pending_sent = ev
+        elif action == "payer.responded":
+            rid = ev["detail"].get("agent_run_id")
+            out.append(_submit(pending_sent, ev, runs.get(rid), calls.get(rid, [])))
         elif action == "policy.matched":
             rid = ev["detail"].get("agent_run_id")
             out.append(_policy(ev, runs.get(rid), calls.get(rid, [])))
