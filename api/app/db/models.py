@@ -15,6 +15,7 @@ from sqlalchemy import (
     Sequence,
     String,
     Text,
+    event,
     func,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -217,3 +218,11 @@ class CaseDocument(TimestampMixin, Base):
     title: Mapped[str] = mapped_column(String(200))
     text: Mapped[str] = mapped_column(Text)
     added_by: Mapped[str] = mapped_column(String(120))
+
+
+@event.listens_for(AgentRun, "before_insert")
+def _agent_run_cost(_mapper, _conn, run: AgentRun) -> None:
+    """Fill the estimated cost from tokens (D-024), so every agent gets it."""
+    if not run.cost:
+        from app.llm import estimate_cost
+        run.cost = Decimal(str(estimate_cost(run.model, run.tokens_in or 0, run.tokens_out or 0)))
