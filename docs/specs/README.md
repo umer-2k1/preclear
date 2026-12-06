@@ -4,8 +4,8 @@ One spec per feature. Write the spec before the code. Template: [_template.md](_
 
 | Spec | Title | Milestone | Status |
 |---|---|---|---|
-| SPEC-001 | Repo scaffold (web, api, portal, env, tooling) | M1 | to write |
-| SPEC-002 | Data model and Neon migrations | M1 | to write |
+| [SPEC-001](SPEC-001-repo-scaffold.md) | Repo scaffold (web, api, env, tooling) | M1 | in progress |
+| [SPEC-002](SPEC-002-data-model.md) | Data model and Neon migrations | M1 | in progress |
 | SPEC-003 | Epic intake: order to case | M1/M2 | to write |
 | SPEC-004 | Eligibility via Stedi | M2 | to write |
 | SPEC-005 | Evidence and vision extraction | M2/M3 | to write |
