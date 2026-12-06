@@ -8,7 +8,7 @@ import { CasePage } from '@/pages/CasePage'
 import { AuditPage } from '@/pages/AuditPage'
 import { BrowserPage } from '@/pages/BrowserPage'
 import { FollowUpPage } from '@/pages/FollowUpPage'
-import { Placeholder } from '@/pages/Placeholder'
+import { TourPage } from '@/pages/TourPage'
 import { ReviewPage } from '@/pages/ReviewPage'
 import { WorkflowPage } from '@/pages/WorkflowPage'
 
@@ -18,7 +18,7 @@ export default function App() {
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<DashboardPage />} />
-          <Route path="tour" element={<Placeholder title="Product tour" spec="SPEC-010" note="Feature overview." />} />
+          <Route path="tour" element={<TourPage />} />
           <Route path="cases" element={<CasesPage />} />
           <Route path="cases/:id" element={<CasePage />} />
           <Route path="review" element={<ReviewPage />} />
