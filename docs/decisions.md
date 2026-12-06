@@ -67,3 +67,6 @@ A human approves every submission (D-001 demo, but the gate is real). The gate i
 
 ### D-022 · 2026-12-06 · PAS mock payer inside the API
 No free real PAS endpoint accepts our fictional payers. A mock implements the Da Vinci PAS `Claim/$submit` shape and returns a `ClaimResponse` with X12 review action codes (A1, A3, A4) per payer and CPT, so the demo shows approved, pended and denied paths. It is labelled as a mock in the UI. **Status:** active.
+
+### D-023 · 2026-12-06 · Outside records as text until a vision model is chosen
+Owner asked the agent to proceed without blocking. Scanned PDFs need the `vision` role, and no non-Claude vision model is chosen yet. Staff add outside records as text (paste or .txt upload). They go through the same extract prompt and quote check as chart notes, with source `upload:CaseDocument/<id>`. A vision step can later turn a PDF into this text without changing the rest. **Status:** active.
