@@ -77,7 +77,9 @@ async def _collect(case_id: str, order_ref: str, patient_ref: str, tr: Trace) ->
         if call.error:
             errors.append(f"{note.ref}: {call.error}")
         tr.calls.append({"tool": "llm.extract", "input": {"note": note.ref, "title": note.title},
-                         "output": {"kept": len(res.facts), "dropped": res.dropped, "model": call.model},
+                         "output": {"kept": len(res.facts), "dropped": res.dropped, "model": call.model,
+                                    "facts": [{"label": f.label, "value": f.value} for f in res.facts],
+                                    "reasoning": call.reasoning},
                          "status": "error" if call.error else "ok", "latency_ms": call.latency_ms})
     return facts, len(notes), dropped, errors
 
