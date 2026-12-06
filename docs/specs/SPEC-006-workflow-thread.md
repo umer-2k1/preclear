@@ -1,6 +1,6 @@
 # SPEC-006 · LangGraph workflow and the agent thread
 
-- **Status:** in progress
+- **Status:** done
 - **Milestone:** M3
 - **Related decisions:** D-008 (LangGraph), D-010 (assistant-ui), D-018, D-019
 
@@ -34,11 +34,18 @@ One assistant message per agent step, oldest first. Parts (assistant-ui `ThreadM
 Message metadata: agent name, time, model, tokens.
 
 ## Acceptance criteria
-- [ ] Unit test: router picks coverage, evidence or END from stage and status.
-- [ ] Unit test: thread builder turns audit events and tool calls into messages with the right parts.
-- [ ] Live: a run on a fresh case streams node events and ends at policy match (or a gate).
-- [ ] Case page shows the thread with reasoning, tool calls (args and results) and outcomes. "Run agents" button streams progress.
-- [ ] Workflow graph page shows the nodes and edges from LangGraph.
+- [x] Unit test: router picks coverage, evidence or END from stage and status.
+- [x] Unit test: thread builder turns audit events and tool calls into messages with the right parts.
+- [x] Live: a run on a fresh case streams node events and ends at policy match (or a gate).
+- [x] Case page shows the thread with reasoning, tool calls (args and results) and outcomes. "Run agents" button streams progress.
+- [x] Workflow graph page shows the nodes and edges from LangGraph.
 
 ## Verification
-(filled when done)
+- 2026-12-06 unit: `test_workflow_graph.py` 3 passed, `test_thread.py` 2 passed. Full unit suite 41 passed.
+- Graph edges (from `GET /api/workflow/graph`): start → load; load → coverage | evidence | end; coverage → evidence | end; evidence → end.
+- Live run via API on AUTH-1013 (a verification copy of AUTH-1007 that reads the same HAPI order through `/_history/1`): `run_started` → `node_started coverage` → `node_finished coverage` (Stedi, PA required) → `node_started evidence` → `node_finished evidence` (3 FHIR + 10 note facts) → `run_finished policy_match`. 36 s.
+- Live run from the UI on AUTH-1014 (copy of AUTH-1008): the progress line showed each agent; the thread grew from 1 to 3 agent steps with tool calls and model reasoning; the page ended at "Stopped at policy match".
+- Running a case that waits on a person returns `run_finished` with no steps.
+- `GET /api/cases/{id}/thread` on AUTH-1008: intake (reasoning, fhir.read, text), coverage (reasoning, stedi.eligibility, reasoning, policy.rule_lookup, text), evidence (reasoning, 3 FHIR reads, llm.extract, text) with model and token metadata.
+- The DeepSeek extract model returns `reasoning_content`; it is saved on the LLM tool call and shown in the thread.
+- AUTH-1013 and AUTH-1014 are test copies. `python -m scripts.reset_demo --yes` clears all cases before the demo.
