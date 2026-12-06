@@ -41,6 +41,7 @@ export function CasePage() {
   if (error) return <Page><p className="text-st-red">Could not load {id}: {error}</p></Page>
   if (!c) return <Page><p className="text-ink-3">Loading {id}…</p></Page>
 
+  const openTasks = c.tasks.filter((t) => t.status === 'open')
   const noteFacts = c.evidence.filter((e) => e.source_type === 'document').length
   // Mirrors the graph router: agent stages, plus payer answers waiting for the follow-up agent.
   const canRun = (c.status === 'agent_working' && ['coverage', 'evidence', 'policy_match', 'prepare', 'submit', 'follow_up'].includes(c.stage))
@@ -111,9 +112,9 @@ export function CasePage() {
           </Panel>
         </div>
         <div className="flex flex-col gap-4">
-          {c.tasks.length > 0 && (
-            <Panel icon={ClipboardList} title="Open tasks" meta={`${c.tasks.length}`}>
-              <TaskList tasks={c.tasks} />
+          {openTasks.length > 0 && (
+            <Panel icon={ClipboardList} title="Open tasks" meta={`${openTasks.length}`}>
+              <TaskList tasks={openTasks} />
             </Panel>
           )}
           {c.stage !== 'closed' && (
