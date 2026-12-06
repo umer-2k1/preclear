@@ -67,6 +67,7 @@ class Case(TimestampMixin, Base):
     status: Mapped[str] = mapped_column(String(30), default="agent_working")
     next_action: Mapped[str | None] = mapped_column(Text)
     coverage: Mapped[dict[str, Any] | None] = mapped_column(JSON)  # SPEC-004 summary
+    request: Mapped[dict[str, Any] | None] = mapped_column(JSON)  # SPEC-008 PAS bundle, 278 view, letter
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     evidence: Mapped[list["EvidenceItem"]] = relationship(back_populates="case")
