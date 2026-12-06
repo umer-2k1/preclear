@@ -1,0 +1,48 @@
+# Decisions
+
+Append only. To change a decision, add a new entry that supersedes the old one. Format: ID, date, decision, reason, status.
+
+### D-001 · 2026-12-06 · Build a demo, not a product
+The goal is a portfolio demo for healthcare founders. Realism and visible agent work matter more than scale or compliance. **Status:** active.
+
+### D-002 · 2026-12-06 · Real where possible, mock where we must
+Real: Epic sandbox, Stedi sandbox, NPPES, CPT/ICD-10 codes, Da Vinci PAS and X12 shapes, public payer policies. Mock: patients (synthetic), payer APIs and portals (fictional). **Status:** active.
+
+### D-003 · 2026-12-06 · Fictional payer brands
+Never copy a real insurer's portal or brand. Use Northwind Health, Summit Choice, Lakeshore HMO. Reason: credibility and no impersonation. **Status:** active.
+
+### D-004 · 2026-12-06 · No compliance work
+No HIPAA, BAA, PHI redaction or multi-tenancy. Synthetic data only. Human approval gate stays, because it is a product feature. **Status:** active.
+
+### D-005 · 2026-12-06 · Free services only
+Every external service must be free (sandbox or free tier). **Status:** active.
+
+### D-006 · 2026-12-06 · React + Vite, not Next.js
+Owner preference. Tailwind + shadcn/ui. React Hook Form + Zod for forms. pnpm. **Status:** active.
+
+### D-007 · 2026-12-06 · Python FastAPI backend, Neon Postgres, no Docker
+Owner preference. Pydantic for typed data. Neon replaces local Postgres. **Status:** active.
+
+### D-008 · 2026-12-06 · LangGraph for orchestration
+Fits the Python backend. `interrupt()` gives the human approval gate. Postgres checkpointer lets a case wait days. Graph can be shown in the UI. **Status:** active. Supersedes an earlier proposal for a hand-written state machine.
+
+### D-009 · 2026-12-06 · LiteLLM with OpenCode Go, model roles
+All LLM calls go through LiteLLM. Code uses role names (`reasoning`, `extract`, `vision`, `computer`). Models are set in one config file. Provider: OpenCode Go subscription. Do not use Claude models for the `vision` and `computer` roles (owner request). Final model choice is deferred. **Status:** active.
+
+### D-010 · 2026-12-06 · assistant-ui for agent UI
+Reasoning steps, tool calls and the thread use assistant-ui (https://www.assistant-ui.com/). Connection method to FastAPI + LangGraph to be decided in its spec. **Status:** active.
+
+### D-011 · 2026-12-06 · Browser agent: Playwright + vision model + cursor overlay
+Playwright (Python) is the control layer. A vision model handles changed layouts. The owner's cursor overlay is injected with an init script. Owner will add more ideas before this is built. **Status:** active, details pending.
+
+### D-012 · 2026-12-06 · Epic backend app with JWKS on a public Gist
+Backend Systems audience, JWT RS384. Public key served from a GitHub Gist. Private key outside the repo. **Status:** active.
+
+### D-013 · 2026-12-06 · Spec-driven development, docs as shared context
+Every feature starts as a spec in `docs/specs/`. Docs must let any agent (Claude, Codex, Cursor, others) continue without reading the code deeply. **Status:** active.
+
+### D-014 · 2026-12-06 · Graphify for code context, after code exists
+Use Graphify (knowledge graph of the repo for coding agents). Install and run it once the first code lands; an empty repo gives an empty graph. Commit `graphify-out/` except machine-specific files. **Status:** planned.
+
+### D-015 · 2026-12-06 · Product name "Preclear" (working)
+Owner did not want "Auth" in the name. Folder and docs use Preclear. Epic app is still named AuthPilot until renamed. **Status:** working name, confirm.

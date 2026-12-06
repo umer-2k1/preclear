@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preclear · UI mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --sub:#fbfbfa; --line:#e8e7e3; --line2:#efeeea;
+  --ink:#1c1c1a; --ink2:#4a4945; --ink3:#86847d; --ink4:#b3b1aa;
+  --brand:#0f766e; --brand2:#14b8a6; --brandbg:#e8f6f4;
+  --blue:#2563eb; --bluebg:#eaf1fe; --amber:#b45309; --amberbg:#fdf3e2;
+  --red:#c2410c; --redbg:#fdece4; --green:#15803d; --greenbg:#e7f6ec;
+  --violet:#6d28d9; --violetbg:#f1ebfd; --gray:#6b6a64; --graybg:#f1f0ec;
+  --r:10px; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --shadow:0 1px 2px rgba(20,20,15,.04),0 2px 8px rgba(20,20,15,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;font-size:13px;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+svg.lucide{width:15px;height:15px;stroke-width:1.9;flex:none}
+.app{display:grid;grid-template-columns:232px 1fr;height:100vh}
+
+/* sidebar */
+.side{background:#fcfcfb;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px}
+.logo{display:flex;align-items:center;gap:9px;padding:4px 8px 16px}
+.logo .mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#0f766e,#14b8a6);display:grid;place-items:center;color:#fff}
+.logo .mark svg{width:16px;height:16px}
+.logo b{font-size:15px;letter-spacing:-.2px}
+.logo small{display:block;font-size:11px;color:var(--ink3);font-weight:500}
+.navh{font-size:11px;font-weight:600;color:var(--ink4);text-transform:uppercase;letter-spacing:.5px;padding:14px 10px 6px}
+.nav{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:7px;color:var(--ink2);cursor:pointer;font-weight:500;user-select:none}
+.nav:hover{background:var(--graybg)}
+.nav.on{background:#fff;color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--line)}
+.nav .ct{margin-left:auto;font-size:11px;background:var(--graybg);color:var(--ink2);padding:1px 7px;border-radius:10px;font-weight:600}
+.nav .ct.hot{background:var(--amberbg);color:var(--amber)}
+.side .foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.me{display:flex;align-items:center;gap:9px;padding:6px 8px}
+.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff;flex:none}
+
+/* main */
+.main{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.top{height:54px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:12px;padding:0 22px;flex:none}
+.crumb{display:flex;align-items:center;gap:7px;color:var(--ink3);font-weight:500}
+.crumb b{color:var(--ink);font-weight:600}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:300px;color:var(--ink4);background:var(--sub)}
+.search kbd{margin-left:auto;font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--ink3);background:#fff}
+.env{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--amber);background:var(--amberbg);padding:4px 10px;border-radius:20px}
+.env i{width:6px;height:6px;border-radius:50%;background:#f59e0b;display:block}
+.view{display:none;flex:1;overflow:auto}
+.view.on{display:block}
+.pad{padding:22px 26px 40px}
+h1{font-size:20px;font-weight:650;letter-spacing:-.3px}
+.subt{color:var(--ink3);margin-top:3px}
+.hrow{display:flex;align-items:flex-end;gap:12px;margin-bottom:18px}
+.hrow .act{margin-left:auto;display:flex;gap:8px}
+
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;font:inherit;font-weight:550;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--sub)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.ok{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.danger{color:var(--red)}
+.btn.sm{padding:4px 8px;font-size:12px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card .hd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line2);font-weight:600}
+.card .hd .r{margin-left:auto;font-weight:500;color:var(--ink3);font-size:12px;display:flex;gap:8px;align-items:center}
+.card .bd{padding:14px}
+
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
+.pill.np::before{display:none}
+.p-blue{color:var(--blue);background:var(--bluebg)} .p-amber{color:var(--amber);background:var(--amberbg)}
+.p-red{color:var(--red);background:var(--redbg)} .p-green{color:var(--green);background:var(--greenbg)}
+.p-violet{color:var(--violet);background:var(--violetbg)} .p-gray{color:var(--gray);background:var(--graybg)}
+.p-teal{color:var(--brand);background:var(--brandbg)}
+.tag{font-family:var(--mono);font-size:11px;background:var(--graybg);color:var(--ink2);padding:1px 6px;border-radius:4px}
+.muted{color:var(--ink3)} .tiny{font-size:11.5px}
+.mono{font-family:var(--mono);font-size:12px}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.kpi{padding:13px 14px}
+.kpi .l{color:var(--ink3);font-weight:500;display:flex;align-items:center;gap:6px}
+.kpi .v{font-size:24px;font-weight:650;letter-spacing:-.5px;margin-top:6px}
+.kpi .d{font-size:11.5px;margin-top:2px;color:var(--ink3)}
+.kpi .d b{color:var(--green);font-weight:600}
+.spark{height:26px;margin-top:6px}
+
+.grid2{display:grid;grid-template-columns:1fr 360px;gap:16px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:550;color:var(--ink3);font-size:11.5px;padding:9px 14px;border-bottom:1px solid var(--line2);background:var(--sub)}
+td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fcfcfa;cursor:pointer}
+.pt{display:flex;align-items:center;gap:9px}
+.pt b{font-weight:600;display:block}
+.stg{display:flex;gap:3px;align-items:center}
+.stg i{width:14px;height:5px;border-radius:3px;background:var(--line);display:block}
+.stg i.d{background:var(--brand2)} .stg i.a{background:#f59e0b} .stg i.x{background:#ef4444}
+
+.feed{display:flex;flex-direction:column}
+.fi{display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.fi:last-child{border-bottom:none}
+.fi .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:none}
+.fi .ic svg{width:14px;height:14px}
+.fi .t{line-height:1.45}
+.fi .t b{font-weight:600}
+.fi .w{font-size:11px;color:var(--ink4);margin-top:2px}
+
+/* CASE view */
+.casehead{background:#fff;border-bottom:1px solid var(--line);padding:16px 22px 0}
+.ch1{display:flex;align-items:center;gap:10px}
+.ch1 h1{font-size:18px}
+.meta{display:flex;gap:18px;margin-top:10px;color:var(--ink3);flex-wrap:wrap}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta b{color:var(--ink);font-weight:550}
+.stepper{display:flex;margin-top:16px;gap:0;overflow-x:auto}
+.st{flex:1;min-width:110px;padding:9px 4px 12px;border-bottom:2px solid var(--line);position:relative}
+.st .n{display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px;color:var(--ink3)}
+.st .n .dot{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--ink4);font-size:10px;color:var(--ink3);background:#fff}
+.st .s{font-size:11px;color:var(--ink4);margin-top:3px;padding-left:24px}
+.st.done{border-color:var(--brand2)} .st.done .n{color:var(--ink)} .st.done .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+.st.cur{border-color:#f59e0b} .st.cur .n{color:var(--ink)} .st.cur .dot{border-color:#f59e0b;background:var(--amberbg);color:var(--amber)}
+.st .dot svg{width:11px;height:11px;stroke-width:3}
+
+.casegrid{display:grid;grid-template-columns:1fr 470px;height:calc(100vh - 54px - 150px)}
+.thread{overflow:auto;padding:18px 26px 0;position:relative;background:var(--bg)}
+.arts{border-left:1px solid var(--line);background:#fff;display:flex;flex-direction:column;min-height:0}
+
+/* assistant-ui style thread */
+.msg{display:flex;gap:11px;margin-bottom:16px}
+.msg .who{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;color:#fff}
+.msg .who svg{width:15px;height:15px}
+.msg .body{flex:1;min-width:0}
+.msg .name{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:6px}
+.msg .name .tm{font-weight:400;color:var(--ink4);font-size:11.5px}
+.msg p{line-height:1.6;color:var(--ink2);margin-bottom:6px}
+.msg p b{color:var(--ink)}
+.handoff{display:flex;align-items:center;gap:10px;color:var(--ink3);font-size:11.5px;margin:4px 0 16px 39px}
+.handoff::before,.handoff::after{content:"";height:1px;background:var(--line);flex:1}
+details.reason{border:1px dashed var(--line);border-radius:8px;background:#fff;margin:6px 0 8px}
+details.reason summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:7px 11px;color:var(--ink3);font-weight:500}
+details.reason summary::-webkit-details-marker{display:none}
+details.reason[open] summary{border-bottom:1px dashed var(--line)}
+details.reason .rt{padding:10px 12px;color:var(--ink3);line-height:1.65;font-size:12.5px}
+details.reason .rt li{margin-left:16px;margin-bottom:3px}
+details.tool{border:1px solid var(--line);border-radius:8px;background:#fff;margin:6px 0;overflow:hidden;box-shadow:var(--shadow)}
+details.tool summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 11px}
+details.tool summary::-webkit-details-marker{display:none}
+details.tool summary .fn{font-family:var(--mono);font-size:12px;font-weight:500}
+details.tool summary .ms{margin-left:auto;color:var(--ink4);font-size:11.5px;display:flex;gap:8px;align-items:center}
+details.tool .io{border-top:1px solid var(--line2);display:grid;grid-template-columns:1fr 1fr}
+details.tool .io > div{padding:9px 11px;min-width:0}
+details.tool .io > div + div{border-left:1px solid var(--line2)}
+details.tool .io h6{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink4);margin-bottom:5px;font-weight:600}
+pre{font-family:var(--mono);font-size:11.5px;line-height:1.55;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.k{color:#0f766e}.s{color:#b45309}.n{color:#2563eb}.c{color:var(--ink4)}
+.ok-ic{color:var(--green)} .wait-ic{color:#f59e0b}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.fact{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff}
+.fact .fl{font-size:11px;color:var(--ink3);font-weight:500}
+.fact .fv{font-weight:600;margin-top:2px}
+.fact .src{margin-top:5px;font-size:11px;color:var(--brand);display:flex;gap:4px;align-items:center;cursor:pointer}
+.fact .src svg{width:11px;height:11px}
+.gate{border:1.5px solid #f2c37b;background:linear-gradient(#fffaf1,#fff);border-radius:10px;padding:14px}
+.gate .gt{display:flex;align-items:center;gap:8px;font-weight:650;color:var(--amber)}
+.gate .row{display:flex;gap:8px;margin-top:12px}
+.running{display:flex;align-items:center;gap:8px;color:var(--ink3);font-weight:500}
+.shimmer{background:linear-gradient(90deg,var(--ink3) 0%,var(--ink4) 40%,var(--ink) 50%,var(--ink4) 60%,var(--ink3) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.composer{position:sticky;bottom:0;padding:12px 0 18px;background:linear-gradient(transparent,var(--bg) 30%)}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.06);padding:10px 12px}
+.cbox .ph{color:var(--ink4);padding:2px 2px 10px}
+.cbox .cr{display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:20px;padding:3px 9px;font-size:11.5px;color:var(--ink2);background:var(--sub);cursor:pointer}
+.send{margin-left:auto;width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center}
+
+/* artifacts */
+.tabs{display:flex;gap:2px;padding:8px 10px 0;border-bottom:1px solid var(--line);flex:none;overflow-x:auto}
+.tab{padding:8px 10px;font-weight:550;color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.tab.on{color:var(--ink);border-color:var(--ink)}
+.tab .b{font-size:10.5px;background:var(--graybg);border-radius:8px;padding:0 6px}
+.tab .b.w{background:var(--amberbg);color:var(--amber)}
+.apane{display:none;overflow:auto;flex:1;padding:14px}
+.apane.on{display:block}
+.crit{border:1px solid var(--line);border-radius:9px;margin-bottom:9px;overflow:hidden}
+.crit .ct{display:flex;gap:9px;padding:10px 12px;align-items:flex-start}
+.crit .ct .ic{margin-top:1px}
+.crit .ct b{font-weight:600;line-height:1.45}
+.crit .ev{border-top:1px solid var(--line2);background:var(--sub);padding:9px 12px 10px 36px;font-size:12px;color:var(--ink2);line-height:1.55}
+.crit .ev mark{background:#fff1c2;padding:0 2px;border-radius:2px;color:var(--ink)}
+.crit .ev .sr{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:9px;margin-bottom:12px;background:var(--sub)}
+.ring{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--brand2) 0 80%,var(--line) 80% 100%);display:grid;place-items:center}
+.ring span{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.doc{border:1px solid var(--line);border-radius:9px;padding:14px 16px;font-size:12.5px;line-height:1.7;color:var(--ink2);background:#fff}
+.doc h5{font-size:12px;color:var(--ink);margin:8px 0 2px}
+.doc mark{background:#d9f5f0;border-bottom:2px solid var(--brand2);padding:0 2px;color:var(--ink)}
+.doc mark.w{background:#fff1c2;border-color:#f59e0b}
+.codeh{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg span{padding:4px 10px;font-weight:550;font-size:12px;color:var(--ink3);cursor:pointer}
+.seg span.on{background:var(--ink);color:#fff}
+.codebox{background:#16161a;color:#d8d6cf;border-radius:9px;padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.6;overflow:auto}
+.codebox .k{color:#5eead4}.codebox .s{color:#fcd34d}.codebox .n{color:#93c5fd}.codebox .c{color:#77756e}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.checks div{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink2)}
+
+/* browser */
+.browser{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.07);background:#fff}
+.bchrome{background:#f1f0ec;padding:7px 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.bchrome .dots{display:flex;gap:5px}.bchrome .dots i{width:9px;height:9px;border-radius:50%;background:#d9d7d0;display:block}
+.bchrome .url{flex:1;background:#fff;border-radius:6px;padding:4px 9px;font-size:11.5px;color:var(--ink3);display:flex;gap:6px;align-items:center}
+.live{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#dc2626}
+.live i{width:7px;height:7px;border-radius:50%;background:#dc2626;display:block;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.portal{position:relative;font-family:Georgia,serif;background:#f6f8fb}
+.portal .pnav{background:#1e3a5f;color:#fff;padding:9px 14px;display:flex;align-items:center;gap:10px;font-size:12.5px}
+.portal .pnav b{font-family:Inter,sans-serif;letter-spacing:.2px}
+.portal .pbody{padding:14px 16px;font-family:Inter,sans-serif}
+.portal .pstep{display:flex;gap:6px;margin-bottom:12px}
+.portal .pstep span{flex:1;font-size:10.5px;padding:5px;text-align:center;background:#e3e9f1;color:#5b6b80;border-radius:4px}
+.portal .pstep span.on{background:#1e3a5f;color:#fff}
+.portal .pstep span.dn{background:#c9e6d6;color:#22603d}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}
+.pf label{font-size:10.5px;color:#5b6b80;display:block;margin-bottom:3px;font-weight:600}
+.pf .in{border:1px solid #c7d1de;background:#fff;border-radius:4px;padding:6px 8px;font-size:12px;color:#1c2b3d}
+.pf .in.fill{border-color:#14b8a6;box-shadow:0 0 0 3px rgba(20,184,166,.15)}
+.upl{grid-column:span 2;border:1.5px dashed #9fb0c6;border-radius:6px;padding:10px;display:flex;align-items:center;gap:8px;font-size:12px;color:#3a4b61;background:#fff}
+.cursor{position:absolute;left:62%;top:73%;pointer-events:none}
+.cursor .lbl{position:absolute;left:18px;top:16px;background:var(--brand);color:#fff;font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:5px;white-space:nowrap;font-family:Inter}
+.cursor .rip{position:absolute;left:-10px;top:-10px;width:22px;height:22px;border-radius:50%;border:2px solid var(--brand2);animation:rip 1.6s infinite}
+@keyframes rip{from{transform:scale(.4);opacity:1}to{transform:scale(2.2);opacity:0}}
+.alog{margin-top:12px}
+.al{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:12px;align-items:flex-start}
+.al .n{font-family:var(--mono);color:var(--ink4);width:22px;flex:none}
+.al .x{flex:1;color:var(--ink2)}
+.al .x b{color:var(--ink);font-weight:600}
+.film{display:flex;gap:6px;margin-top:10px}
+.film div{flex:1;height:46px;border-radius:5px;border:1px solid var(--line);background:linear-gradient(#1e3a5f 0 22%,#f6f8fb 22%);position:relative}
+.film div::after{content:attr(data-t);position:absolute;bottom:2px;left:4px;font-size:9px;color:var(--ink3);font-family:var(--mono)}
+.film div.on{outline:2px solid var(--brand2)}
+
+/* review */
+.rv{display:grid;grid-template-columns:330px 1fr;gap:16px}
+.ritem{padding:12px 14px;border-bottom:1px solid var(--line2);cursor:pointer}
+.ritem.on{background:var(--brandbg);box-shadow:inset 3px 0 0 var(--brand)}
+.ritem .a{display:flex;align-items:center;gap:6px;font-weight:600}
+.ritem .b{color:var(--ink3);margin-top:3px;font-size:12px}
+.diff{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.diff .dr{display:grid;grid-template-columns:170px 1fr 120px;border-bottom:1px solid var(--line2)}
+.diff .dr > div{padding:9px 12px}
+.diff .dr > div:first-child{color:var(--ink3);background:var(--sub);font-weight:500}
+.diff .dr:last-child{border-bottom:none}
+
+/* timeline / follow-up */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tli{position:relative;margin-bottom:16px}
+.tli .d{position:absolute;left:-26px;top:1px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff}
+.tli .d svg{width:11px;height:11px;stroke-width:2.6;color:#fff}
+.tli .h{font-weight:600;display:flex;gap:8px;align-items:center}
+.tli .x{color:var(--ink3);margin-top:3px;line-height:1.5}
+.day{font-family:var(--mono);font-size:11px;color:var(--ink4)}
+
+/* graph */
+.graph{background:radial-gradient(circle,#e3e1db 1px,transparent 1px);background-size:18px 18px;border-radius:10px;border:1px solid var(--line);position:relative;height:520px}
+.gn{position:absolute;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;width:170px;box-shadow:var(--shadow)}
+.gn .gt{display:flex;align-items:center;gap:7px;font-weight:600}
+.gn .gs{font-size:11px;color:var(--ink3);margin-top:3px}
+.gn.d{border-color:#7dd3c8} .gn.c{border-color:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.15)}
+.gn.h{border-style:dashed;border-color:#c4b5fd;background:#faf8ff}
+.gsvg{position:absolute;inset:0;width:100%;height:100%}
+
+/* audit */
+.scrub{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.track{flex:1;height:6px;background:var(--line);border-radius:4px;position:relative}
+.track .f{position:absolute;left:0;top:0;bottom:0;width:58%;background:var(--brand2);border-radius:4px}
+.track .h{position:absolute;left:58%;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--brand);transform:translate(-50%,-50%)}
+.track .m{position:absolute;top:-4px;width:2px;height:14px;background:var(--ink4)}
+.aev{display:grid;grid-template-columns:70px 120px 1fr 110px;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line2);font-size:12px;align-items:center}
+.aev.on{background:var(--brandbg)}
+
+/* integrations */
+.ints{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.int .top2{display:flex;align-items:center;gap:10px}
+.int .lg{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px}
+.int .kv{margin-top:12px;display:grid;grid-template-columns:110px 1fr;gap:5px 8px;font-size:12px}
+.int .kv span:nth-child(odd){color:var(--ink3)}
+
+/* features */
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat{padding:16px}
+.feat .fi2{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;margin-bottom:10px}
+.feat h4{font-size:13.5px;font-weight:650;margin-bottom:5px}
+.feat p{color:var(--ink3);line-height:1.55;font-size:12.5px}
+.feat ul{margin-top:8px;color:var(--ink2);font-size:12px;line-height:1.7;padding-left:16px}
+.banner{background:linear-gradient(120deg,#0f766e,#115e59 60%,#134e4a);color:#fff;border-radius:12px;padding:22px 24px;margin-bottom:18px;display:flex;align-items:center;gap:20px}
+.banner h2{font-size:19px;letter-spacing:-.3px}
+.banner p{opacity:.85;margin-top:6px;line-height:1.55;max-width:720px}
+.flow{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+.flow span{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:600}
+.flow svg{opacity:.6;width:13px;height:13px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="side">
+  <div class="logo"><div class="mark"><i data-lucide="shield-check"></i></div><div><b>Preclear</b><small>Prior auth operations</small></div></div>
+  <div class="nav" data-v="overview"><i data-lucide="sparkles"></i>Product tour</div>
+  <div class="navh">Operations</div>
+  <div class="nav on" data-v="dash"><i data-lucide="layout-dashboard"></i>Dashboard</div>
+  <div class="nav" data-v="case"><i data-lucide="file-stack"></i>Cases<span class="ct">24</span></div>
+  <div class="nav" data-v="review"><i data-lucide="user-check"></i>Review queue<span class="ct hot">5</span></div>
+  <div class="nav" data-v="browser"><i data-lucide="mouse-pointer-click"></i>Browser sessions<span class="ct">1</span></div>
+  <div class="nav" data-v="follow"><i data-lucide="calendar-clock"></i>Payer follow-up<span class="ct">4</span></div>
+  <div class="navh">Agents</div>
+  <div class="nav" data-v="graph"><i data-lucide="workflow"></i>Workflow graph</div>
+  <div class="nav" data-v="audit"><i data-lucide="history"></i>Audit replay</div>
+  <div class="navh">Setup</div>
+  <div class="nav" data-v="ints"><i data-lucide="plug"></i>Integrations</div>
+  <div class="foot">
+    <div class="me"><div class="av" style="background:#7c3aed">SK</div><div><b style="font-weight:600">Sara Khan</b><div class="tiny muted">Auth specialist</div></div><i data-lucide="chevrons-up-down" style="margin-left:auto;color:var(--ink4)"></i></div>
+  </div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+  <div class="top">
+    <div class="crumb" id="crumb"><i data-lucide="building-2"></i>Riverside Spine &amp; Orthopedics<i data-lucide="chevron-right"></i><b>Dashboard</b></div>
+    <div class="search"><i data-lucide="search"></i>Search cases, patients, payers<kbd>⌘K</kbd></div>
+    <div class="env"><i></i>Sandbox · synthetic data</div>
+    <i data-lucide="bell" style="color:var(--ink3)"></i>
+  </div>
+
+<!-- ============ OVERVIEW / PRODUCT TOUR ============ -->
+<section class="view" id="v-overview"><div class="pad">
+  <div class="banner">
+    <div style="flex:1">
+      <h2>Preclear gets the payer's "yes" before the patient arrives.</h2>
+      <p>A team of AI agents reads the order in Epic, checks eligibility, matches the chart against the payer's policy, prepares the request, waits for a human to approve, submits through the payer API or the payer portal, and follows the case until the payer decides. Every step is visible, sourced and replayable.</p>
+      <div class="flow"><span>Order in Epic</span><i data-lucide="arrow-right"></i><span>Eligibility</span><i data-lucide="arrow-right"></i><span>Evidence</span><i data-lucide="arrow-right"></i><span>Policy match</span><i data-lucide="arrow-right"></i><span>Human approval</span><i data-lucide="arrow-right"></i><span>Submit (API or browser)</span><i data-lucide="arrow-right"></i><span>Follow-up</span><i data-lucide="arrow-right"></i><span>Decision</span></div>
+    </div>
+  </div>
+  <div class="fgrid">
+    <div class="card feat"><div class="fi2 p-teal"><i data-lucide="database-zap"></i></div><h4>Epic FHIR intake</h4><p>A backend app signs in to Epic with a private key and watches for new imaging orders.</p><ul><li>ServiceRequest, Coverage, Condition, Procedure</li><li>Real FHIR resource IDs on every fact</li><li>Duplicate order protection</li></ul></div>
+    <div class="card feat"><div class="fi2 p-blue"><i data-lucide="badge-check"></i></div><h4>Real-time eligibility</h4><p>A live X12 270/271 call through the Stedi clearinghouse sandbox.</p><ul><li>Plan, network and active status</li><li>"Prior auth required?" detection</li><li>Unknown is never shown as "no"</li></ul></div>
+    <div class="card feat"><div class="fi2 p-violet"><i data-lucide="list-checks"></i></div><h4>Policy criteria matching</h4><p>Each payer criterion is checked against the chart: met, not met or unknown.</p><ul><li>Every result links to its source sentence</li><li>Gaps become tasks with an owner</li><li>Readiness score per case</li></ul></div>
+    <div class="card feat"><div class="fi2 p-amber"><i data-lucide="scan-text"></i></div><h4>Document vision</h4><p>A vision model reads scanned notes, faxes and payer letters.</p><ul><li>Outside PT discharge notes</li><li>Denial letters and reason codes</li><li>Requests for more information</li></ul></div>
+    <div class="card feat"><div class="fi2 p-green"><i data-lucide="user-check"></i></div><h4>Human approval gate</h4><p>No request leaves the building without a human "Approve".</p><ul><li>Side-by-side request preview</li><li>Approve, edit or reject with reason</li><li>LangGraph pauses and resumes the case</li></ul></div>
+    <div class="card feat"><div class="fi2 p-red"><i data-lucide="mouse-pointer-click"></i></div><h4>Browser and computer use agent</h4><p>When a payer has no API, the agent drives the payer portal like a person, with a visible cursor.</p><ul><li>Live view with cursor overlay</li><li>Screenshot before and after each action</li><li>Stops on a changed layout or an MFA prompt</li></ul></div>
+    <div class="card feat"><div class="fi2 p-teal"><i data-lucide="send"></i></div><h4>Standards-based submission</h4><p>Da Vinci PAS bundle and X12 278 request, built and checked before submission.</p><ul><li>FHIR R4 Claim and ClaimResponse</li><li>Real X12 review action codes</li><li>Idempotent: no double submission</li></ul></div>
+    <div class="card feat"><div class="fi2 p-blue"><i data-lucide="calendar-clock"></i></div><h4>Payer follow-up</h4><p>Pended, more information, approved, denied. The agent tracks it all.</p><ul><li>Status checks on a schedule</li><li>Answers requests for information</li><li>Drafts appeals with citations</li></ul></div>
+    <div class="card feat"><div class="fi2 p-violet"><i data-lucide="history"></i></div><h4>Audit replay</h4><p>A flight recorder for every case: each agent step, tool call, screenshot and approval.</p><ul><li>Scrub through time</li><li>Model, prompt version and cost per step</li><li>Export for compliance review</li></ul></div>
+  </div>
+</div></section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="view on" id="v-dash"><div class="pad">
+  <div class="hrow">
+    <div><h1>Good afternoon, Sara</h1><div class="subt">3 cases need your decision. Agents are working on 9 cases right now.</div></div>
+    <div class="act"><button class="btn"><i data-lucide="calendar"></i>Today</button><button class="btn"><i data-lucide="sliders-horizontal"></i>Filters</button><button class="btn pri"><i data-lucide="plus"></i>New case</button></div>
+  </div>
+
+  <div class="kpis">
+    <div class="card kpi"><div class="l"><i data-lucide="folder-open"></i>Open cases</div><div class="v">24</div><div class="d"><b>+6</b> new from Epic today</div></div>
+    <div class="card kpi"><div class="l"><i data-lucide="user-check"></i>Awaiting review</div><div class="v" style="color:var(--amber)">5</div><div class="d">Oldest waits 38 min</div></div>
+    <div class="card kpi"><div class="l"><i data-lucide="send"></i>Submitted today</div><div class="v">12</div><div class="d">8 API · 4 portal</div></div>
+    <div class="card kpi"><div class="l"><i data-lucide="hourglass"></i>Pended by payer</div><div class="v">4</div><div class="d">1 request for info</div></div>
+    <div class="card kpi"><div class="l"><i data-lucide="timer"></i>Order to ready</div><div class="v">11m</div><div class="d">Median, measured this week</div></div>
+    <div class="card kpi"><div class="l"><i data-lucide="coins"></i>Model cost / case</div><div class="v">$0.21</div><div class="d">Via LiteLLM router</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="hd"><i data-lucide="list"></i>Authorization cases<div class="r"><span class="pill p-gray np">All 24</span><span>Needs me 3</span><span>Agent working 9</span><span>Payer 6</span></div></div>
+      <table>
+        <thead><tr><th>Case</th><th>Patient</th><th>Service</th><th>Payer</th><th>Progress</th><th>Status</th><th>Next action</th></tr></thead>
+        <tbody>
+          <tr onclick="go('case')"><td class="mono">AUTH-1001</td><td><div class="pt"><div class="av" style="background:#0ea5e9">CL</div><div><b>Camila Lopez</b><span class="tiny muted">F · 1987</span></div></div></td><td>MRI lumbar spine<br><span class="tag">CPT 72148</span></td><td>Northwind PPO Gold</td><td><div class="stg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="a"></i><i></i><i></i></div></td><td><span class="pill p-amber">Needs review</span></td><td>Approve submission</td></tr>
+          <tr><td class="mono">AUTH-1002</td><td><div class="pt"><div class="av" style="background:#f97316">DM</div><div><b>Derrick Moss</b><span class="tiny muted">M · 1964</span></div></div></td><td>CT abdomen w/ contrast<br><span class="tag">CPT 74160</span></td><td>Lakeshore HMO</td><td><div class="stg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i></div></td><td><span class="pill p-blue">Submitted</span></td><td>Payer check at 4:00 PM</td></tr>
+          <tr><td class="mono">AUTH-1003</td><td><div class="pt"><div class="av" style="background:#10b981">AN</div><div><b>Aisha Noor</b><span class="tiny muted">F · 1979</span></div></div></td><td>Physical therapy, 12 visits<br><span class="tag">CPT 97110</span></td><td>Northwind PPO Gold</td><td><div class="stg"><i class="d"></i><i class="d"></i><i class="a"></i><i></i><i></i><i></i><i></i></div></td><td><span class="pill p-red">Missing records</span></td><td>Clinic uploads eval note</td></tr>
+          <tr><td class="mono">AUTH-1004</td><td><div class="pt"><div class="av" style="background:#8b5cf6">JR</div><div><b>James Ortega</b><span class="tiny muted">M · 1971</span></div></div></td><td>MRI knee<br><span class="tag">CPT 73721</span></td><td>Summit Choice EPO</td><td><div class="stg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="a"></i></div></td><td><span class="pill p-violet">Payer pended</span></td><td>Answer info request</td></tr>
+          <tr><td class="mono">AUTH-1005</td><td><div class="pt"><div class="av" style="background:#ec4899">LP</div><div><b>Linda Park</b><span class="tiny muted">F · 1958</span></div></div></td><td>Lumbar epidural injection<br><span class="tag">CPT 62323</span></td><td>Lakeshore HMO</td><td><div class="stg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="x"></i></div></td><td><span class="pill p-red">Denied</span></td><td>Review appeal draft</td></tr>
+          <tr><td class="mono">AUTH-1006</td><td><div class="pt"><div class="av" style="background:#64748b">TB</div><div><b>Tomas Berg</b><span class="tiny muted">M · 1990</span></div></div></td><td>X-ray lumbar, 2 views<br><span class="tag">CPT 72100</span></td><td>Northwind PPO Gold</td><td><div class="stg"><i class="d"></i><i class="d"></i><i class="d"></i></div></td><td><span class="pill p-gray">No auth needed</span></td><td>Closed by agent</td></tr>
+          <tr><td class="mono">AUTH-1007</td><td><div class="pt"><div class="av" style="background:#0d9488">RH</div><div><b>Rosa Hale</b><span class="tiny muted">F · 1983</span></div></div></td><td>MRI cervical spine<br><span class="tag">CPT 72141</span></td><td>Summit Choice EPO</td><td><div class="stg"><i class="d"></i><i class="d"></i><i class="a"></i><i></i><i></i><i></i><i></i></div></td><td><span class="pill p-teal"><i data-lucide="loader" class="spin" style="width:11px;height:11px"></i>Agent working</span></td><td>Evidence agent reading notes</td></tr>
+          <tr><td class="mono">AUTH-1008</td><td><div class="pt"><div class="av" style="background:#ca8a04">KO</div><div><b>Kwame Osei</b><span class="tiny muted">M · 1969</span></div></div></td><td>PET-CT skull to thigh<br><span class="tag">CPT 78815</span></td><td>Lakeshore HMO</td><td><div class="stg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div></td><td><span class="pill p-green">Approved</span></td><td>Written back to Epic</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <div class="hd"><i data-lucide="activity"></i>Live agent activity<div class="r"><span class="live"><i></i>LIVE</span></div></div>
+        <div class="feed">
+          <div class="fi"><div class="ic p-teal"><i data-lucide="file-search"></i></div><div class="t"><b>Evidence agent</b> read 6 of 14 notes for <span class="mono">AUTH-1007</span><div class="w">now · deepseek-v4-pro</div></div></div>
+          <div class="fi"><div class="ic p-red"><i data-lucide="mouse-pointer-click"></i></div><div class="t"><b>Browser agent</b> uploaded evidence PDF on Summit portal for <span class="mono">AUTH-1004</span><div class="w">20 s ago · step 9 of 14</div></div></div>
+          <div class="fi"><div class="ic p-amber"><i data-lucide="hand"></i></div><div class="t"><b>Approval gate</b> paused <span class="mono">AUTH-1001</span> for human review<div class="w">2 min ago</div></div></div>
+          <div class="fi"><div class="ic p-blue"><i data-lucide="badge-check"></i></div><div class="t"><b>Coverage agent</b> 271 response: active, PA required for <span class="tag">74160</span><div class="w">6 min ago · Stedi</div></div></div>
+          <div class="fi"><div class="ic p-gray"><i data-lucide="circle-slash"></i></div><div class="t"><b>Coverage agent</b> closed <span class="mono">AUTH-1006</span>: no prior auth needed for plain X-ray<div class="w">9 min ago</div></div></div>
+          <div class="fi"><div class="ic p-violet"><i data-lucide="scan-text"></i></div><div class="t"><b>Vision agent</b> read denial letter for <span class="mono">AUTH-1005</span>, reason code <span class="tag">A3</span><div class="w">14 min ago</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><i data-lucide="pie-chart"></i>Submission channels</div>
+        <div class="bd">
+          <div style="display:flex;height:10px;border-radius:6px;overflow:hidden"><div style="width:58%;background:var(--brand2)"></div><div style="width:30%;background:#6366f1"></div><div style="width:12%;background:#f59e0b"></div></div>
+          <div style="display:flex;gap:14px;margin-top:10px;font-size:12px" class="muted"><span>■ PAS API 58%</span><span style="color:#6366f1">■ Portal 30%</span><span style="color:var(--amber)">■ Fax 12%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ CASE DETAIL ============ -->
+<section class="view" id="v-case">
+  <div class="casehead">
+    <div class="ch1">
+      <span class="mono muted">AUTH-1001</span>
+      <h1>MRI lumbar spine without contrast</h1>
+      <span class="pill p-amber">Needs review</span>
+      <div style="margin-left:auto;display:flex;gap:8px"><button class="btn sm"><i data-lucide="external-link"></i>Open in Epic</button><button class="btn sm"><i data-lucide="pause"></i>Pause agents</button><button class="btn sm ok"><i data-lucide="check"></i>Review &amp; approve</button></div>
+    </div>
+    <div class="meta">
+      <span><i data-lucide="user"></i><b>Camila Lopez</b> · F · DOB 1987-09-12 · MRN E1234</span>
+      <span><i data-lucide="stethoscope"></i>Dr. Priya Raman, NPI 1689742210</span>
+      <span><i data-lucide="shield"></i><b>Northwind Health</b> PPO Gold</span>
+      <span><i data-lucide="tag"></i><span class="tag">CPT 72148</span><span class="tag">ICD-10 M54.16</span></span>
+      <span><i data-lucide="clock"></i>Opened 10:21 · 11 min of agent time</span>
+    </div>
+    <div class="stepper">
+      <div class="st done"><div class="n"><span class="dot"><i data-lucide="check"></i></span>Order</div><div class="s">Epic ServiceRequest</div></div>
+      <div class="st done"><div class="n"><span class="dot"><i data-lucide="check"></i></span>Eligibility</div><div class="s">Active · PA required</div></div>
+      <div class="st done"><div class="n"><span class="dot"><i data-lucide="check"></i></span>Evidence</div><div class="s">23 facts · 14 notes</div></div>
+      <div class="st done"><div class="n"><span class="dot"><i data-lucide="check"></i></span>Policy match</div><div class="s">5 of 5 criteria met</div></div>
+      <div class="st cur"><div class="n"><span class="dot">5</span>Human review</div><div class="s">Waiting on Sara Khan</div></div>
+      <div class="st"><div class="n"><span class="dot">6</span>Submit</div><div class="s">Portal (no PAS API)</div></div>
+      <div class="st"><div class="n"><span class="dot">7</span>Payer decision</div><div class="s">Follow-up agent</div></div>
+    </div>
+  </div>
+
+  <div class="casegrid">
+    <!-- THREAD -->
+    <div class="thread">
+
+      <div class="msg"><div class="who" style="background:#0ea5e9"><i data-lucide="inbox"></i></div><div class="body">
+        <div class="name">Intake agent <span class="tm">10:21:04</span></div>
+        <p>New imaging order found in Epic. I created case <b>AUTH-1001</b> and checked that no other open case exists for this order.</p>
+        <details class="tool"><summary><i data-lucide="check-circle-2" class="ok-ic"></i><span class="fn">epic.fhir.read</span><span class="tag">ServiceRequest/eOrd8Kx2-MRI</span><span class="ms">212 ms<i data-lucide="chevron-down"></i></span></summary>
+          <div class="io"><div><h6>Request</h6><pre>GET /api/FHIR/R4/ServiceRequest/
+    eOrd8Kx2-MRI
+Authorization: Bearer ••••
+<span class="c"># backend app, client credentials</span></pre></div>
+          <div><h6>Response</h6><pre>{ <span class="k">"status"</span>: <span class="s">"active"</span>,
+  <span class="k">"code"</span>: <span class="s">"72148 MRI L-spine w/o"</span>,
+  <span class="k">"reasonCode"</span>: <span class="s">"M54.16"</span>,
+  <span class="k">"requester"</span>: <span class="s">"Dr. P. Raman"</span>,
+  <span class="k">"priority"</span>: <span class="s">"routine"</span> }</pre></div></div></details>
+        <details class="tool"><summary><i data-lucide="check-circle-2" class="ok-ic"></i><span class="fn">cases.create</span><span class="tag">idempotency: eOrd8Kx2</span><span class="ms">18 ms<i data-lucide="chevron-down"></i></span></summary></details>
+      </div></div>
+
+      <div class="handoff">Handoff to Coverage agent</div>
+
+      <div class="msg"><div class="who" style="background:#2563eb"><i data-lucide="badge-check"></i></div><div class="body">
+        <div class="name">Coverage agent <span class="tm">10:21:09</span></div>
+        <details class="reason"><summary><i data-lucide="brain"></i>Thought for 4 s<i data-lucide="chevron-down" style="margin-left:auto"></i></summary>
+          <div class="rt"><ul><li>Epic Coverage shows Northwind Health, member ID NWH-448120. I need a live eligibility answer, not the chart copy.</li><li>Service type code <b>MR</b> (MRI) covers advanced imaging. I send a 270 for that service type.</li><li>If the 271 does not say "prior auth required", I must mark it <b>unknown</b>, not "not required".</li></ul></div></details>
+        <details class="tool" open><summary><i data-lucide="check-circle-2" class="ok-ic"></i><span class="fn">stedi.eligibility_270</span><span class="tag">Northwind · STC MR</span><span class="ms">1.4 s<i data-lucide="chevron-down"></i></span></summary>
+          <div class="io"><div><h6>Request (270)</h6><pre>{ <span class="k">"tradingPartnerServiceId"</span>: <span class="s">"NWH01"</span>,
+  <span class="k">"subscriber"</span>: { <span class="k">"memberId"</span>: <span class="s">"NWH-448120"</span> },
+  <span class="k">"encounter"</span>: { <span class="k">"serviceTypeCodes"</span>: [<span class="s">"MR"</span>] } }</pre></div>
+          <div><h6>Response (271)</h6><pre>{ <span class="k">"planStatus"</span>: <span class="s">"Active Coverage"</span>,
+  <span class="k">"plan"</span>: <span class="s">"PPO Gold"</span>,
+  <span class="k">"inNetwork"</span>: <span class="n">true</span>,
+  <span class="k">"authOrCertRequired"</span>: <span class="s">"Y"</span>,
+  <span class="k">"deductibleRemaining"</span>: <span class="s">"$640.00"</span> }</pre></div></div></details>
+        <p>Coverage is <b>active</b> and in network. The payer says <b>prior authorization is required</b> for MRI. Policy <span class="tag">NW-RAD-014 Lumbar Spine Imaging</span> applies.</p>
+      </div></div>
+
+      <div class="handoff">Handoff to Evidence agent</div>
+
+      <div class="msg"><div class="who" style="background:#0f766e"><i data-lucide="file-search"></i></div><div class="body">
+        <div class="name">Evidence agent <span class="tm">10:21:15</span><span class="pill p-gray np">deepseek-v4-pro</span></div>
+        <p>I searched the chart for what policy NW-RAD-014 asks for. I found <b>23 facts</b> in 14 notes, 3 conditions, 5 procedures and 2 medication orders.</p>
+        <details class="tool"><summary><i data-lucide="check-circle-2" class="ok-ic"></i><span class="fn">epic.fhir.search</span><span class="tag">Condition, Procedure, MedicationRequest</span><span class="ms">3 calls · 690 ms<i data-lucide="chevron-down"></i></span></summary></details>
+        <details class="tool"><summary><i data-lucide="check-circle-2" class="ok-ic"></i><span class="fn">epic.fhir.search</span><span class="tag">DocumentReference?category=clinical-note</span><span class="ms">14 notes · 1.1 s<i data-lucide="chevron-down"></i></span></summary></details>
+        <div class="facts">
+          <div class="fact"><div class="fl">Symptom onset</div><div class="fv">Radiating left leg pain since 2026-08-14</div><div class="src"><i data-lucide="link"></i>Progress note, 2026-08-20</div></div>
+          <div class="fact"><div class="fl">Neuro exam</div><div class="fv">Positive SLR left, L5 weakness 4/5</div><div class="src"><i data-lucide="link"></i>Ortho consult, 2026-10-02</div></div>
+          <div class="fact"><div class="fl">Physical therapy</div><div class="fv">8 visits, 2026-08-25 to 2026-10-01</div><div class="src"><i data-lucide="link"></i>Procedure × 8 + outside PT note</div></div>
+          <div class="fact"><div class="fl">Medication</div><div class="fv">Naproxen 500 mg BID since 2026-08-20</div><div class="src"><i data-lucide="link"></i>MedicationRequest/eMed221</div></div>
+        </div>
+        <div class="gate" style="border-color:#f3b8a0;background:linear-gradient(#fff6f2,#fff)"><div class="gt" style="color:var(--red)"><i data-lucide="alert-triangle"></i>Gap found: PT weeks 5 and 6 not in Epic</div><p style="margin-top:6px;color:var(--ink2);line-height:1.55">Epic shows only 4 weeks of physical therapy. The policy asks for 6 weeks. I did not guess. I created a task and asked the clinic for the outside PT discharge note.</p></div>
+      </div></div>
+
+      <div class="msg"><div class="who" style="background:#7c3aed">SK</div><div class="body">
+        <div class="name">Sara Khan <span class="tm">10:29:40</span><span class="pill p-gray np">human</span></div>
+        <p>Uploaded the PT discharge summary from Lakeview Physical Therapy (scanned PDF, 2 pages).</p>
+      </div></div>
+
+      <div class="msg"><div class="who" style="background:#b45309"><i data-lucide="scan-text"></i></div><div class="body">
+        <div class="name">Vision agent <span class="tm">10:29:52</span><span class="pill p-gray np">vision role</span></div>
+        <details class="tool"><summary><i data-lucide="check-circle-2" class="ok-ic"></i><span class="fn">vision.extract</span><span class="tag">pt_discharge_lakeview.pdf · 2 pages</span><span class="ms">3.8 s<i data-lucide="chevron-down"></i></span></summary></details>
+        <p>The scan confirms <b>12 PT visits from 2026-08-25 to 2026-10-08</b>, which is 6.3 weeks. Discharge reason: "no lasting improvement". The gap is closed.</p>
+      </div></div>
+
+      <div class="handoff">Handoff to Policy and Preparation agents</div>
+
+      <div class="msg"><div class="who" style="background:#6d28d9"><i data-lucide="list-checks"></i></div><div class="body">
+        <div class="name">Policy agent <span class="tm">10:30:06</span></div>
+        <p><b>5 of 5 criteria met</b> for NW-RAD-014. Each result links to its source in the <b>Criteria</b> tab.</p>
+        <details class="tool"><summary><i data-lucide="check-circle-2" class="ok-ic"></i><span class="fn">pas.build_bundle</span><span class="tag">Claim + 6 supporting resources</span><span class="ms">42 of 42 checks passed<i data-lucide="chevron-down"></i></span></summary></details>
+        <details class="tool"><summary><i data-lucide="check-circle-2" class="ok-ic"></i><span class="fn">x12.build_278</span><span class="tag">UM01 HS · UM02 I</span><span class="ms">valid<i data-lucide="chevron-down"></i></span></summary></details>
+        <details class="tool"><summary><i data-lucide="info" style="color:var(--blue)"></i><span class="fn">payer.route</span><span class="tag">Northwind: no PAS endpoint → portal</span><span class="ms">2 ms<i data-lucide="chevron-down"></i></span></summary></details>
+      </div></div>
+
+      <div class="msg"><div class="who" style="background:#b45309"><i data-lucide="hand"></i></div><div class="body">
+        <div class="name">Approval gate <span class="tm">10:30:11</span></div>
+        <div class="gate">
+          <div class="gt"><i data-lucide="shield-alert"></i>Human approval needed before submission</div>
+          <p style="margin-top:6px;color:var(--ink2);line-height:1.55">The <b>browser agent</b> will submit this request on the <b>Northwind provider portal</b> (14 steps) and attach 3 documents. Nothing is sent until you approve.</p>
+          <div class="row"><button class="btn ok"><i data-lucide="check"></i>Approve &amp; submit</button><button class="btn"><i data-lucide="pencil"></i>Edit request</button><button class="btn danger"><i data-lucide="x"></i>Reject</button><span class="muted tiny" style="margin-left:auto;align-self:center">LangGraph state saved · can wait for days</span></div>
+        </div>
+      </div></div>
+
+      <div class="msg"><div class="who" style="background:#334155"><i data-lucide="mouse-pointer-click"></i></div><div class="body">
+        <div class="name">Execution agent</div>
+        <div class="running"><i data-lucide="loader" class="spin"></i><span class="shimmer">Waiting for approval to open the Northwind portal…</span></div>
+      </div></div>
+
+      <div class="composer"><div class="cbox">
+        <div class="ph">Ask Preclear about this case, or tell the agents what to do…</div>
+        <div class="cr"><span class="chip"><i data-lucide="sparkles"></i>Why is criterion 2 met?</span><span class="chip">Draft note to Dr. Raman</span><span class="chip">Compare with policy text</span><div class="send"><i data-lucide="arrow-up"></i></div></div>
+      </div></div>
+    </div>
+
+    <!-- ARTIFACTS -->
+    <div class="arts">
+      <div class="tabs" id="atabs">
+        <div class="tab on" data-a="crit"><i data-lucide="list-checks"></i>Criteria<span class="b">5/5</span></div>
+        <div class="tab" data-a="evid"><i data-lucide="file-text"></i>Evidence</div>
+        <div class="tab" data-a="req"><i data-lucide="braces"></i>Request</div>
+        <div class="tab" data-a="port"><i data-lucide="monitor"></i>Portal<span class="b w">next</span></div>
+      </div>
+
+      <div class="apane on" id="a-crit">
+        <div class="score"><div class="ring"><span>100%</span></div><div><b>Ready to submit</b><div class="muted tiny">Policy NW-RAD-014 · Lumbar spine imaging · rev. 2026-07</div></div><button class="btn sm" style="margin-left:auto"><i data-lucide="file-text"></i>Policy PDF</button></div>
+        <div class="crit"><div class="ct"><i data-lucide="check-circle-2" class="ic ok-ic"></i><b>1. Radicular pain for 6 weeks or more</b></div><div class="ev">"Patient reports <mark>left leg pain radiating below the knee since mid-August</mark>." 11 weeks before the order.<div class="sr"><span class="tag">DocumentReference/eNote4471</span><span class="tag">2026-08-20</span></div></div></div>
+        <div class="crit"><div class="ct"><i data-lucide="check-circle-2" class="ic ok-ic"></i><b>2. 6 weeks of conservative therapy (PT and NSAIDs)</b></div><div class="ev">Epic: 4 weeks of PT. Outside note: "<mark>12 visits completed, 08/25 to 10/08</mark>." Naproxen since 08/20.<div class="sr"><span class="tag">pt_discharge_lakeview.pdf p.1</span><span class="tag">MedicationRequest/eMed221</span><span class="pill p-amber np">filled by vision agent</span></div></div></div>
+        <div class="crit"><div class="ct"><i data-lucide="check-circle-2" class="ic ok-ic"></i><b>3. Neurologic deficit on exam</b></div><div class="ev">"<mark>Straight leg raise positive on the left at 40°. EHL weakness 4/5.</mark>"<div class="sr"><span class="tag">DocumentReference/eNote4502</span><span class="tag">2026-10-02</span></div></div></div>
+        <div class="crit"><div class="ct"><i data-lucide="check-circle-2" class="ic ok-ic"></i><b>4. No lumbar MRI in the past 12 months</b></div><div class="ev">No ImagingStudy or DiagnosticReport for the lumbar spine since 2024-03.<div class="sr"><span class="tag">DiagnosticReport search · 0 results</span></div></div></div>
+        <div class="crit"><div class="ct"><i data-lucide="check-circle-2" class="ic ok-ic"></i><b>5. Ordered by a treating clinician</b></div><div class="ev">Dr. Priya Raman, orthopedics. NPI checked in the NPPES registry.<div class="sr"><span class="tag">NPPES 1689742210</span><span class="tag">Practitioner/ePr88</span></div></div></div>
+        <div class="crit" style="border-style:dashed"><div class="ct"><i data-lucide="circle-help" class="ic" style="color:var(--ink4)"></i><b class="muted">Red flags (cancer, cauda equina): none documented</b></div><div class="ev">Not required for this path. Shown for the reviewer.</div></div>
+      </div>
+
+      <div class="apane" id="a-evid">
+        <div class="codeh"><b>Ortho consult</b><span class="muted tiny">· Dr. Raman · 2026-10-02 · DocumentReference/eNote4502</span></div>
+        <div class="doc">
+          <h5>History of present illness</h5>
+          38-year-old female with <mark>low back pain radiating to the left leg since mid-August 2026</mark>. Pain is 7/10, worse with sitting. She completed physical therapy at an outside clinic and takes naproxen with <mark>no lasting relief</mark>.
+          <h5>Exam</h5>
+          <mark>Straight leg raise positive on the left at 40°.</mark> <mark>EHL weakness 4/5 on the left.</mark> Reflexes symmetric. No saddle anesthesia.
+          <h5>Assessment</h5>
+          Lumbar radiculopathy, likely L5 (<mark>M54.16</mark>). Failed conservative care.
+          <h5>Plan</h5>
+          <mark class="w">MRI lumbar spine without contrast.</mark> Consider epidural steroid injection after imaging.
+        </div>
+        <div style="margin-top:12px" class="muted tiny">Highlights: <span class="pill p-teal np">used as evidence</span> <span class="pill p-amber np">the order</span></div>
+      </div>
+
+      <div class="apane" id="a-req">
+        <div class="codeh"><div class="seg"><span class="on">Da Vinci PAS (FHIR)</span><span>X12 278</span><span>Portal form</span></div><button class="btn sm" style="margin-left:auto"><i data-lucide="copy"></i>Copy</button></div>
+        <div class="codebox"><pre style="color:inherit"><span class="c">// Bundle/pas-AUTH-1001 · type: collection</span>
+{ <span class="k">"resourceType"</span>: <span class="s">"Claim"</span>,
+  <span class="k">"use"</span>: <span class="s">"preauthorization"</span>,
+  <span class="k">"patient"</span>: { <span class="k">"reference"</span>: <span class="s">"Patient/erXuFYUfucBZ..."</span> },
+  <span class="k">"insurer"</span>: { <span class="k">"display"</span>: <span class="s">"Northwind Health"</span> },
+  <span class="k">"provider"</span>: { <span class="k">"identifier"</span>: <span class="s">"NPI 1689742210"</span> },
+  <span class="k">"diagnosis"</span>: [{ <span class="k">"code"</span>: <span class="s">"M54.16"</span> }],
+  <span class="k">"item"</span>: [{
+    <span class="k">"productOrService"</span>: <span class="s">"CPT 72148"</span>,
+    <span class="k">"quantity"</span>: <span class="n">1</span>,
+    <span class="k">"extension"</span>: [<span class="s">"reviewActionCode"</span>]
+  }],
+  <span class="k">"supportingInfo"</span>: [
+    <span class="s">"DocumentReference/eNote4502"</span>,
+    <span class="s">"DocumentReference/pt-discharge"</span>,
+    <span class="s">"MedicationRequest/eMed221"</span> ] }</pre></div>
+        <div class="checks">
+          <div><i data-lucide="check" class="ok-ic"></i>Patient matches Epic</div><div><i data-lucide="check" class="ok-ic"></i>NPI valid (NPPES)</div>
+          <div><i data-lucide="check" class="ok-ic"></i>CPT and ICD-10 pair valid</div><div><i data-lucide="check" class="ok-ic"></i>Member ID from 271</div>
+          <div><i data-lucide="check" class="ok-ic"></i>3 attachments under 10 MB</div><div><i data-lucide="check" class="ok-ic"></i>No duplicate submission</div>
+        </div>
+      </div>
+
+      <div class="apane" id="a-port">
+        <div class="browser">
+          <div class="bchrome"><div class="dots"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock" style="width:11px;height:11px"></i>portal.northwind-health.test/auth/new</div><span class="live"><i></i>PREVIEW</span></div>
+          <div class="portal">
+            <div class="pnav"><i data-lucide="shield" style="width:14px"></i><b>Northwind Health · Provider Portal</b></div>
+            <div class="pbody">
+              <div class="pstep"><span class="dn">1 Member</span><span class="dn">2 Service</span><span class="on">3 Clinical</span><span>4 Review</span></div>
+              <div class="pf">
+                <div><label>Diagnosis (ICD-10)</label><div class="in fill">M54.16 Radiculopathy, lumbar</div></div>
+                <div><label>Procedure (CPT)</label><div class="in fill">72148 MRI lumbar w/o</div></div>
+                <div style="grid-column:span 2"><label>Clinical summary</label><div class="in fill" style="height:44px">Radicular pain 11 wks, failed 6.3 wks PT + NSAIDs, L5 weakness…</div></div>
+                <div class="upl"><i data-lucide="paperclip"></i>Attach clinical documents (PDF, max 10 MB)</div>
+              </div>
+            </div>
+            <div class="cursor"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M1 1l15 9-7 1.6L5.6 20z" fill="#0f766e" stroke="#fff" stroke-width="1.5"/></svg><div class="rip"></div><div class="lbl">Preclear agent</div></div>
+          </div>
+        </div>
+        <p class="muted tiny" style="margin-top:10px">This is the planned path. The agent starts after approval. See <b>Browser sessions</b> for a live run.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEW QUEUE ============ -->
+<section class="view" id="v-review"><div class="pad">
+  <div class="hrow"><div><h1>Review queue</h1><div class="subt">Agents never submit, appeal or close a case without your decision.</div></div></div>
+  <div class="rv">
+    <div class="card" style="overflow:hidden">
+      <div class="ritem on"><div class="a"><span class="mono">AUTH-1001</span><span class="pill p-amber" style="margin-left:auto">Submit</span></div><div class="b">Camila Lopez · MRI lumbar · waits 12 min</div></div>
+      <div class="ritem"><div class="a"><span class="mono">AUTH-1005</span><span class="pill p-red" style="margin-left:auto">Appeal</span></div><div class="b">Linda Park · Epidural injection · appeal draft</div></div>
+      <div class="ritem"><div class="a"><span class="mono">AUTH-1004</span><span class="pill p-violet" style="margin-left:auto">Info reply</span></div><div class="b">James Ortega · MRI knee · payer asked for X-ray</div></div>
+      <div class="ritem"><div class="a"><span class="mono">AUTH-1011</span><span class="pill p-blue" style="margin-left:auto">Conflict</span></div><div class="b">Two dates of birth in the chart</div></div>
+      <div class="ritem"><div class="a"><span class="mono">AUTH-1014</span><span class="pill p-gray" style="margin-left:auto">Unknown</span></div><div class="b">Coverage unclear: 271 returned no plan</div></div>
+    </div>
+    <div class="card">
+      <div class="hd"><i data-lucide="send"></i>Approve submission · AUTH-1001<div class="r"><span>Prepared by 5 agents in 9 min</span></div></div>
+      <div class="bd">
+        <div class="diff">
+          <div class="dr"><div>Channel</div><div><b>Northwind provider portal</b> · browser agent, 14 steps</div><div><span class="pill p-gray np">no PAS API</span></div></div>
+          <div class="dr"><div>Service</div><div>CPT 72148 · MRI lumbar spine w/o contrast · 1 unit</div><div><span class="pill p-green np">from order</span></div></div>
+          <div class="dr"><div>Diagnosis</div><div>M54.16 Radiculopathy, lumbar region</div><div><span class="pill p-green np">from order</span></div></div>
+          <div class="dr"><div>Clinical summary</div><div>Radicular pain for 11 weeks. Failed 6.3 weeks of PT and NSAIDs. Positive SLR, L5 weakness. No MRI in 12 months.</div><div><span class="pill p-violet np">AI drafted</span></div></div>
+          <div class="dr"><div>Attachments</div><div>Ortho consult 10/02 · PT discharge (scan) · Medication list</div><div><span class="pill p-gray np">3 files</span></div></div>
+          <div class="dr"><div>Policy readiness</div><div>5 of 5 criteria met, all with sources</div><div><span class="pill p-green np">100%</span></div></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;align-items:center">
+          <button class="btn ok"><i data-lucide="check"></i>Approve &amp; submit</button><button class="btn"><i data-lucide="pencil"></i>Edit</button><button class="btn danger"><i data-lucide="x"></i>Reject with reason</button>
+          <span class="muted tiny" style="margin-left:auto">Your decision is saved in the audit log with your name and time.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ BROWSER SESSIONS ============ -->
+<section class="view" id="v-browser"><div class="pad">
+  <div class="hrow"><div><h1>Browser session · AUTH-1004</h1><div class="subt">Execution agent on the Summit Choice provider portal. Approved by Sara Khan at 09:58.</div></div>
+  <div class="act"><button class="btn"><i data-lucide="hand"></i>Take over</button><button class="btn danger"><i data-lucide="square"></i>Stop agent</button></div></div>
+  <div class="grid2" style="grid-template-columns:1fr 380px">
+    <div>
+      <div class="browser">
+        <div class="bchrome"><div class="dots"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock" style="width:11px;height:11px"></i>portal.summitchoice.test/requests/new/attachments</div><span class="live"><i></i>LIVE</span></div>
+        <div class="portal" style="min-height:430px">
+          <div class="pnav" style="background:#3b2f63"><i data-lucide="mountain" style="width:14px"></i><b>Summit Choice · Provider Services</b><span style="margin-left:auto;font-size:11px;opacity:.8;font-family:Inter">Session expires in 11:42</span></div>
+          <div class="pbody">
+            <div class="pstep"><span class="dn">1 Member</span><span class="dn">2 Provider</span><span class="dn">3 Service</span><span class="on">4 Attachments</span><span>5 Submit</span></div>
+            <div class="pf">
+              <div><label>Request type</label><div class="in fill">Outpatient imaging</div></div>
+              <div><label>Urgency</label><div class="in fill">Standard (15 days)</div></div>
+              <div style="grid-column:span 2"><label>Uploaded documents</label>
+                <div class="in" style="display:flex;flex-direction:column;gap:5px">
+                  <span>✓ ortho_consult_2026-11-03.pdf · 214 KB</span>
+                  <span>✓ knee_xray_report_2026-10-28.pdf · 88 KB</span>
+                  <span style="color:#0f766e">↑ uploading pt_notes_combined.pdf · 61%</span>
+                </div></div>
+              <div class="upl"><i data-lucide="paperclip"></i>Drag files here or browse</div>
+              <div style="grid-column:span 2;display:flex;justify-content:flex-end;gap:8px"><div class="in" style="background:#eef1f5">Back</div><div class="in" style="background:#3b2f63;color:#fff;border-color:#3b2f63">Continue to submit →</div></div>
+            </div>
+          </div>
+          <div class="cursor" style="left:38%;top:60%"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M1 1l15 9-7 1.6L5.6 20z" fill="#0f766e" stroke="#fff" stroke-width="1.5"/></svg><div class="rip"></div><div class="lbl">Preclear agent · uploading</div></div>
+        </div>
+      </div>
+      <div class="film"><div data-t="01 login"></div><div data-t="03 member"></div><div data-t="05 NPI"></div><div data-t="07 CPT"></div><div data-t="08 upload"></div><div class="on" data-t="09 now"></div><div style="opacity:.4" data-t="10"></div><div style="opacity:.4" data-t="11"></div></div>
+    </div>
+    <div class="card">
+      <div class="hd"><i data-lucide="list-ordered"></i>Action log<div class="r">step 9 of 14</div></div>
+      <div class="bd" style="padding-top:4px">
+        <div class="alog" style="margin-top:0">
+          <div class="al"><span class="n">01</span><div class="x"><b>Open</b> portal login · test credentials from vault</div><i data-lucide="check" class="ok-ic"></i></div>
+          <div class="al"><span class="n">02</span><div class="x"><b>MFA</b> TOTP code from test authenticator</div><i data-lucide="check" class="ok-ic"></i></div>
+          <div class="al"><span class="n">03</span><div class="x"><b>Search member</b> SCH-90311 → 1 match, DOB verified</div><i data-lucide="check" class="ok-ic"></i></div>
+          <div class="al"><span class="n">04</span><div class="x"><b>Select</b> "New outpatient request"</div><i data-lucide="check" class="ok-ic"></i></div>
+          <div class="al"><span class="n">05</span><div class="x"><b>Fill</b> rendering provider NPI 1689742210</div><i data-lucide="check" class="ok-ic"></i></div>
+          <div class="al"><span class="n">06</span><div class="x"><b>Fill</b> CPT 73721 · ICD-10 M23.211</div><i data-lucide="check" class="ok-ic"></i></div>
+          <div class="al"><span class="n">07</span><div class="x"><b>Vision check</b> "Place of service" is a new dropdown. Matched by label, not position.</div><i data-lucide="eye" style="color:var(--blue)"></i></div>
+          <div class="al"><span class="n">08</span><div class="x"><b>Upload</b> 2 of 3 documents</div><i data-lucide="check" class="ok-ic"></i></div>
+          <div class="al" style="background:var(--brandbg);margin:0 -14px;padding:7px 14px"><span class="n">09</span><div class="x"><b>Upload</b> pt_notes_combined.pdf</div><i data-lucide="loader" class="spin" style="color:var(--brand)"></i></div>
+          <div class="al" style="opacity:.5"><span class="n">10</span><div class="x">Review page: compare every field with the approved request</div></div>
+          <div class="al" style="opacity:.5"><span class="n">11</span><div class="x">Screenshot before submit</div></div>
+          <div class="al" style="opacity:.5"><span class="n">12</span><div class="x">Click Submit (approved action)</div></div>
+          <div class="al" style="opacity:.5"><span class="n">13</span><div class="x">Read confirmation number</div></div>
+          <div class="al" style="opacity:.5"><span class="n">14</span><div class="x">Log out and save receipt</div></div>
+        </div>
+        <div class="gate" style="margin-top:12px;padding:10px 12px"><div class="gt" style="font-size:12px"><i data-lucide="shield"></i>Safety rules active</div><div class="muted tiny" style="margin-top:4px;line-height:1.6">Stops on unknown pages, CAPTCHA or a field mismatch. Page text cannot change the agent's instructions. Model: computer role via LiteLLM.</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ FOLLOW-UP ============ -->
+<section class="view" id="v-follow"><div class="pad">
+  <div class="hrow"><div><h1>Payer follow-up</h1><div class="subt">The real world is slow and messy. The follow-up agent keeps every case moving.</div></div><div class="act"><button class="btn"><i data-lucide="fast-forward"></i>Simulate next day</button></div></div>
+  <div class="grid2" style="grid-template-columns:1fr 1fr">
+    <div class="card"><div class="hd"><span class="mono muted">AUTH-1004</span>MRI knee · Summit Choice<div class="r"><span class="pill p-green">Approved</span></div></div><div class="bd">
+      <div class="tl">
+        <div class="tli"><div class="d" style="background:var(--brand)"><i data-lucide="send"></i></div><div class="h">Submitted on portal <span class="day">Day 1 · 10:04</span></div><div class="x">Confirmation <span class="tag">SC-PA-55120</span>. Status: <b>pended</b>, code <span class="tag">A4</span>.</div></div>
+        <div class="tli"><div class="d" style="background:#8b5cf6"><i data-lucide="mail-question"></i></div><div class="h">Payer asked for more information <span class="day">Day 3 · 08:15</span></div><div class="x">"Please provide weight-bearing X-ray report." The vision agent read the letter and created a task.</div></div>
+        <div class="tli"><div class="d" style="background:var(--brand)"><i data-lucide="file-search"></i></div><div class="h">Agent found the report in Epic <span class="day">Day 3 · 08:16</span></div><div class="x">DiagnosticReport 2026-10-28. Sara approved the reply.</div></div>
+        <div class="tli"><div class="d" style="background:var(--brand)"><i data-lucide="upload"></i></div><div class="h">Reply sent on portal <span class="day">Day 3 · 09:02</span></div><div class="x">Browser agent, 6 steps, receipt saved.</div></div>
+        <div class="tli" style="margin-bottom:0"><div class="d" style="background:var(--green)"><i data-lucide="check"></i></div><div class="h">Approved <span class="day">Day 5 · 14:30</span></div><div class="x">Auth number <span class="tag">SC-889201</span>, valid to 2027-02-28. Written back to Epic.</div></div>
+      </div></div></div>
+    <div class="card"><div class="hd"><span class="mono muted">AUTH-1005</span>Epidural injection · Lakeshore HMO<div class="r"><span class="pill p-red">Denied</span></div></div><div class="bd">
+      <div class="tl">
+        <div class="tli"><div class="d" style="background:var(--brand)"><i data-lucide="send"></i></div><div class="h">Submitted via PAS API <span class="day">Day 1</span></div><div class="x">ClaimResponse: <b>pended</b>.</div></div>
+        <div class="tli"><div class="d" style="background:#ef4444"><i data-lucide="x"></i></div><div class="h">Denied <span class="day">Day 4</span></div><div class="x">Reason code <span class="tag">A3</span>: "Conservative therapy under 4 weeks."</div></div>
+        <div class="tli" style="margin-bottom:0"><div class="d" style="background:#f59e0b"><i data-lucide="pen-line"></i></div><div class="h">Appeal draft ready <span class="day">Day 4</span></div><div class="x">The agent found 7 weeks of PT in an outside note that was not in the first request.</div></div>
+      </div>
+      <div class="doc" style="margin-top:6px;font-size:12px"><b>Draft · Request for reconsideration</b><br>The denial states that conservative therapy lasted under 4 weeks. The enclosed discharge summary from Lakeview Physical Therapy documents <mark>14 visits from 2026-07-01 to 2026-08-19 (7 weeks)</mark>, with no lasting improvement…</div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ok sm"><i data-lucide="check"></i>Approve appeal</button><button class="btn sm"><i data-lucide="pencil"></i>Edit</button></div>
+    </div></div>
+  </div>
+</div></section>
+
+<!-- ============ WORKFLOW GRAPH ============ -->
+<section class="view" id="v-graph"><div class="pad">
+  <div class="hrow"><div><h1>Workflow graph</h1><div class="subt">LangGraph state machine for <span class="mono">AUTH-1001</span>. State is saved in Postgres after every node.</div></div><div class="act"><span class="pill p-teal np">done</span><span class="pill p-amber np">current</span><span class="pill p-violet np">human</span></div></div>
+  <div class="graph">
+    <svg class="gsvg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#b3b1aa"/></marker></defs>
+      <g stroke="#b3b1aa" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+        <path d="M210 70 H260"/><path d="M450 70 H500"/><path d="M690 70 H740"/>
+        <path d="M835 100 V160 H835"/><path d="M740 200 H690"/><path d="M500 200 H450"/><path d="M260 200 H210"/>
+        <path d="M115 230 V300"/><path d="M210 330 H260"/><path d="M450 330 H500"/><path d="M690 330 H740"/>
+        <path d="M355 100 Q355 140 120 165" stroke-dasharray="4 4"/>
+        <path d="M835 360 V430 H690" stroke-dasharray="4 4"/>
+      </g>
+      <g font-family="Inter" font-size="10.5" fill="#86847d"><text x="215" y="150">no PA needed → close</text><text x="760" y="420">pended / RFI loop</text></g>
+    </svg>
+    <div class="gn d" style="left:40px;top:40px"><div class="gt"><i data-lucide="inbox" class="ok-ic"></i>intake</div><div class="gs">Epic order → case</div></div>
+    <div class="gn d" style="left:260px;top:40px"><div class="gt"><i data-lucide="badge-check" class="ok-ic"></i>coverage</div><div class="gs">Stedi 270/271</div></div>
+    <div class="gn d" style="left:500px;top:40px"><div class="gt"><i data-lucide="file-search" class="ok-ic"></i>evidence</div><div class="gs">FHIR search + notes</div></div>
+    <div class="gn d" style="left:740px;top:40px"><div class="gt"><i data-lucide="scan-text" class="ok-ic"></i>vision</div><div class="gs">scanned PDFs</div></div>
+    <div class="gn d" style="left:740px;top:170px"><div class="gt"><i data-lucide="list-checks" class="ok-ic"></i>policy_match</div><div class="gs">criteria + sources</div></div>
+    <div class="gn d" style="left:500px;top:170px"><div class="gt"><i data-lucide="braces" class="ok-ic"></i>prepare</div><div class="gs">PAS bundle · X12 278</div></div>
+    <div class="gn c h" style="left:260px;top:170px"><div class="gt"><i data-lucide="hand" style="color:#f59e0b"></i>human_review</div><div class="gs">interrupt() · waiting</div></div>
+    <div class="gn" style="left:40px;top:170px"><div class="gt"><i data-lucide="git-branch" style="color:var(--ink3)"></i>route</div><div class="gs">API or browser?</div></div>
+    <div class="gn" style="left:40px;top:300px"><div class="gt"><i data-lucide="mouse-pointer-click" style="color:var(--ink3)"></i>execute</div><div class="gs">PAS API / portal</div></div>
+    <div class="gn" style="left:260px;top:300px"><div class="gt"><i data-lucide="receipt" style="color:var(--ink3)"></i>verify</div><div class="gs">receipt + screenshot</div></div>
+    <div class="gn" style="left:500px;top:300px"><div class="gt"><i data-lucide="calendar-clock" style="color:var(--ink3)"></i>follow_up</div><div class="gs">scheduled checks</div></div>
+    <div class="gn" style="left:740px;top:300px"><div class="gt"><i data-lucide="flag" style="color:var(--ink3)"></i>decision</div><div class="gs">approve · deny → appeal</div></div>
+    <div class="gn h" style="left:500px;top:430px"><div class="gt"><i data-lucide="user" style="color:var(--violet)"></i>human_reply</div><div class="gs">approve info reply</div></div>
+  </div>
+</div></section>
+
+<!-- ============ AUDIT ============ -->
+<section class="view" id="v-audit"><div class="pad">
+  <div class="hrow"><div><h1>Audit replay · AUTH-1004</h1><div class="subt">Every event, input and screenshot, in order. Nothing is deleted.</div></div><div class="act"><button class="btn"><i data-lucide="download"></i>Export</button></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="scrub"><i data-lucide="play" style="color:var(--brand)"></i><span class="mono tiny">09:58:14</span><div class="track"><div class="f"></div><div class="m" style="left:12%"></div><div class="m" style="left:30%"></div><div class="m" style="left:45%"></div><div class="m" style="left:72%"></div><div class="h"></div></div><span class="mono tiny muted">Day 5 14:30</span><span class="pill p-gray np">1×</span></div></div>
+  <div class="grid2" style="grid-template-columns:1fr 420px">
+    <div class="card">
+      <div class="aev" style="background:var(--sub);font-weight:550;color:var(--ink3)"><span>Time</span><span>Actor</span><span>Event</span><span>Detail</span></div>
+      <div class="aev"><span class="mono">09:41:02</span><span>Intake agent</span><span>Case created from ServiceRequest/eOrd77</span><span class="tag">fhir</span></div>
+      <div class="aev"><span class="mono">09:41:09</span><span>Coverage agent</span><span>271: active, PA required</span><span class="tag">stedi</span></div>
+      <div class="aev"><span class="mono">09:44:30</span><span>Evidence agent</span><span>18 facts from 9 notes</span><span class="tag">$0.04</span></div>
+      <div class="aev"><span class="mono">09:52:11</span><span>Policy agent</span><span>4 of 4 criteria met</span><span class="tag">prompt v12</span></div>
+      <div class="aev"><span class="mono">09:58:14</span><span>Sara Khan</span><span><b>Approved</b> submission</span><span class="tag">human</span></div>
+      <div class="aev on"><span class="mono">10:03:40</span><span>Execution agent</span><span>Step 9: upload pt_notes_combined.pdf</span><span class="tag">screenshot</span></div>
+      <div class="aev"><span class="mono">10:04:22</span><span>Execution agent</span><span>Submit clicked · confirmation SC-PA-55120</span><span class="tag">receipt</span></div>
+      <div class="aev"><span class="mono">Day 3</span><span>Follow-up agent</span><span>RFI received and answered</span><span class="tag">portal</span></div>
+      <div class="aev"><span class="mono">Day 5</span><span>Follow-up agent</span><span>Approved · SC-889201 written to Epic</span><span class="tag">fhir write</span></div>
+    </div>
+    <div class="card"><div class="hd"><i data-lucide="image"></i>Snapshot at 10:03:40</div><div class="bd">
+      <div class="browser"><div class="bchrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">portal.summitchoice.test/…/attachments</div></div>
+        <div class="portal" style="height:170px"><div class="pnav" style="background:#3b2f63"><b>Summit Choice</b></div><div class="pbody"><div class="pstep"><span class="dn">1</span><span class="dn">2</span><span class="dn">3</span><span class="on">4</span><span>5</span></div><div class="upl">↑ pt_notes_combined.pdf · 61%</div></div>
+        <div class="cursor" style="left:40%;top:70%"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M1 1l15 9-7 1.6L5.6 20z" fill="#0f766e" stroke="#fff" stroke-width="1.5"/></svg></div></div></div>
+      <div class="int" style="margin-top:12px"><div class="kv"><span>Model</span><span class="mono">computer role → litellm</span><span>Tokens</span><span>3,412 in · 188 out</span><span>Cost</span><span>$0.006</span><span>Latency</span><span>2.1 s</span><span>Trace ID</span><span class="mono">tr_7f3a…91c</span></div></div>
+    </div></div>
+  </div>
+</div></section>
+
+<!-- ============ INTEGRATIONS ============ -->
+<section class="view" id="v-ints"><div class="pad">
+  <div class="hrow"><div><h1>Integrations</h1><div class="subt">Every connection is labelled as sandbox, test or mock. Nothing here pretends to be production.</div></div></div>
+  <div class="ints">
+    <div class="card int bd"><div class="top2"><div class="lg" style="background:#c8102e">E</div><div><b>Epic on FHIR</b><div class="tiny muted">EHR · FHIR R4 · backend app</div></div><span class="pill p-green" style="margin-left:auto">Connected</span></div><div class="kv"><span>Environment</span><span>Sandbox</span><span>Auth</span><span>JWT client credentials, RS384</span><span>Scopes</span><span>16 read APIs</span><span>Last call</span><span>2 min ago · 200 OK</span></div></div>
+    <div class="card int bd"><div class="top2"><div class="lg" style="background:#111">S</div><div><b>Stedi</b><div class="tiny muted">Clearinghouse · X12 270/271</div></div><span class="pill p-green" style="margin-left:auto">Test mode</span></div><div class="kv"><span>Environment</span><span>Sandbox, mock payers</span><span>Calls today</span><span>31</span><span>Avg latency</span><span>1.3 s</span><span>Cost</span><span>$0.00</span></div></div>
+    <div class="card int bd"><div class="top2"><div class="lg" style="background:#6366f1">L</div><div><b>LiteLLM router</b><div class="tiny muted">OpenCode Go · model roles</div></div><span class="pill p-green" style="margin-left:auto">Healthy</span></div><div class="kv"><span>reasoning</span><span class="mono">deepseek-v4-pro</span><span>extract</span><span class="mono">deepseek-v4.1-flash</span><span>vision</span><span class="mono muted">to be chosen</span><span>computer</span><span class="mono muted">to be chosen</span></div></div>
+    <div class="card int bd"><div class="top2"><div class="lg" style="background:#00e599;color:#063">N</div><div><b>Neon Postgres</b><div class="tiny muted">Cases · audit · LangGraph state</div></div><span class="pill p-green" style="margin-left:auto">Connected</span></div><div class="kv"><span>Version</span><span>PostgreSQL 18</span><span>Checkpoints</span><span>1,204</span><span>Audit events</span><span>8,931</span></div></div>
+    <div class="card int bd"><div class="top2"><div class="lg" style="background:#1e3a5f">N</div><div><b>Northwind Health portal</b><div class="tiny muted">Fictional payer · browser path</div></div><span class="pill p-amber" style="margin-left:auto">Mock</span></div><div class="kv"><span>Login</span><span>Test user + TOTP</span><span>Quirks</span><span>timeout, layout change</span><span>Success rate</span><span>96% (24 of 25)</span></div></div>
+    <div class="card int bd"><div class="top2"><div class="lg" style="background:#0f766e">P</div><div><b>Da Vinci PAS endpoint</b><div class="tiny muted">Mock payer · FHIR R4</div></div><span class="pill p-amber" style="margin-left:auto">Mock</span></div><div class="kv"><span>Operations</span><span class="mono">Claim/$submit, $inquire</span><span>Responses</span><span>approved, pended, denied</span></div></div>
+  </div>
+</div></section>
+
+</main>
+</div>
+
+<script>
+const names={overview:'Product tour',dash:'Dashboard',case:'Cases',review:'Review queue',browser:'Browser sessions',follow:'Payer follow-up',graph:'Workflow graph',audit:'Audit replay',ints:'Integrations'};
+function go(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('.nav').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
+  document.querySelector('#crumb b').textContent=v==='case'?'AUTH-1001':names[v];
+}
+document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>go(n.dataset.v));
+document.querySelectorAll('#atabs .tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('#atabs .tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('.apane').forEach(p=>p.classList.toggle('on',p.id==='a-'+t.dataset.a));
+});
+document.querySelectorAll('.seg span').forEach(s=>s.onclick=()=>{s.parentNode.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===s))});
+lucide.createIcons();
+</script>
+</body>
+</html>
