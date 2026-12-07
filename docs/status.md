@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-12-07 · **Commits:** 448 (300 target reached)
+**Last updated:** 2026-12-07 · **Commits:** 454 (300 target reached)
 
 ## Done
 - M0: accounts (Epic, Stedi, OpenCode Go, Neon), all tested.
