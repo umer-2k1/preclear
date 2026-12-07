@@ -18,14 +18,14 @@ export function AuditPage() {
   const caseId = params.get('case') ?? costs.data?.cases[0]?.case_id ?? null
   return (
     <Page>
-      <PageHeader title="Audit replay" subtitle="Every agent run, tool call and human decision, in order. Costs are list-price estimates (D-024)." />
+      <PageHeader title="Audit replay" subtitle="Every agent step and person decision, in order. Costs are estimates at list price." />
       {costs.error && <p className="text-st-red">{costs.error}</p>}
       {costs.data && (
         <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
           <Kpi label="Agent runs" value={String(costs.data.runs)} />
-          <Kpi label="Tokens in / out" value={`${tok(costs.data.tokens_in)} / ${tok(costs.data.tokens_out)}`} />
+          <Kpi label="Words read / written (tokens)" value={`${tok(costs.data.tokens_in)} / ${tok(costs.data.tokens_out)}`} />
           <Kpi label="Agent time" value={`${(costs.data.latency_ms / 1000).toFixed(0)}s`} />
-          <Kpi label="Est. model cost" value={usd(costs.data.cost)} />
+          <Kpi label="AI cost (estimate)" value={usd(costs.data.cost)} />
         </div>
       )}
       <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">

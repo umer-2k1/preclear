@@ -18,10 +18,10 @@ export function BrowserPage() {
   const current = rows.find((r) => String(r.id) === params.get('session')) ?? rows[0]
   return (
     <Page>
-      <PageHeader title="Browser sessions" subtitle="Payers with no PAS API get the request through their provider portal. The agent finds fields by label and saves a screenshot for each step." />
+      <PageHeader title="Insurer websites" subtitle="Some insurers take requests only on their website. A browser agent signs in, fills the form like a person and saves a screenshot of each step." />
       {error && <p className="text-st-red">{error}</p>}
       {loading && !data && <div className="text-ink-3">Loading…</div>}
-      {!loading && !rows.length && <div className="rounded-[10px] border border-line bg-white px-4 py-10 text-center text-ink-3">No portal runs yet. Approve a Northwind Health case to start one.</div>}
+      {!loading && !rows.length && <div className="rounded-[10px] border border-line bg-white px-4 py-10 text-center text-ink-3">No website runs yet. Approve a Northwind Health case to start one.</div>}
       {current && (
         <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">
           <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">

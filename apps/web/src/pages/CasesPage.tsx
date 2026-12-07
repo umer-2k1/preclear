@@ -27,7 +27,7 @@ export function CasesPage() {
 
   return (
     <Page>
-      <PageHeader title="Cases" subtitle="Every order the Intake agent found, one case per order." actions={<ImportOrdersButton onDone={reload} />} />
+      <PageHeader title="Cases" subtitle="One case for each doctor order the intake agent found." actions={<ImportOrdersButton onDone={reload} />} />
       <div className="mb-3 flex flex-wrap gap-1.5">
         {chips.map((c) => (
           <button
