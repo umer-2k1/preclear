@@ -18,4 +18,4 @@ One spec per feature. Write the spec before the code. Template: [_template.md](_
 | [SPEC-012](SPEC-012-demo-snapshots.md) | Record and replay demo snapshots | M6 | done |
 | [SPEC-013](SPEC-013-order-entry-scheduling.md) | Doctor order entry and procedure scheduling | M6 | done |
 | [SPEC-014](SPEC-014-plain-language-ui.md) | Plain-language UI and agent cards | M6 | done |
-| [SPEC-015](SPEC-015-auto-continue-and-live-browser.md) | Agents continue after human steps; live browser view | M6 | in progress |
+| [SPEC-015](SPEC-015-auto-continue-and-live-browser.md) | Agents continue after human steps; live browser view | M6 | done |
