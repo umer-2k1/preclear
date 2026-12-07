@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#f7f7f5; }
+    .glow { position:absolute; border-radius:50%; filter:blur(140px); }
+    #glow-a { width:900px; height:900px; left:-160px; top:-260px; background:rgba(20,184,166,.28); }
+    #glow-b { width:820px; height:820px; right:-200px; bottom:-280px; background:rgba(56,189,248,.22); }
+    #glow-c { width:700px; height:700px; left:700px; top:300px; background:rgba(94,234,212,.22); }
+  </style>
+  <div id="root" data-composition-id="ground" data-width="1920" data-height="1080">
+    <div id="glow-a" class="glow" data-layout-ignore></div>
+    <div id="glow-b" class="glow" data-layout-ignore></div>
+    <div id="glow-c" class="glow" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#glow-a", { x: 0, y: 0, scale: 0.85 }, { x: 60, y: 40, scale: 1.05, duration: 60, ease: "none" }, 0);
+      tl.fromTo("#glow-b", { x: 0, y: 0 }, { x: -60, y: -30, duration: 60, ease: "none" }, 0);
+      tl.fromTo("#glow-c", { x: 0, y: 0, opacity: 0.6 }, { x: -80, y: -40, opacity: 1, duration: 60, ease: "none" }, 0);
+      window.__timelines["ground"] = tl;
+    })();
+  </script>
+</template>
