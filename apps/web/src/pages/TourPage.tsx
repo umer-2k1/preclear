@@ -10,31 +10,31 @@ type Stop = { icon: LucideIcon; agent: string; title: string; body: string; real
 // The demo cases after a reset (docs/status.md): each stop links to one that shows it.
 const STOPS: Stop[] = [
   { icon: Inbox, agent: 'Intake agent', title: 'A new order becomes a case',
-    body: 'Imaging, therapy and injection orders arrive from the EHR. Each one becomes a case with the patient, service and payer.',
+    body: 'A doctor orders a test in the clinic system. The agent opens a case with the patient, the test and the insurer.',
     real: 'Epic FHIR sandbox (SMART backend auth) and HAPI FHIR', link: '/cases', cta: 'All cases' },
-  { icon: ShieldCheck, agent: 'Coverage agent', title: 'Is prior auth needed?',
-    body: 'Checks eligibility with a real X12 270/271, then reads the payer rule table for the CPT. No-auth-needed cases close here.',
+  { icon: ShieldCheck, agent: 'Insurance agent', title: 'Must the insurer approve it first?',
+    body: 'Checks that the insurance plan is active, then checks if this insurer must approve this test. If not, the case closes here.',
     real: 'Stedi eligibility API (test mode)', link: '/cases/AUTH-1008', cta: 'X-ray, no auth needed' },
-  { icon: FileSearch, agent: 'Evidence agent', title: 'Facts with quotes',
-    body: 'Reads conditions, orders and clinical notes. Every fact from a note must quote the note, or code drops it.',
+  { icon: FileSearch, agent: 'Chart agent', title: 'Facts, each with a quote',
+    body: 'Reads the patient chart: diagnoses, orders and doctor notes. Each fact must quote the note it came from, or the agent drops it.',
     real: 'LLM extract role through LiteLLM, quote check in code', link: '/cases/AUTH-1004', cta: 'See evidence' },
-  { icon: ListChecks, agent: 'Policy agent', title: 'Criteria met, or a task for the gap',
-    body: 'Matches each payer criterion to evidence. A gap never moves forward: it becomes a task for the clinic.',
+  { icon: ListChecks, agent: 'Rules agent', title: 'Each insurer rule: met, or a task',
+    body: 'Puts each insurer rule next to what the chart says. If a record is missing, the case stops and the clinic gets a task.',
     real: 'Reasoning role, guarded output', link: '/cases/AUTH-1005', cta: 'A case with a gap' },
-  { icon: FileText, agent: 'Prepare agent', title: 'The request, three ways',
-    body: 'Builds a Da Vinci PAS Claim bundle, an X12 278 view and a letter of medical necessity from cited evidence.',
+  { icon: FileText, agent: 'Request agent', title: 'The request, three ways',
+    body: 'Writes a letter to the insurer, fills the electronic form and builds the data package. Each claim points to a chart quote.',
     real: 'HL7 Da Vinci PAS, X12 278', link: '/cases/AUTH-1004', cta: 'See the request' },
-  { icon: UserCheck, agent: 'Human gate', title: 'A person approves every send',
-    body: 'Agents stop at a review gate. Nothing goes to a payer until a person approves it.',
+  { icon: UserCheck, agent: 'You', title: 'A person approves every send',
+    body: 'The agents stop and wait. Nothing goes to an insurer until a person approves it.',
     real: 'Review row in Postgres (D-021)', link: '/review', cta: 'Review queue' },
   { icon: Globe, agent: 'Submit agent', title: 'API or portal',
-    body: 'PAS payers get an API call. Payers with no API get a browser agent that signs in to their portal and fills the form.',
+    body: 'Some insurers take a direct electronic request. For the others, a browser agent signs in to their website and fills the form.',
     real: 'Playwright, idempotency key per send', link: '/browser', cta: 'Watch the portal run' },
-  { icon: MessageSquareReply, agent: 'Follow-up agent', title: 'Pended and denied',
-    body: 'Answers information requests and drafts appeals from evidence. If evidence is missing, it asks the clinic first.',
-    real: 'X12 306 review actions A1, A3, A4', link: '/follow-up', cta: 'Payer answers' },
-  { icon: ScrollText, agent: 'Audit', title: 'Replay every step',
-    body: 'Every agent run, tool call, human decision and payer answer, in order, with tokens and estimated cost.',
+  { icon: MessageSquareReply, agent: 'Follow-up agent', title: 'More info, or a no',
+    body: 'Answers insurer questions and writes appeals from the chart. If a record is missing, it asks the clinic first.',
+    real: 'X12 306 review actions A1, A3, A4', link: '/follow-up', cta: 'Insurer answers' },
+  { icon: ScrollText, agent: 'Record', title: 'See every step again',
+    body: 'Every agent step, person decision and insurer answer, in order, with the model cost.',
     real: 'Append-only audit_events, agent_runs', link: '/audit?case=AUTH-1007', cta: 'Replay a denial and appeal' },
 ]
 
@@ -42,7 +42,7 @@ const STOPS: Stop[] = [
 export function TourPage() {
   return (
     <Page>
-      <PageHeader title="Product tour" subtitle="Preclear runs prior authorization with a team of agents and keeps a person on every send. Synthetic patients, fictional payers, real sandboxes." />
+      <PageHeader title="Product tour" subtitle="Preclear gets insurer approval for ordered tests with a team of agents. A person approves every send. Made-up patients and insurers, real test systems." />
       <ol className="relative space-y-3 border-l border-line pl-6">
         {STOPS.map((s, i) => (
           <li key={s.title} className="relative">
