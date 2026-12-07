@@ -8,10 +8,10 @@ import { api, type IntegrationCheck, type IntegrationsHealth } from '@/lib/api'
 import { Skeleton } from '@/components/Skeleton'
 
 const META: Record<IntegrationCheck['name'], { title: string; sub: string; logo: string; color: string; env: string }> = {
-  epic: { title: 'Epic on FHIR', sub: 'EHR · FHIR R4 · backend app', logo: 'E', color: '#c8102e', env: 'Sandbox' },
-  stedi: { title: 'Stedi', sub: 'Clearinghouse · X12 270/271', logo: 'S', color: '#111', env: 'Test mode' },
-  llm: { title: 'LiteLLM router', sub: 'OpenCode Go · model roles', logo: 'L', color: '#6366f1', env: 'Subscription' },
-  database: { title: 'Neon Postgres', sub: 'Cases · audit · LangGraph state', logo: 'N', color: '#00b37a', env: 'Cloud' },
+  epic: { title: 'Epic on FHIR', sub: 'Patient records (EHR)', logo: 'E', color: '#c8102e', env: 'Sandbox' },
+  stedi: { title: 'Stedi', sub: 'Insurance checks', logo: 'S', color: '#111', env: 'Test mode' },
+  llm: { title: 'AI models (LiteLLM)', sub: 'AI models', logo: 'L', color: '#6366f1', env: 'Subscription' },
+  database: { title: 'Neon Postgres', sub: 'Case history and records', logo: 'N', color: '#00b37a', env: 'Cloud' },
 }
 
 type About = { what: string; problem: string; why: string; demo: string }
@@ -107,7 +107,7 @@ export function IntegrationsPage() {
     <Page>
       <PageHeader
         title="Integrations"
-        subtitle="Live checks against each service. Every connection is labelled sandbox, test or mock."
+        subtitle="The outside services Preclear uses, checked live now. All of them run in test mode with made-up data."
         actions={
           <Button variant="outline" size="sm" onClick={load} disabled={loading}>
             <RefreshCw className={loading ? 'animate-spin' : ''} /> Re-check
