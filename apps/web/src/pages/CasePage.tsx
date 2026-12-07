@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 
 import { ActivityFeed } from '@/components/ActivityFeed'
 import { AddRecordForm } from '@/components/case/AddRecordForm'
+import { AppointmentCard } from '@/components/case/AppointmentCard'
 import { ApprovalBar } from '@/components/case/ApprovalBar'
 import { BrowserReplay } from '@/components/browser/BrowserReplay'
 import { CoverageCard } from '@/components/case/CoverageCard'
@@ -44,7 +45,7 @@ export function CasePage() {
   const openTasks = c.tasks.filter((t) => t.status === 'open')
   const noteFacts = c.evidence.filter((e) => e.source_type === 'document').length
   // Mirrors the graph router: agent stages, plus payer answers waiting for the follow-up agent.
-  const canRun = (c.status === 'agent_working' && ['coverage', 'evidence', 'policy_match', 'prepare', 'submit', 'follow_up'].includes(c.stage))
+  const canRun = (c.status === 'agent_working' && ['coverage', 'evidence', 'policy_match', 'prepare', 'submit', 'follow_up', 'schedule'].includes(c.stage))
     || (c.stage === 'follow_up' && ['payer_pended', 'denied'].includes(c.status))
   return (
     <Page>
@@ -71,6 +72,7 @@ export function CasePage() {
         </div>
       </div>
       <PayerResponseCard audit={c.audit} />
+      {c.request?.appointment && <AppointmentCard a={c.request.appointment} />}
       {c.status === 'needs_review' && c.request && (c.stage === 'human_review' || c.stage === 'follow_up') && (
         <ApprovalBar caseId={c.id} onDone={refresh}
           label={c.stage === 'follow_up' ? (c.request.followup?.kind === 'appeal' ? 'Send appeal to payer' : 'Send reply to payer') : 'Submit request to payer'} />
