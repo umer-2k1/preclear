@@ -21,8 +21,8 @@ export function AddRecordForm({ caseId, onDone }: { caseId: string; onDone: () =
     setBusy(true)
     setMsg(null)
     try {
-      const r = await postJson<{ note_facts: number; dropped: number; moved_to: string | null }>(`/cases/${caseId}/documents`, { title, text })
-      setMsg(`${r.note_facts} facts extracted, ${r.dropped} dropped.${r.moved_to ? ` Case reopened at ${r.moved_to.replace('_', ' ')}: press Run agents.` : ''}`)
+      const r = await postJson<{ note_facts: number; dropped: number; moved_to: string | null; agents_started: boolean }>(`/cases/${caseId}/documents`, { title, text })
+      setMsg(`Read ${r.note_facts} facts from the record.${r.agents_started ? ' The agents continue now.' : r.moved_to ? '' : ' It did not close the gap yet.'}`)
       setTitle('')
       setText('')
       onDone()

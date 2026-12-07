@@ -122,7 +122,7 @@ export function OrderEntryPage() {
                     <div className="flex items-center gap-1.5 font-semibold"><CheckCircle2 className="size-4" /> Order signed in the clinic system</div>
                     <div className="mt-1">
                       {signed.case_id
-                        ? <>The intake agent opened case <Link to={`/cases/${signed.case_id}`} className="font-semibold underline">{signed.case_id}</Link>. Open it and press Run agents.</>
+                        ? <>The intake agent opened case <Link to={`/cases/${signed.case_id}`} className="font-semibold underline">{signed.case_id}</Link>. {signed.agents_started ? ' The agents started. Open it to watch them work.' : ' Open it and press Run agents.'}</>
                         : <>The intake agent did not open a case ({signed.intake}{signed.reason ? `: ${signed.reason}` : ''}).</>}
                     </div>
                   </div>

@@ -185,4 +185,4 @@ export type EhrPatient = {
 
 export type EhrDirectory = { patients: EhrPatient[]; procedures: { cpt: string; display: string }[] }
 
-export type SignedOrder = { order_ref: string; case_id: string | null; intake: string; reason: string | null }
+export type SignedOrder = { order_ref: string; case_id: string | null; intake: string; reason: string | null; agents_started?: boolean }
