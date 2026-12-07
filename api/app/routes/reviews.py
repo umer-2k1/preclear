@@ -1,5 +1,6 @@
 from typing import Literal
 
+from anyio.from_thread import run_sync
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -9,6 +10,7 @@ from app.db import get_session
 from app.db.models import Case, Review
 from app.request.approval import GateError, decide
 from app.schemas import CaseOut
+from app.workflow.stream import start_run
 
 router = APIRouter(prefix="/api", tags=["reviews"])
 
@@ -30,6 +32,9 @@ def list_reviews(decision: str = "pending", s: Session = Depends(get_session)) -
 @router.post("/cases/{case_id}/review", response_model=CaseOut)
 def review_case(case_id: str, body: ReviewIn, s: Session = Depends(get_session)) -> Case:
     try:
-        return decide(s, case_id, body.decision, body.reviewer, body.comment)
+        case = decide(s, case_id, body.decision, body.reviewer, body.comment)
     except GateError as e:
         raise HTTPException(409, str(e)) from e
+    if case.status == "agent_working":
+        run_sync(start_run, case_id)  # approved: the agents send it now (SPEC-015)
+    return case

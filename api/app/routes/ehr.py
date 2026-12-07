@@ -8,6 +8,7 @@ from app.fhir.demo_patients import DEMO
 from app.fhir.ehr import CATALOG, Ehr
 from app.fhir.sources import HapiSource
 from app.intake.service import ingest_order
+from app.workflow.stream import start_run
 
 router = APIRouter(prefix="/api/ehr", tags=["ehr"])
 
@@ -51,4 +52,7 @@ async def sign_order(body: OrderIn) -> dict:
         hit = await ingest_order(source, order_id)
     finally:
         await source.aclose()
-    return {"order_ref": hit.order_ref, "case_id": hit.case_id, "intake": hit.outcome, "reason": hit.reason}
+    # The doctor signed: the agents start at once (SPEC-015).
+    started = bool(hit.case_id) and hit.outcome == "created" and start_run(hit.case_id)
+    return {"order_ref": hit.order_ref, "case_id": hit.case_id, "intake": hit.outcome, "reason": hit.reason,
+            "agents_started": started}
