@@ -50,6 +50,7 @@ flowchart LR
 
 ## Runtime flow
 
+0. In the demo, the doctor signs the order on the Order entry page (demo EHR, D-026). It is written to HAPI and goes straight to intake.
 1. A poller (or the "New case" button) finds a new order in Epic or HAPI and starts a LangGraph run with the case ID as `thread_id`.
 2. Each node is one agent role. It calls tools and the LLM through LiteLLM, and writes typed output (Pydantic) to the graph state.
 3. After every node, the checkpointer saves state in Postgres. Each agent event is also written to `audit_events`.
@@ -57,10 +58,13 @@ flowchart LR
 5. At `human_review`, the graph calls `interrupt()`. The UI shows the approval card. "Approve" resumes the graph.
 6. The Submit agent chooses the PAS API or the browser agent by payer (`channel_for`). The browser agent saves a screenshot at each step.
 7. `follow_up` runs on a schedule until the payer decides.
+8. After an approval (A1), the scheduling agent books the procedure as a FHIR Appointment with the auth number (SPEC-013).
 
 ## Graph nodes
 
 `intake → coverage → evidence → (vision) → policy_match → prepare → human_review → route → execute → verify → follow_up → decision`
+
+Built graph (SPEC-006 to SPEC-013): `load → coverage → evidence → policy_match → prepare` (ends at the DB approval gate, D-021), then a new run `submit → follow_up | schedule`.
 
 Branches: `coverage` can close the case (no auth needed). `follow_up` loops on pended / info request, with a `human_reply` gate. `decision` on denial goes to an appeal draft and a human gate.
 
