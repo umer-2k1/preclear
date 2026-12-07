@@ -1,5 +1,5 @@
-import { ArrowLeft, ClipboardList, FilePlus2, FileSearch, FileText, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
-import { useCallback } from 'react'
+import { ArrowLeft, MonitorPlay, ClipboardList, FilePlus2, FileSearch, FileText, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
+import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { AddRecordForm } from '@/components/case/AddRecordForm'
@@ -15,7 +15,8 @@ import { RequestPanel } from '@/components/case/RequestPanel'
 import { TaskList } from '@/components/case/TaskList'
 import { Page } from '@/components/PageHeader'
 import { StatusPill } from '@/components/StatusPill'
-import { useCaseRun } from '@/components/thread/useCaseRun'
+import { LivePreview } from '@/components/browser/LivePreview'
+import { useCaseLive } from '@/components/thread/useCaseLive'
 import { Button } from '@/components/ui/button'
 import type { BrowserSession, CaseDetail } from '@/lib/api'
 import { STATUS, sourceOf } from '@/lib/caseStatus'
@@ -37,7 +38,9 @@ export function CasePage() {
     void reloadThread()
     void reloadPortal()
   }, [reload, reloadThread, reloadPortal])
-  const { run, running, line } = useCaseRun(id, refresh)
+  const { run, running, line, browser, frame } = useCaseLive(id, refresh)
+  const [preview, setPreview] = useState(false)
+  const closePreview = useCallback(() => setPreview(false), [])
 
   if (error) return <Page><p className="text-st-red">Could not load {id}: {error}</p></Page>
   if (!c) return <Page><CaseSkeleton /></Page>
@@ -68,6 +71,12 @@ export function CasePage() {
           )}
         </div>
         <div className="ml-auto flex items-center gap-3">
+          <Button size="sm" variant="outline" onClick={() => setPreview(true)} title="Watch the browser agent's screen live">
+            {browser?.status === 'running'
+              ? <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-red-500 opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-red-600" /></span>
+              : <MonitorPlay />}
+            Live preview
+          </Button>
           <StatusPill tone={STATUS[c.status].tone}>{PLAIN_STATUS[c.status]}</StatusPill>
           <Button size="sm" onClick={run} disabled={running || !canRun} className="bg-neutral-900 text-white hover:bg-neutral-800"
             title={canRun ? 'Run the LangGraph workflow' : 'No agent step is waiting on this case'}>
@@ -95,7 +104,7 @@ export function CasePage() {
             {thread.data?.length || running
               ? <CaseTimeline messages={thread.data ?? []} c={c} sessions={portal.data ?? []} running={running} line={line} />
               : thread.loading && !thread.data ? <RowsSkeleton rows={5} />
-              : <div className="px-4 py-8 text-center text-ink-3">{thread.error ? `Could not load the steps: ${thread.error}` : 'No agent steps yet. Press Run agents.'}</div>}
+              : <div className="px-4 py-8 text-center text-ink-3">{thread.error ? `Could not load the steps: ${thread.error}` : running ? 'The agents are starting…' : 'No agent steps yet. Press Run agents.'}</div>}
           </Panel>
           {c.request && (
             <Panel icon={FileText} title="The request for the insurer" meta="letter and data">
@@ -122,6 +131,7 @@ export function CasePage() {
           </Panel>
         </div>
       </div>
+      <LivePreview open={preview} onClose={closePreview} browser={browser} frame={frame} />
     </Page>
   )
 }
