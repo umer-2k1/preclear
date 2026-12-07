@@ -3,14 +3,14 @@ import type { Tone } from '@/components/StatusPill'
 import type { CaseStage, CaseStatus } from './api'
 
 export const STATUS: Record<CaseStatus, { label: string; tone: Tone }> = {
-  agent_working: { label: 'Agent working', tone: 'teal' },
-  needs_review: { label: 'Needs review', tone: 'amber' },
+  agent_working: { label: 'Agents working', tone: 'teal' },
+  needs_review: { label: 'Waiting for your approval', tone: 'amber' },
   missing_records: { label: 'Missing records', tone: 'red' },
-  submitted: { label: 'Submitted', tone: 'blue' },
-  payer_pended: { label: 'Payer pended', tone: 'violet' },
-  approved: { label: 'Approved', tone: 'green' },
-  denied: { label: 'Denied', tone: 'red' },
-  no_auth_needed: { label: 'No auth needed', tone: 'gray' },
+  submitted: { label: 'Sent to insurer', tone: 'blue' },
+  payer_pended: { label: 'Insurer asked for more info', tone: 'violet' },
+  approved: { label: 'Approved by insurer', tone: 'green' },
+  denied: { label: 'Denied by insurer', tone: 'red' },
+  no_auth_needed: { label: 'No approval needed', tone: 'gray' },
   closed: { label: 'Closed', tone: 'gray' },
 }
 

@@ -1,6 +1,7 @@
 /** Plain words for codes, statuses and steps (SPEC-014, D-027). */
 
 import type { Case, CaseStatus } from './api'
+import { STATUS } from './caseStatus'
 
 /** Diagnosis codes (ICD-10) in the demo, in words a patient would use. */
 const DIAGNOSIS: Record<string, string> = {
@@ -31,18 +32,8 @@ export function procedureText(c: Pick<Case, 'service_code' | 'service_display'>)
   return PROCEDURE[c.service_code] ?? c.service_display ?? c.service_code
 }
 
-/** Status in words a front-desk person would use. */
-export const PLAIN_STATUS: Record<CaseStatus, string> = {
-  agent_working: 'Agents working',
-  needs_review: 'Waiting for your approval',
-  missing_records: 'Missing records',
-  submitted: 'Sent to insurer',
-  payer_pended: 'Insurer asked for more info',
-  approved: 'Approved by insurer',
-  denied: 'Denied by insurer',
-  no_auth_needed: 'No approval needed',
-  closed: 'Closed',
-}
+/** Status in words a front-desk person would use. One source: STATUS labels. */
+export const PLAIN_STATUS = Object.fromEntries(Object.entries(STATUS).map(([k, v]) => [k, v.label])) as Record<CaseStatus, string>
 
 /** The nine steps on the case page, in order. */
 export const STEPS = ['Order', 'Insurance', 'Chart', 'Rules', 'Request', 'You', 'Sent', 'Decision', 'Booked'] as const
