@@ -14,8 +14,8 @@ export const STATUS: Record<CaseStatus, { label: string; tone: Tone }> = {
   closed: { label: 'Closed', tone: 'gray' },
 }
 
-/** The seven visible workflow steps. Each stage maps to how many are done. */
-export const STEPS = ['Order', 'Eligibility', 'Evidence', 'Policy', 'Review', 'Submit', 'Decision'] as const
+/** The eight visible workflow steps. Each stage maps to how many are done. */
+export const STEPS = ['Order', 'Eligibility', 'Evidence', 'Policy', 'Review', 'Submit', 'Decision', 'Booked'] as const
 
 export const STAGE_DONE: Record<CaseStage, number> = {
   intake: 0,
@@ -26,7 +26,8 @@ export const STAGE_DONE: Record<CaseStage, number> = {
   human_review: 4,
   submit: 5,
   follow_up: 6,
-  closed: 7,
+  schedule: 7,
+  closed: 8,
 }
 
 export function initials(name: string | null) {

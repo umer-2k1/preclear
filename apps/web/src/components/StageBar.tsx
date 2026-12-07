@@ -2,7 +2,7 @@ import type { Case } from '@/lib/api'
 import { STAGE_DONE, STEPS } from '@/lib/caseStatus'
 import { cn } from '@/lib/utils'
 
-/** Seven small segments: done (teal), current (amber), failed (red), future (gray). */
+/** One small segment per step: done (teal), current (amber), failed (red), future (gray). */
 export function StageBar({ c }: { c: Case }) {
   const done = STAGE_DONE[c.stage]
   const failed = c.status === 'denied'

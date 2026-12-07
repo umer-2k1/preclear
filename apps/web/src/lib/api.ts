@@ -18,7 +18,7 @@ export type CaseStatus =
   | 'approved' | 'denied' | 'no_auth_needed' | 'closed'
 
 export type CaseStage =
-  | 'intake' | 'coverage' | 'evidence' | 'policy_match' | 'prepare' | 'human_review' | 'submit' | 'follow_up' | 'closed'
+  | 'intake' | 'coverage' | 'evidence' | 'policy_match' | 'prepare' | 'human_review' | 'submit' | 'follow_up' | 'schedule' | 'closed'
 
 export type Case = {
   id: string
@@ -62,6 +62,18 @@ export type CaseRequest = {
   supports: number
   prepared_at: string
   followup?: { kind: 'info_reply' | 'appeal'; reason: string; letter: string; evidence_ids: number[]; sent: boolean }
+  appointment?: Appointment
+}
+
+/** Booked by the scheduling agent after an approval (SPEC-013). */
+export type Appointment = {
+  status: 'booked' | 'proposed'
+  start: string
+  end: string
+  service: string
+  auth: string | null
+  ehr_ref: string | null
+  note?: string
 }
 
 export type ReviewItem = {
