@@ -93,7 +93,11 @@ def _save(case_id: str, policy: Policy | None, results: list[CriterionResult], c
             c.status, c.next_action = "missing_records", "Close documentation gaps"
             s.add_all(Task(case_id=case_id, kind="documentation_gap", title=f"Find documentation: {r.text}", owner="clinic")
                       for r in results if r.result != "met")
-        summary = {"policy_id": policy.id, **counts, "error": call["error"], "agent_run_id": run.id}
+        summary = {"policy_id": policy.id, "policy_title": policy.title, **counts, "error": call["error"],
+                   "agent_run_id": run.id,
+                   # what this run decided, so each card shows its own comparison (SPEC-014)
+                   "results": [{"text": r.text, "result": r.result, "evidence_ids": r.evidence_ids,
+                                "rationale": r.rationale} for r in results]}
         s.add(AuditEvent(case_id=case_id, actor=ACTOR, action="policy.matched", detail=summary))
         s.commit()
         return summary
