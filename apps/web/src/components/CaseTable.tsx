@@ -4,10 +4,14 @@ import { CoverageBadge } from '@/components/CoverageBadge'
 import { StageBar } from '@/components/StageBar'
 import { StatusPill } from '@/components/StatusPill'
 import type { Case } from '@/lib/api'
+import { CodeChip } from '@/components/case/CodeChip'
 import { STATUS, avatarColor, initials, sourceOf } from '@/lib/caseStatus'
+import { CODE_KIND, procedureText } from '@/lib/plain'
+
+const SOURCE = { epic: 'Epic EHR', hapi: 'Clinic EHR' } as const
 
 /** Columns that only show on wide screens, so the table fits without a sideways scroll. */
-const HIDE: Record<string, string> = { Progress: 'hidden 2xl:table-cell', 'Next action': 'hidden 2xl:table-cell' }
+const HIDE: Record<string, string> = { Progress: 'hidden 2xl:table-cell', 'Next step': 'hidden 2xl:table-cell' }
 
 export function CaseTable({ cases }: { cases: Case[] }) {
   const nav = useNavigate()
@@ -18,7 +22,7 @@ export function CaseTable({ cases }: { cases: Case[] }) {
     <div className="overflow-x-auto"><table className="w-full border-collapse text-[13px]">
       <thead>
         <tr className="bg-[#fbfbfa] text-left text-[11.5px] text-ink-3">
-          {['Case', 'Patient', 'Service', 'Payer', 'Progress', 'Status', 'Next action'].map((h) => (
+          {['Case', 'Patient', 'Test ordered', 'Insurer', 'Progress', 'Status', 'Next step'].map((h) => (
             <th key={h} className={`border-b border-[#efeeea] px-3.5 py-2.5 font-medium ${HIDE[h] ?? ''}`}>{h}</th>
           ))}
         </tr>
@@ -28,7 +32,7 @@ export function CaseTable({ cases }: { cases: Case[] }) {
           <tr key={c.id} onClick={() => nav(`/cases/${c.id}`)} className="cursor-pointer border-b border-[#efeeea] last:border-0 hover:bg-[#fcfcfa]">
             <td className="px-3.5 py-2.5 font-mono text-xs whitespace-nowrap">
               {c.id}
-              <div className="mt-0.5 text-[10.5px] text-ink-4 uppercase">{sourceOf(c.source_order_ref)}</div>
+              <div className="mt-0.5 font-sans text-[10.5px] text-ink-4">{SOURCE[sourceOf(c.source_order_ref)]}</div>
             </td>
             <td className="px-3.5 py-2.5">
               <div className="flex items-center gap-2.5">
@@ -39,10 +43,8 @@ export function CaseTable({ cases }: { cases: Case[] }) {
               </div>
             </td>
             <td className="max-w-64 px-3.5 py-2.5">
-              <div className="truncate">{c.service_display ?? c.service_code}</div>
-              <span className="rounded bg-st-gray-bg px-1.5 font-mono text-[11px] text-neutral-600">
-                {/^\d{5}$/.test(c.service_code) ? `CPT ${c.service_code}` : 'no CPT'}
-              </span>
+              <div className="truncate">{procedureText(c)}</div>
+              {/^\d{5}$/.test(c.service_code) && <CodeChip code={c.service_code} title={CODE_KIND.procedure} />}
             </td>
             <td className="px-3.5 py-2.5 whitespace-nowrap">
               {c.payer ?? <span className="text-st-amber">Unknown</span>}
@@ -50,7 +52,7 @@ export function CaseTable({ cases }: { cases: Case[] }) {
             </td>
             <td className={`px-3.5 py-2.5 ${HIDE.Progress}`}><StageBar c={c} /></td>
             <td className="px-3.5 py-2.5"><StatusPill tone={STATUS[c.status].tone}>{STATUS[c.status].label}</StatusPill></td>
-            <td className={`px-3.5 py-2.5 text-neutral-600 ${HIDE['Next action']}`}>{c.next_action ?? '-'}</td>
+            <td className={`px-3.5 py-2.5 text-neutral-600 ${HIDE['Next step']}`}>{c.next_action ?? '-'}</td>
           </tr>
         ))}
       </tbody>
