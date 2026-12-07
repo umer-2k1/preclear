@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-12-06 · **Commits:** 361 (300 target reached)
+**Last updated:** 2026-12-07 · **Commits:** 407 (300 target reached)
 
 ## Done
 - M0: accounts (Epic, Stedi, OpenCode Go, Neon), all tested.
@@ -17,6 +17,8 @@
 - SPEC-011 audit replay and cost: `/audit` replay player, tokens and estimated cost per agent and case (D-024).
 - SPEC-009 portal and browser agent: fictional Northwind Health portal in the API, Playwright agent by field label with cursor overlay and screenshots (D-025), `/browser` page and case panel. **M4 done.**
 - SPEC-012 demo snapshots: `scripts.snapshot` save, load, rewind; `api/demo/full-story` and `api/demo/portal-ready` (loaded now).
+- SPEC-013 order entry and scheduling: `/ehr` Order entry page (demo EHR, D-026) writes the doctor's order to HAPI and intake takes it at once; after an A1 the scheduling agent books the procedure as a FHIR Appointment. `seed_hapi --charts-only` gives charts with no orders.
+- UI: grids use `minmax(0,1fr)` so nothing runs off the screen at 860 to 1280 px; wide-only table columns.
 - Polish: dashboard KPIs (approved, cost per case), product tour (`/tour`), README.
 - GitHub: private repo `umer-2k1/preclear`, pushed.
 
@@ -29,7 +31,7 @@ pnpm dev:api            # uvicorn on :8080, uses api/.venv (Python 3.13)
 nvm use && pnpm install && pnpm dev:web   # Vite on :5173, proxies /api
 ```
 Tests: `cd api && .venv/bin/pytest` (unit) and `.venv/bin/pytest -m live` (Neon, sandboxes).
-Demo data: `cd api && .venv/bin/python -m scripts.seed_hapi`, then "Import orders" on the Dashboard.
+Live demo from the doctor's order: `reset_demo --yes`, `seed_hapi --charts-only`, then sign an order on `/ehr` and press Run agents on the case. Old way: `seed_hapi` (orders included), then "Import orders" on the Dashboard.
 
 ## In progress
 - Nothing.
@@ -46,7 +48,7 @@ All planned specs are done. Ideas for later (owner to choose):
 - Model choice for `vision` and `computer` roles (not Claude).
 
 ## Notes for the next agent
-- Demo reset: `cd api && .venv/bin/python -m scripts.reset_demo` is a dry run; `--yes` clears all cases and restarts at AUTH-1001. Last reset 2026-12-06. State now: AUTH-1001/1002 Epic (payer unknown, review); AUTH-1003 Maria approved via the Northwind portal (browser session 1); AUTH-1004 approved via PAS; AUTH-1005 missing records (PT evaluation gap); AUTH-1006 pended then approved after reply; AUTH-1007 denied then overturned on appeal; AUTH-1008 X-ray, no auth needed. Loaded now: snapshot `portal-ready` (same state, but AUTH-1003 waits at the submit gate). `scripts.snapshot load full-story --yes` gives the finished state.
+- Demo reset: `cd api && .venv/bin/python -m scripts.reset_demo` is a dry run; `--yes` clears all cases and restarts at AUTH-1001. Last reset 2026-12-06. State now: AUTH-1001/1002 Epic (payer unknown, review); AUTH-1003 Maria approved via the Northwind portal (browser session 1); AUTH-1004 approved via PAS; AUTH-1005 missing records (PT evaluation gap); AUTH-1006 pended then approved after reply; AUTH-1007 denied then overturned on appeal; AUTH-1008 X-ray, no auth needed. State on 2026-12-07: reset, then charts only (no open orders), ready for a live demo from the Order entry page. Snapshot `portal-ready` gives the old state with AUTH-1003 at the submit gate. `scripts.snapshot load full-story --yes` gives the finished state.
 - Commit small and push often. Real changes only.
 - Browser agent screenshots are in `api/data/screenshots/` (git-ignored). `reset_demo` does not delete them.
 - `pnpm-workspace.yaml` has a `minimumReleaseAgeExclude` for one font package, added by pnpm 12 during install.
