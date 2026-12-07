@@ -17,6 +17,7 @@ AGENT_NAME = {
     "prepare_agent": "Prepare agent",
     "submit_agent": "Submit agent",
     "followup_agent": "Follow-up agent",
+    "scheduling_agent": "Scheduling agent",
 }
 
 
@@ -179,7 +180,7 @@ def _submit(sent: dict | None, responded: dict, run: dict | None, calls: list[di
         "twice. " + how
     )}]
     parts += _tool_parts(calls)
-    outcome = {"A1": "Approved.", "A4": "Pended by the payer.", "A3": "Denied by the payer."}.get(d.get("review_action"), "")
+    outcome = {"A1": "Approved. The scheduling agent books the procedure next.", "A4": "Pended by the payer.", "A3": "Denied by the payer."}.get(d.get("review_action"), "")
     parts.append({"type": "text", "text": (
         f"Payer answered {d.get('review_action')} {d.get('display')}"
         + (f": {d['reason']}" if d.get("reason") else "") + f". Auth ref {d.get('preAuthRef')}. {outcome}"
@@ -199,6 +200,22 @@ def _followup(ev: dict, run: dict | None, calls: list[dict]) -> Msg:
         text = f"Drafted the {'appeal' if d.get('kind') == 'appeal' else 'reply'} citing {len(d.get('evidence_ids') or [])} facts. Waiting for human approval."
     else:
         text = f"The evidence does not answer the payer yet: {d.get('explanation')} Task sent to the clinic."
+    parts.append({"type": "text", "text": text})
+    return _msg(ev, parts, _run_meta(run))
+
+
+def _schedule(ev: dict, run: dict | None, calls: list[dict]) -> Msg:
+    d = ev["detail"]
+    parts: list[Part] = [{"type": "reasoning", "text": (
+        "The payer approved, so the procedure can be booked. Take the first weekday slot at 09:00 at least "
+        f"3 days ahead, then write the appointment to the EHR with the auth number {d.get('auth') or ''}.".rstrip()
+    )}]
+    parts += _tool_parts(calls)
+    when = d.get("start", "")[:16].replace("T", " at ")
+    if d.get("status") == "booked":
+        text = f"Booked {d.get('service')} on {when} ({d.get('ehr_ref', '').replace('hapi:', '')}). Case closed."
+    else:
+        text = f"Proposed {d.get('service')} on {when}. {d.get('note', '')}"
     parts.append({"type": "text", "text": text})
     return _msg(ev, parts, _run_meta(run))
 
@@ -239,6 +256,9 @@ def build_thread(case: dict, events: list[dict], runs: dict[int, dict], calls: d
         elif action == "followup.drafted":
             rid = ev["detail"].get("agent_run_id")
             out.append(_followup(ev, runs.get(rid), calls.get(rid, [])))
+        elif action == "appointment.booked":
+            rid = ev["detail"].get("agent_run_id")
+            out.append(_schedule(ev, runs.get(rid), calls.get(rid, [])))
         elif action == "document.added":
             out.append(_document(ev))
         elif action == "submission.failed":
