@@ -1741,7 +1741,7 @@
    "detail": {
     "channel": "pas",
     "idempotency_key": "AUTH-1004:a78e343c6c931863",
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit"
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$submit"
    },
    "screenshot_ref": null,
    "created_at": "2026-12-06T17:15:36.480910+00:00"
@@ -1770,7 +1770,7 @@
    "detail": {
     "channel": "pas",
     "idempotency_key": "AUTH-1006:87f091feaf7cdb8d",
-    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$submit"
+    "url": "http://localhost:8080/mock/pas/summit-choice/Claim/$submit"
    },
    "screenshot_ref": null,
    "created_at": "2026-12-06T17:15:44.315188+00:00"
@@ -1799,7 +1799,7 @@
    "detail": {
     "channel": "pas",
     "idempotency_key": "AUTH-1007:209b6bb2967c11b6",
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit"
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$submit"
    },
    "screenshot_ref": null,
    "created_at": "2026-12-06T17:15:52.978393+00:00"
@@ -1878,7 +1878,7 @@
     "channel": "pas",
     "kind": "info_reply",
     "idempotency_key": "AUTH-1006:37d8450d28687983",
-    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$followup"
+    "url": "http://localhost:8080/mock/pas/summit-choice/Claim/$followup"
    },
    "screenshot_ref": null,
    "created_at": "2026-12-06T17:22:54.900533+00:00"
@@ -1975,7 +1975,7 @@
     "channel": "pas",
     "kind": "appeal",
     "idempotency_key": "AUTH-1007:51dc52d111cba614",
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$followup"
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$followup"
    },
    "screenshot_ref": null,
    "created_at": "2026-12-06T17:23:54.491916+00:00"
@@ -2085,7 +2085,7 @@
      "ref": "NWH-B2B3DAEA",
      "code": "A1",
      "display": "Certified in total",
-     "url": "http://localhost:8000/portal/northwind/auth/NWH-B2B3DAEA",
+     "url": "http://localhost:8080/portal/northwind/auth/NWH-B2B3DAEA",
      "reason": null
     },
     "error": null
@@ -2102,7 +2102,7 @@
     "channel": "portal",
     "kind": "request",
     "idempotency_key": "AUTH-1003:57c8b773495910c7",
-    "url": "http://localhost:8000/portal/northwind/auth/NWH-B2B3DAEA"
+    "url": "http://localhost:8080/portal/northwind/auth/NWH-B2B3DAEA"
    },
    "screenshot_ref": null,
    "created_at": "2026-12-06T17:41:59.501005+00:00"
@@ -3122,7 +3122,7 @@
      "action": "open",
      "target": "Provider sign in",
      "value": null,
-     "url": "http://localhost:8000/portal/northwind/login",
+     "url": "http://localhost:8080/portal/northwind/login",
      "screenshot": "/api/screenshots/1/01.png"
     },
     {
@@ -3130,7 +3130,7 @@
      "action": "type",
      "target": "User ID",
      "value": "riverside.staff",
-     "url": "http://localhost:8000/portal/northwind/login",
+     "url": "http://localhost:8080/portal/northwind/login",
      "screenshot": "/api/screenshots/1/02.png"
     },
     {
@@ -3138,7 +3138,7 @@
      "action": "type",
      "target": "Password",
      "value": "••••••",
-     "url": "http://localhost:8000/portal/northwind/login",
+     "url": "http://localhost:8080/portal/northwind/login",
      "screenshot": "/api/screenshots/1/03.png"
     },
     {
@@ -3146,7 +3146,7 @@
      "action": "click",
      "target": "Sign in",
      "value": null,
-     "url": "http://localhost:8000/portal/northwind/login",
+     "url": "http://localhost:8080/portal/northwind/login",
      "screenshot": "/api/screenshots/1/04.png"
     },
     {
@@ -3154,7 +3154,7 @@
      "action": "click",
      "target": "New prior authorization",
      "value": null,
-     "url": "http://localhost:8000/portal/northwind/",
+     "url": "http://localhost:8080/portal/northwind/",
      "screenshot": "/api/screenshots/1/05.png"
     },
     {
@@ -3162,7 +3162,7 @@
      "action": "type",
      "target": "Member ID",
      "value": "HUMANA123",
-     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "url": "http://localhost:8080/portal/northwind/auth/new",
      "screenshot": "/api/screenshots/1/06.png"
     },
     {
@@ -3170,7 +3170,7 @@
      "action": "type",
      "target": "Patient date of birth",
      "value": "1987-09-12",
-     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "url": "http://localhost:8080/portal/northwind/auth/new",
      "screenshot": "/api/screenshots/1/07.png"
     },
     {
@@ -3178,7 +3178,7 @@
      "action": "type",
      "target": "Patient name",
      "value": "Maria Alvarez",
-     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "url": "http://localhost:8080/portal/northwind/auth/new",
      "screenshot": "/api/screenshots/1/08.png"
     },
     {
@@ -3186,7 +3186,7 @@
      "action": "type",
      "target": "Procedure code (CPT)",
      "value": "72148",
-     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "url": "http://localhost:8080/portal/northwind/auth/new",
      "screenshot": "/api/screenshots/1/09.png"
     },
     {
@@ -3194,7 +3194,7 @@
      "action": "type",
      "target": "Diagnosis code (ICD-10)",
      "value": "M54.16",
-     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "url": "http://localhost:8080/portal/northwind/auth/new",
      "screenshot": "/api/screenshots/1/10.png"
     },
     {
@@ -3202,7 +3202,7 @@
      "action": "type",
      "target": "Ordering provider NPI",
      "value": "1999999984",
-     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "url": "http://localhost:8080/portal/northwind/auth/new",
      "screenshot": "/api/screenshots/1/11.png"
     },
     {
@@ -3210,7 +3210,7 @@
      "action": "type",
      "target": "Clinical summary",
      "value": "To the utilization review team at Northwind Health PPO Gold:\n\nI am requesting prior authorization for an MRI of the lumb",
-     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "url": "http://localhost:8080/portal/northwind/auth/new",
      "screenshot": "/api/screenshots/1/12.png"
     },
     {
@@ -3218,7 +3218,7 @@
      "action": "click",
      "target": "Submit request",
      "value": null,
-     "url": "http://localhost:8000/portal/northwind/auth/new",
+     "url": "http://localhost:8080/portal/northwind/auth/new",
      "screenshot": "/api/screenshots/1/13.png"
     },
     {
@@ -3226,7 +3226,7 @@
      "action": "read",
      "target": "Decision",
      "value": "NWH-B2B3DAEA · Certified in total",
-     "url": "http://localhost:8000/portal/northwind/auth/NWH-B2B3DAEA",
+     "url": "http://localhost:8080/portal/northwind/auth/NWH-B2B3DAEA",
      "screenshot": "/api/screenshots/1/14.png"
     }
    ],
@@ -4489,7 +4489,7 @@
    "agent_run_id": 21,
    "tool": "pas.submit",
    "input": {
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit",
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$submit",
     "idempotency_key": "AUTH-1004:a78e343c6c931863"
    },
    "output": {
@@ -4507,7 +4507,7 @@
    "agent_run_id": 22,
    "tool": "pas.submit",
    "input": {
-    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$submit",
+    "url": "http://localhost:8080/mock/pas/summit-choice/Claim/$submit",
     "idempotency_key": "AUTH-1006:87f091feaf7cdb8d"
    },
    "output": {
@@ -4525,7 +4525,7 @@
    "agent_run_id": 23,
    "tool": "pas.submit",
    "input": {
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit",
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$submit",
     "idempotency_key": "AUTH-1007:209b6bb2967c11b6"
    },
    "output": {
@@ -4587,7 +4587,7 @@
    "agent_run_id": 26,
    "tool": "pas.submit",
    "input": {
-    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$followup",
+    "url": "http://localhost:8080/mock/pas/summit-choice/Claim/$followup",
     "idempotency_key": "AUTH-1006:37d8450d28687983"
    },
    "output": {
@@ -4671,7 +4671,7 @@
    "agent_run_id": 29,
    "tool": "pas.submit",
    "input": {
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$followup",
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$followup",
     "idempotency_key": "AUTH-1007:51dc52d111cba614"
    },
    "output": {
@@ -4832,7 +4832,7 @@
    "agent_run_id": 33,
    "tool": "portal.submit",
    "input": {
-    "url": "http://localhost:8000/portal/northwind/auth/NWH-B2B3DAEA",
+    "url": "http://localhost:8080/portal/northwind/auth/NWH-B2B3DAEA",
     "idempotency_key": "AUTH-1003:57c8b773495910c7"
    },
    "output": {

@@ -1741,7 +1741,7 @@
    "detail": {
     "channel": "pas",
     "idempotency_key": "AUTH-1004:a78e343c6c931863",
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit"
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$submit"
    },
    "screenshot_ref": null,
    "created_at": "2026-12-06T17:15:36.480910+00:00"
@@ -1770,7 +1770,7 @@
    "detail": {
     "channel": "pas",
     "idempotency_key": "AUTH-1006:87f091feaf7cdb8d",
-    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$submit"
+    "url": "http://localhost:8080/mock/pas/summit-choice/Claim/$submit"
    },
    "screenshot_ref": null,
    "created_at": "2026-12-06T17:15:44.315188+00:00"
@@ -1799,7 +1799,7 @@
    "detail": {
     "channel": "pas",
     "idempotency_key": "AUTH-1007:209b6bb2967c11b6",
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit"
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$submit"
    },
    "screenshot_ref": null,
    "created_at": "2026-12-06T17:15:52.978393+00:00"
@@ -1878,7 +1878,7 @@
     "channel": "pas",
     "kind": "info_reply",
     "idempotency_key": "AUTH-1006:37d8450d28687983",
-    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$followup"
+    "url": "http://localhost:8080/mock/pas/summit-choice/Claim/$followup"
    },
    "screenshot_ref": null,
    "created_at": "2026-12-06T17:22:54.900533+00:00"
@@ -1975,7 +1975,7 @@
     "channel": "pas",
     "kind": "appeal",
     "idempotency_key": "AUTH-1007:51dc52d111cba614",
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$followup"
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$followup"
    },
    "screenshot_ref": null,
    "created_at": "2026-12-06T17:23:54.491916+00:00"
@@ -4268,7 +4268,7 @@
    "agent_run_id": 21,
    "tool": "pas.submit",
    "input": {
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit",
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$submit",
     "idempotency_key": "AUTH-1004:a78e343c6c931863"
    },
    "output": {
@@ -4286,7 +4286,7 @@
    "agent_run_id": 22,
    "tool": "pas.submit",
    "input": {
-    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$submit",
+    "url": "http://localhost:8080/mock/pas/summit-choice/Claim/$submit",
     "idempotency_key": "AUTH-1006:87f091feaf7cdb8d"
    },
    "output": {
@@ -4304,7 +4304,7 @@
    "agent_run_id": 23,
    "tool": "pas.submit",
    "input": {
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$submit",
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$submit",
     "idempotency_key": "AUTH-1007:209b6bb2967c11b6"
    },
    "output": {
@@ -4366,7 +4366,7 @@
    "agent_run_id": 26,
    "tool": "pas.submit",
    "input": {
-    "url": "http://localhost:8000/mock/pas/summit-choice/Claim/$followup",
+    "url": "http://localhost:8080/mock/pas/summit-choice/Claim/$followup",
     "idempotency_key": "AUTH-1006:37d8450d28687983"
    },
    "output": {
@@ -4450,7 +4450,7 @@
    "agent_run_id": 29,
    "tool": "pas.submit",
    "input": {
-    "url": "http://localhost:8000/mock/pas/lakeshore-hmo/Claim/$followup",
+    "url": "http://localhost:8080/mock/pas/lakeshore-hmo/Claim/$followup",
     "idempotency_key": "AUTH-1007:51dc52d111cba614"
    },
    "output": {

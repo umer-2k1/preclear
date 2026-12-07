@@ -23,7 +23,7 @@
 ## How to run
 ```bash
 # API (terminal 1), from repo root
-pnpm dev:api            # uvicorn on :8000, uses api/.venv (Python 3.13)
+pnpm dev:api            # uvicorn on :8080, uses api/.venv (Python 3.13)
 
 # Web (terminal 2), Node 22 (see .nvmrc)
 nvm use && pnpm install && pnpm dev:web   # Vite on :5173, proxies /api
