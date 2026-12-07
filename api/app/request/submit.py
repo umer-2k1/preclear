@@ -15,6 +15,7 @@ from app.db import SessionLocal
 from sqlalchemy.orm.attributes import flag_modified
 
 from app.browser.agent import submit_on_portal
+from app.workflow import live
 from app.browser.form import portal_form
 from app.db.models import AgentRun, AuditEvent, BrowserSession, Case, EvidenceItem, PayerResponse, Submission, ToolCall
 from app.mock_payer.pas import review_action
@@ -172,12 +173,20 @@ async def _via_portal(case_id: str, claim: dict) -> tuple[str, dict | None, str 
     folder = get_settings().screenshots_dir / str(bs_id)
     steps: list[dict] = []
     url = f"{get_settings().portal_base_url}/{portal}"
+
+    def watch(event: str, data: dict) -> None:
+        live.publish(case_id, event, data)
+
+    watch("browser_started", {"session_id": bs_id, "portal": portal, "url": f"{url}/login"})
     try:
         form = portal_form(claim["request"], claim["coverage"])
-        result, steps = await submit_on_portal(form, folder, f"/api/screenshots/{bs_id}", on_step=None)
+        result, steps = await submit_on_portal(form, folder, f"/api/screenshots/{bs_id}", on_step=steps.append,
+                                               live=watch)
     except Exception as e:  # noqa: BLE001
         await asyncio.to_thread(_end_browser_session, case_id, bs_id, "error", steps, None, str(e)[:200])
+        watch("browser_finished", {"status": "error", "error": str(e)[:200]})
         return url, None, f"portal: {str(e)[:180]}"
     await asyncio.to_thread(_end_browser_session, case_id, bs_id, "done", steps, result, None)
+    watch("browser_finished", {"status": "done", "result": {"ref": result["ref"], "display": result["display"]}})
     return result["url"], {"code": result["code"], "display": result["display"], "reason": result["reason"],
                            "preAuthRef": result["ref"], "receipt": f"portal:{result['ref']}"}, None
