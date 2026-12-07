@@ -20,7 +20,7 @@ import { useCaseLive } from '@/components/thread/useCaseLive'
 import { Button } from '@/components/ui/button'
 import type { BrowserSession, CaseDetail } from '@/lib/api'
 import { STATUS, sourceOf } from '@/lib/caseStatus'
-import { CODE_KIND, diagnosisText, PLAIN_STATUS, procedureText } from '@/lib/plain'
+import { CODE_KIND, diagnosisText, plainNext, PLAIN_STATUS, procedureText } from '@/lib/plain'
 import type { ThreadMsg } from '@/lib/thread'
 import { useApi } from '@/lib/useApi'
 import { CaseSkeleton } from '@/components/case/CaseSkeleton'
@@ -94,7 +94,7 @@ export function CasePage() {
       )}
       {c.next_action && (
         <div className="mb-4 rounded-lg border border-line bg-white px-3.5 py-2.5 text-[13px]">
-          <span className="text-ink-3">Next step:</span> <b className="font-semibold">{c.next_action}</b>
+          <span className="text-ink-3">Next step:</span> <b className="font-semibold">{plainNext(c.next_action)}</b>
         </div>
       )}
 

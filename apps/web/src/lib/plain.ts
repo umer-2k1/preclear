@@ -58,3 +58,41 @@ export const WORKING: Record<string, string> = {
   follow_up: "Reading the insurer's answer…",
   schedule: 'Booking the appointment…',
 }
+
+/** The next step saved on a case, in plain words. Saved texts stay as they are; this only changes what people read. */
+const NEXT: Record<string, string> = {
+  'Check eligibility': 'The agents check the insurance',
+  'Gather clinical evidence': 'The agents read the patient chart',
+  'Get clinical notes': 'Get the doctor notes into the chart',
+  'Match payer policy': 'The agents compare the chart with the insurer rules',
+  'Re-check payer policy': 'The agents check the insurer rules again',
+  'Close documentation gaps': 'Get the missing record from the clinic',
+  'Prepare request': 'The agents write the request',
+  'Approve submission': 'Read the request and approve it',
+  'Edit request': 'Change the request, then approve it',
+  'Submit to payer': 'The agents send the request to the insurer',
+  'Submission failed: retry or check the payer': 'Sending failed. Try again, or check the insurer',
+  'Draft payer follow-up': 'The agents write the reply to the insurer',
+  'Approve reply to payer': 'Read the reply to the insurer and approve it',
+  'Approve appeal': 'Read the appeal and approve it',
+  'Edit the reply or add records': 'Change the reply, or add a record',
+  'Add records the payer asked for': 'Add the record the insurer asked for',
+  'Review denial and draft appeal': 'The agents write an appeal',
+  'No policy on file: review manually': 'No insurer rules on file. A person must check this case',
+  'Book the procedure': 'The agents book the test',
+  'Book the slot in Epic': 'Book the slot in the clinic system',
+  'Confirm coverage': 'Confirm the insurance',
+}
+
+export function plainNext(text: string | null): string | null {
+  if (!text) return null
+  if (NEXT[text]) return NEXT[text]
+  if (text.startsWith('Get records for payer: ')) return `Get the record the insurer asked for: ${text.slice(23)}`
+  if (text.startsWith('Payer unknown')) return 'Find the patient\'s insurer'
+  return text
+}
+
+/** Task titles: the policy agent saves "Find documentation: <rule>". */
+export function plainTask(title: string): string {
+  return title.startsWith('Find documentation: ') ? `Get the missing record. The insurer rule: ${title.slice(20)}` : title
+}

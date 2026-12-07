@@ -6,7 +6,7 @@ import { StatusPill } from '@/components/StatusPill'
 import type { Case } from '@/lib/api'
 import { CodeChip } from '@/components/case/CodeChip'
 import { STATUS, avatarColor, initials, sourceOf } from '@/lib/caseStatus'
-import { CODE_KIND, procedureText } from '@/lib/plain'
+import { CODE_KIND, plainNext, procedureText } from '@/lib/plain'
 
 const SOURCE = { epic: 'Epic EHR', hapi: 'Clinic EHR' } as const
 
@@ -52,7 +52,7 @@ export function CaseTable({ cases }: { cases: Case[] }) {
             </td>
             <td className={`px-3.5 py-2.5 ${HIDE.Progress}`}><StageBar c={c} /></td>
             <td className="px-3.5 py-2.5"><StatusPill tone={STATUS[c.status].tone}>{STATUS[c.status].label}</StatusPill></td>
-            <td className={`px-3.5 py-2.5 text-neutral-600 ${HIDE['Next step']}`}>{c.next_action ?? '-'}</td>
+            <td className={`px-3.5 py-2.5 text-neutral-600 ${HIDE['Next step']}`}>{plainNext(c.next_action) ?? '-'}</td>
           </tr>
         ))}
       </tbody>
