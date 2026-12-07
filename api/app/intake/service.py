@@ -72,5 +72,22 @@ async def scan(source: FhirSource) -> list[ScanResult]:
     return results
 
 
+async def ingest_order(source: FhirSource, order_id: str) -> ScanResult:
+    """Intake for one known order (a doctor just signed it). Reads by id, so search index lag does not matter."""
+    ref = f"{source.name}:ServiceRequest/{order_id}"
+    try:
+        order = await source.get(f"ServiceRequest/{order_id}")
+        pid = ((order.get("subject") or {}).get("reference") or "").split("/")[-1]
+        patient = await source.get(f"Patient/{pid}")
+        coverages = entries(await source.get("Coverage", {"patient": pid}), "Coverage")
+    except Exception as e:  # noqa: BLE001
+        return ScanResult(ref, "error", reason=str(e)[:200])
+    mapped = map_order(source.name, order, patient, coverages)
+    if isinstance(mapped, Skip):
+        return ScanResult(ref, "skipped", reason=mapped.reason)
+    outcome, case_id = await asyncio.to_thread(_save, mapped, source.name)
+    return ScanResult(ref, outcome, case_id=case_id, service=mapped.service_display)
+
+
 def list_cases(s: Session) -> list[Case]:
     return list(s.scalars(select(Case).order_by(Case.created_at.desc())))
