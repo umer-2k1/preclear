@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -7,7 +7,8 @@ from app.db import get_session
 from app.db.models import AgentRun, AuditEvent, Case, ToolCall
 from app.schemas import CaseOut
 from app.workflow.graph import GRAPH
-from app.workflow.stream import run_events
+from app.workflow import live
+from app.workflow.stream import RUNNING, sse, start_run
 from app.workflow.thread import build_thread
 
 router = APIRouter(prefix="/api", tags=["workflow"])
@@ -34,11 +35,24 @@ def case_thread(case_id: str, s: Session = Depends(get_session)) -> list[dict]:
 
 
 @router.post("/cases/{case_id}/run")
-def run_case(case_id: str, s: Session = Depends(get_session)) -> StreamingResponse:
-    """Run the LangGraph workflow on one case. Streams node events (text/event-stream)."""
+async def run_case(case_id: str, s: Session = Depends(get_session)) -> dict:
+    """Start the LangGraph workflow on one case in the background. Watch it on /live."""
     if not s.get(Case, case_id):
         raise HTTPException(404, f"case {case_id} not found")
-    return StreamingResponse(run_events(case_id), media_type="text/event-stream",
+    if not start_run(case_id):
+        return {"started": False, "message": "Agents are already working on this case."}
+    return {"started": True}
+
+
+@router.get("/cases/{case_id}/live")
+async def case_live(case_id: str, request: Request) -> StreamingResponse:
+    """Server-Sent Events for one case: runs and the browser agent, live (SPEC-015)."""
+    async def stream():
+        async for item in live.watch(case_id, running=case_id in RUNNING):
+            if await request.is_disconnected():
+                break
+            yield ": ping\n\n" if item is None else sse(*item)
+    return StreamingResponse(stream(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
