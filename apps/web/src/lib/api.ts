@@ -155,3 +155,22 @@ export type BrowserSession = {
   patient_name: string | null
   service_display: string | null
 }
+
+/** Demo EHR order entry (SPEC-013). */
+export type EhrPatient = {
+  mrn: string
+  name: string
+  gender: string
+  birth: string
+  payer: string
+  plan: string
+  member: string
+  icd: string
+  dx: string
+  requester: string
+  cpt: string
+}
+
+export type EhrDirectory = { patients: EhrPatient[]; procedures: { cpt: string; display: string }[] }
+
+export type SignedOrder = { order_ref: string; case_id: string | null; intake: string; reason: string | null }
