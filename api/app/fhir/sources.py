@@ -59,7 +59,7 @@ class HapiSource:
 
     def __init__(self, base: str | None = None) -> None:
         self.base = (base or get_settings().hapi_fhir_base).rstrip("/")
-        self.http = httpx.AsyncClient(timeout=30, headers={"Accept": "application/fhir+json"})
+        self.http = httpx.AsyncClient(timeout=30, headers={"Accept": "application/fhir+json", "Cache-Control": "no-cache"})  # fresh search results
 
     async def get(self, path: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
         r = await self.http.get(f"{self.base}/{path.lstrip('/')}", params=params)

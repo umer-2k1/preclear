@@ -61,7 +61,8 @@ class Ehr:
     def __init__(self, base: str | None = None) -> None:
         self.base = (base or get_settings().hapi_fhir_base).rstrip("/")
         self.http = httpx.AsyncClient(timeout=60, headers={"Content-Type": "application/fhir+json",
-                                                           "Accept": "application/fhir+json"})
+                                                           "Accept": "application/fhir+json",
+                                                           "Cache-Control": "no-cache"})  # skip HAPI's search cache
 
     async def aclose(self) -> None:
         await self.http.aclose()
