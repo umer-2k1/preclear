@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-12-07 · **Commits:** 407 (300 target reached)
+**Last updated:** 2026-12-07 · **Commits:** 431 (300 target reached)
 
 ## Done
 - M0: accounts (Epic, Stedi, OpenCode Go, Neon), all tested.
@@ -18,8 +18,9 @@
 - SPEC-009 portal and browser agent: fictional Northwind Health portal in the API, Playwright agent by field label with cursor overlay and screenshots (D-025), `/browser` page and case panel. **M4 done.**
 - SPEC-012 demo snapshots: `scripts.snapshot` save, load, rewind; `api/demo/full-story` and `api/demo/portal-ready` (loaded now).
 - SPEC-013 order entry and scheduling: `/ehr` Order entry page (demo EHR, D-026) writes the doctor's order to HAPI and intake takes it at once; after an A1 the scheduling agent books the procedure as a FHIR Appointment. `seed_hapi --charts-only` gives charts with no orders.
+- SPEC-014 plain-language UI (D-027): each agent step is a card in plain words on the case page. The Rules card puts each insurer rule next to the chart quotes, with met or missing and the reason. Codes show with their meaning. JSON stays behind "Technical details". Dashboard has four plain numbers.
 - UI: grids use `minmax(0,1fr)` so nothing runs off the screen at 860 to 1280 px; wide-only table columns.
-- Polish: dashboard KPIs (approved, cost per case), product tour (`/tour`), README.
+- Polish: product tour (`/tour`), README.
 - GitHub: private repo `umer-2k1/preclear`, pushed.
 
 ## How to run

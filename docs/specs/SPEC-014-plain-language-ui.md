@@ -1,6 +1,6 @@
 # SPEC-014 · Plain-language UI and agent cards
 
-- **Status:** in progress
+- **Status:** done
 - **Milestone:** M6
 - **Owner:** agent
 - **Related decisions:** D-019, D-027
@@ -27,9 +27,15 @@ Out: a separate presenter view.
 - Dashboard: 4 numbers (Needs your approval, Agents working, Approved, Missing records), cases as plain rows.
 
 ## Acceptance criteria
-- [ ] Unit tests: a card for each audit action, tone by outcome, no codes like A1 in the title or summary.
-- [ ] Case page shows no JSON until "Technical details" is opened.
-- [ ] Every ICD-10 and CPT code on the case page has a plain meaning next to it.
-- [ ] Checked in the browser at 1280 and 1024 px.
+- [x] Unit tests: a card for each audit action, tone by outcome, no codes like A1 in the title or summary.
+- [x] Case page shows no JSON until "Technical details" is opened.
+- [x] Every ICD-10 and CPT code on the case page has a plain meaning next to it.
+- [x] Checked in the browser at 1280 and 1024 px.
 
 ## Verification
+2026-12-07:
+- `test_plain_cards.py` passes (cards for each action, tones, no codes in titles). 103 unit tests pass. `tsc` passes.
+- Live run: reset, charts only, order signed for Maria (72148). The Rules agent card showed 3 of 4 rules met. The 6-week therapy rule showed red, with a plain reason next to the chart quotes.
+- Browser check at 1280 and 1024 px on Dashboard, Cases, Needs your approval, Insurer answers, Tour and the case page: no sideways scroll, no JSON on the page until "Technical details" is opened.
+- Dashboard shows four plain numbers. Status words, menu names, the activity feed and the tour use plain words. Codes show as chips with a tooltip next to their meaning.
+
