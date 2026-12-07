@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },
   server: {
-    // API runs on 8000 (pnpm dev:api from the repo root).
-    proxy: { '/api': 'http://localhost:8000' },
+    // API runs on 8080 (pnpm dev:api from the repo root).
+    proxy: { '/api': 'http://localhost:8080' },
   },
 })
