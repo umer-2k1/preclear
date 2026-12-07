@@ -1,5 +1,6 @@
 import { Page, PageHeader } from '@/components/PageHeader'
 import { useApi } from '@/lib/useApi'
+import { PanelSkeleton } from '@/components/Skeleton'
 
 type Graph = { nodes: string[]; edges: { source: string; target: string; conditional: boolean }[] }
 
@@ -22,7 +23,8 @@ export function WorkflowPage() {
     <Page>
       <PageHeader title="Workflow graph" subtitle="The LangGraph state machine every case runs through. Solid: always. Dashed: chosen by the router from the case stage and status." />
       {error && <p className="text-st-red">{error}</p>}
-      <div className="overflow-x-auto rounded-[10px] border border-line bg-white p-4 shadow-sm">
+      {!data && !error && <PanelSkeleton lines={5} />}
+      {data && <div className="overflow-x-auto rounded-[10px] border border-line bg-white p-4 shadow-sm">
         <svg width={width} height={260} className="block">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -50,8 +52,7 @@ export function WorkflowPage() {
             )
           })}
         </svg>
-      </div>
-      <p className="mt-3 text-xs text-ink-3">Policy match (SPEC-007) and human approval interrupts (SPEC-008) join this graph next.</p>
+      </div>}
     </Page>
   )
 }

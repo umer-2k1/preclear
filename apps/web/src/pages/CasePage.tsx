@@ -22,6 +22,8 @@ import { STATUS, sourceOf } from '@/lib/caseStatus'
 import { CODE_KIND, diagnosisText, PLAIN_STATUS, procedureText } from '@/lib/plain'
 import type { ThreadMsg } from '@/lib/thread'
 import { useApi } from '@/lib/useApi'
+import { CaseSkeleton } from '@/components/case/CaseSkeleton'
+import { RowsSkeleton } from '@/components/Skeleton'
 
 export function CasePage() {
   const { id = '' } = useParams()
@@ -38,7 +40,7 @@ export function CasePage() {
   const { run, running, line } = useCaseRun(id, refresh)
 
   if (error) return <Page><p className="text-st-red">Could not load {id}: {error}</p></Page>
-  if (!c) return <Page><p className="text-ink-3">Loading {id}…</p></Page>
+  if (!c) return <Page><CaseSkeleton /></Page>
 
   const openTasks = c.tasks.filter((t) => t.status === 'open')
   const noteFacts = c.evidence.filter((e) => e.source_type === 'document').length
@@ -92,7 +94,8 @@ export function CasePage() {
           <Panel icon={Workflow} title="What the agents did" meta={`${thread.data?.length ?? 0} steps`}>
             {thread.data?.length || running
               ? <CaseTimeline messages={thread.data ?? []} c={c} sessions={portal.data ?? []} running={running} line={line} />
-              : <div className="px-4 py-8 text-center text-ink-3">{thread.loading ? 'Loading…' : thread.error ? `Could not load the steps: ${thread.error}` : 'No agent steps yet. Press Run agents.'}</div>}
+              : thread.loading && !thread.data ? <RowsSkeleton rows={5} />
+              : <div className="px-4 py-8 text-center text-ink-3">{thread.error ? `Could not load the steps: ${thread.error}` : 'No agent steps yet. Press Run agents.'}</div>}
           </Panel>
           {c.request && (
             <Panel icon={FileText} title="The request for the insurer" meta="letter and data">

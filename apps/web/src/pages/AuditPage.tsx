@@ -8,6 +8,7 @@ import { Panel } from '@/components/case/Panel'
 import { Page, PageHeader } from '@/components/PageHeader'
 import type { Costs, Replay } from '@/lib/api'
 import { useApi } from '@/lib/useApi'
+import { KpiSkeleton, PanelSkeleton, RowsSkeleton } from '@/components/Skeleton'
 
 const STEP_MS = 700
 
@@ -20,6 +21,7 @@ export function AuditPage() {
     <Page>
       <PageHeader title="Audit replay" subtitle="Every agent step and person decision, in order. Costs are estimates at list price." />
       {costs.error && <p className="text-st-red">{costs.error}</p>}
+      {costs.loading && !costs.data && <KpiSkeleton />}
       {costs.data && (
         <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
           <Kpi label="Agent runs" value={String(costs.data.runs)} />
@@ -30,6 +32,7 @@ export function AuditPage() {
       )}
       <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
         <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
+          {costs.loading && !costs.data && <RowsSkeleton rows={5} avatar={false} />}
           {costs.data?.cases.map((c) => (
             <button
               key={c.case_id}
@@ -41,7 +44,7 @@ export function AuditPage() {
             </button>
           ))}
         </div>
-        {caseId ? <CaseReplay key={caseId} caseId={caseId} /> : <div className="text-ink-3">No agent runs yet.</div>}
+        {caseId ? <CaseReplay key={caseId} caseId={caseId} /> : costs.loading ? <PanelSkeleton lines={8} /> : <div className="text-ink-3">No agent runs yet.</div>}
       </div>
       {costs.data && (
         <div className="mt-4">
@@ -81,7 +84,7 @@ function CaseReplay({ caseId }: { caseId: string }) {
   }, [playing, n, steps.length])
 
   if (error) return <p className="text-st-red">{error}</p>
-  if (!data) return <div className="text-ink-3">Loading…</div>
+  if (!data) return <PanelSkeleton lines={8} />
   const play = () => {
     if (n >= steps.length) setShown(0)
     setPlaying(true)

@@ -6,6 +6,7 @@ import { ImportOrdersButton } from '@/components/ImportOrdersButton'
 import { Page, PageHeader } from '@/components/PageHeader'
 import type { AuditEvent, Case } from '@/lib/api'
 import { useApi } from '@/lib/useApi'
+import { KpiSkeleton, RowsSkeleton } from '@/components/Skeleton'
 
 function Kpi({ icon: Icon, label, value, note, tone }: { icon: LucideIcon; label: string; value: number | string; note: string; tone?: string }) {
   return (
@@ -40,23 +41,23 @@ export function DashboardPage() {
       />
       {cases.error && <p className="mb-4 text-st-red">API not reachable: {cases.error}</p>}
 
-      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+      {cases.loading && !cases.data ? <KpiSkeleton /> : <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Kpi icon={UserCheck} label="Needs your approval" value={count('needs_review')} note="Agents finished. You check and send." tone="text-st-amber" />
         <Kpi icon={Activity} label="Agents working" value={count('agent_working')} note={`${all.filter(OPEN).length} open cases, +${today} today`} />
         <Kpi icon={CircleCheck} label="Approved" value={count('approved')} note="Insurer said yes" tone="text-st-green" />
         <Kpi icon={FileWarning} label="Missing records" value={count('missing_records') + count('payer_pended')} note="The chart lacks a record the insurer needs" tone="text-st-red" />
-      </div>
+      </div>}
 
       <div className="grid grid-cols-1 gap-4 2xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
           <div className="flex items-center gap-2 border-b border-[#efeeea] px-3.5 py-3 font-semibold">Cases</div>
-          {cases.loading && !cases.data ? <div className="px-4 py-10 text-center text-ink-3">Loading cases…</div> : <CaseTable cases={all} />}
+          {cases.loading && !cases.data ? <RowsSkeleton rows={5} /> : <CaseTable cases={all} />}
         </div>
         <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
           <div className="flex items-center gap-2 border-b border-[#efeeea] px-3.5 py-3 font-semibold">
             <Activity className="size-[15px]" /> What the agents did last
           </div>
-          <ActivityFeed events={audit.data ?? []} />
+          {audit.loading && !audit.data ? <RowsSkeleton rows={5} /> : <ActivityFeed events={audit.data ?? []} />}
         </div>
       </div>
     </Page>

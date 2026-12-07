@@ -7,11 +7,12 @@ import type { Case } from '@/lib/api'
 import { STATUS, sourceOf } from '@/lib/caseStatus'
 import { useApi } from '@/lib/useApi'
 import { cn } from '@/lib/utils'
+import { RowsSkeleton } from '@/components/Skeleton'
 
 type Filter = 'all' | 'epic' | 'hapi' | Case['status']
 
 export function CasesPage() {
-  const { data, reload } = useApi<Case[]>('/cases')
+  const { data, loading, reload } = useApi<Case[]>('/cases')
   const [filter, setFilter] = useState<Filter>('all')
   const all = data ?? []
   const shown = all.filter((c) =>
@@ -43,7 +44,7 @@ export function CasesPage() {
         ))}
       </div>
       <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
-        <CaseTable cases={shown} />
+        {loading && !data ? <RowsSkeleton rows={6} /> : <CaseTable cases={shown} />}
       </div>
     </Page>
   )

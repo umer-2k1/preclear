@@ -7,6 +7,7 @@ import type { ReviewItem } from '@/lib/api'
 import { STATUS } from '@/lib/caseStatus'
 import { procedureText } from '@/lib/plain'
 import { useApi } from '@/lib/useApi'
+import { RowsSkeleton } from '@/components/Skeleton'
 
 const GATE: Record<ReviewItem['gate'], string> = {
   submit: 'Approve the request to send',
@@ -25,7 +26,7 @@ export function ReviewPage() {
       <PageHeader title="Review queue" subtitle={`${items.length} decisions waiting for a person. Agents stop here and never send without approval.`} />
       {error && <p className="text-st-red">{error}</p>}
       <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
-        {loading && !data && <div className="px-4 py-10 text-center text-ink-3">Loading…</div>}
+        {loading && !data && <RowsSkeleton rows={4} />}
         {!loading && !items.length && <div className="px-4 py-10 text-center text-ink-3">Nothing to review.</div>}
         {items.map((r) => (
           <Link key={r.id} to={`/cases/${r.case.id}`} className="flex items-center gap-3 border-b border-[#efeeea] px-3.5 py-3 last:border-0 hover:bg-[#fcfcfa]">

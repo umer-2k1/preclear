@@ -12,6 +12,7 @@ import { CODE_KIND, diagnosisText, procedureText } from '@/lib/plain'
 
 const PLAIN_PROC = (cpt: string, display: string) => procedureText({ service_code: cpt, service_display: display })
 import { useApi } from '@/lib/useApi'
+import { PanelSkeleton, RowsSkeleton } from '@/components/Skeleton'
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -61,6 +62,12 @@ export function OrderEntryPage() {
       <PageHeader title="Order entry"
         subtitle="The doctor's side, in a demo clinic system. The doctor signs an order here. Preclear's agents pick it up at once and open a case." />
       {error && <p className="text-st-red">{error}</p>}
+      {!p && !error && (
+        <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
+          <div className="self-start overflow-hidden rounded-[10px] border border-line bg-white shadow-sm"><RowsSkeleton rows={6} /></div>
+          <div className="flex flex-col gap-4"><PanelSkeleton lines={3} /><PanelSkeleton lines={5} /></div>
+        </div>
+      )}
       {p && (
         <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
           <div className="self-start overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">

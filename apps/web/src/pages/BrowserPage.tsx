@@ -7,6 +7,7 @@ import { Page, PageHeader } from '@/components/PageHeader'
 import { StatusPill } from '@/components/StatusPill'
 import type { BrowserSession } from '@/lib/api'
 import { useApi } from '@/lib/useApi'
+import { PanelSkeleton, RowsSkeleton } from '@/components/Skeleton'
 
 const TONE = { done: 'green', error: 'red', running: 'blue' } as const
 
@@ -20,7 +21,7 @@ export function BrowserPage() {
     <Page>
       <PageHeader title="Insurer websites" subtitle="Some insurers take requests only on their website. A browser agent signs in, fills the form like a person and saves a screenshot of each step." />
       {error && <p className="text-st-red">{error}</p>}
-      {loading && !data && <div className="text-ink-3">Loading…</div>}
+      {loading && !data && <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]"><div className="self-start overflow-hidden rounded-[10px] border border-line bg-white shadow-sm"><RowsSkeleton rows={3} avatar={false} /></div><PanelSkeleton lines={8} /></div>}
       {!loading && !rows.length && <div className="rounded-[10px] border border-line bg-white px-4 py-10 text-center text-ink-3">No website runs yet. Approve a Northwind Health case to start one.</div>}
       {current && (
         <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">

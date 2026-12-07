@@ -7,6 +7,7 @@ import type { Case } from '@/lib/api'
 import { STATUS } from '@/lib/caseStatus'
 import { procedureText } from '@/lib/plain'
 import { useApi } from '@/lib/useApi'
+import { RowsSkeleton } from '@/components/Skeleton'
 
 const ANSWER: Record<string, string> = { A1: 'Approved', A3: 'Denied', A4: 'More info' }
 
@@ -36,7 +37,7 @@ export function FollowUpPage() {
       <PageHeader title="Insurer answers" subtitle="What each insurer said. If it asks for more info, an agent writes a reply. If it says no, an agent writes an appeal. You approve both before they go." />
       {error && <p className="text-st-red">{error}</p>}
       <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
-        {loading && !data && <div className="px-4 py-10 text-center text-ink-3">Loading…</div>}
+        {loading && !data && <RowsSkeleton rows={4} />}
         {!loading && !rows.length && <div className="px-4 py-10 text-center text-ink-3">No insurer answers yet.</div>}
         {rows.map((r) => (
           <Link key={r.id} to={`/cases/${r.case.id}`} className="flex items-center gap-3 border-b border-[#efeeea] px-3.5 py-3 last:border-0 hover:bg-[#fcfcfa]">

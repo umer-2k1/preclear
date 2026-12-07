@@ -5,6 +5,7 @@ import { Page, PageHeader } from '@/components/PageHeader'
 import { StatusPill } from '@/components/StatusPill'
 import { Button } from '@/components/ui/button'
 import { api, type IntegrationCheck, type IntegrationsHealth } from '@/lib/api'
+import { Skeleton } from '@/components/Skeleton'
 
 const META: Record<IntegrationCheck['name'], { title: string; sub: string; logo: string; color: string; env: string }> = {
   epic: { title: 'Epic on FHIR', sub: 'EHR · FHIR R4 · backend app', logo: 'E', color: '#c8102e', env: 'Sandbox' },
@@ -63,8 +64,8 @@ export function IntegrationsPage() {
               </div>
               <dl className="mt-3 grid grid-cols-[90px_minmax(0,1fr)] gap-x-2 gap-y-1 text-xs">
                 <dt className="text-ink-3">Environment</dt><dd>{m.env}</dd>
-                <dt className="text-ink-3">Result</dt><dd className="break-words">{c.detail}</dd>
-                <dt className="text-ink-3">Latency</dt><dd>{c.latency_ms ? `${c.latency_ms} ms` : '-'}</dd>
+                <dt className="text-ink-3">Result</dt><dd className="break-words">{c.status ? c.detail : <Skeleton className="mt-1 h-2.5 w-28" />}</dd>
+                <dt className="text-ink-3">Latency</dt><dd>{c.status ? (c.latency_ms ? `${c.latency_ms} ms` : '-') : <Skeleton className="mt-1 h-2.5 w-12" />}</dd>
               </dl>
             </div>
           )
