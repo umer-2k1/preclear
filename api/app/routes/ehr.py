@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from app.fhir.demo_patients import DEMO
 from app.fhir.ehr import CATALOG, Ehr
 from app.fhir.sources import HapiSource
-from app.intake.service import scan
+from app.intake.service import ingest_order
 
 router = APIRouter(prefix="/api/ehr", tags=["ehr"])
 
@@ -16,17 +16,6 @@ class OrderIn(BaseModel):
     mrn: str
     cpt: str
     reason: str = Field(default="", max_length=1000)
-
-
-class _OnePatient(HapiSource):
-    """Intake over one patient only, so signing an order does not rescan the whole EHR."""
-
-    def __init__(self, pid: str) -> None:
-        super().__init__()
-        self.pid = pid
-
-    async def patient_ids(self) -> list[str]:
-        return [self.pid]
 
 
 @router.get("/patients")
@@ -49,7 +38,6 @@ async def sign_order(body: OrderIn) -> dict:
         raise HTTPException(404, "unknown patient")
     ehr = Ehr()
     try:
-        pid = await ehr.patient_id(body.mrn)
         order_id = await ehr.sign_order(body.mrn, body.cpt, body.reason.strip())
     except LookupError as e:
         raise HTTPException(409, str(e)) from e
@@ -58,12 +46,9 @@ async def sign_order(body: OrderIn) -> dict:
     finally:
         await ehr.aclose()
 
-    source = _OnePatient(pid)
+    source = HapiSource()
     try:
-        results = await scan(source)
+        hit = await ingest_order(source, order_id)
     finally:
         await source.aclose()
-    ref = f"hapi:ServiceRequest/{order_id}"
-    hit = next((r for r in results if r.order_ref == ref), None)
-    return {"order_ref": ref, "case_id": hit.case_id if hit else None,
-            "intake": hit.outcome if hit else "not_found", "reason": hit.reason if hit else None}
+    return {"order_ref": hit.order_ref, "case_id": hit.case_id, "intake": hit.outcome, "reason": hit.reason}
