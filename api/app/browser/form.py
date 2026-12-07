@@ -24,7 +24,9 @@ def portal_form(request: dict[str, Any], coverage: dict[str, Any] | None) -> lis
     letter = (request.get("letter") or "").strip()
     summary = letter if len(letter) <= SUMMARY_CHARS else letter[:SUMMARY_CHARS].rsplit(" ", 1)[0] + " …"
     return [
-        ("Member ID", (coverage or {}).get("member_id") or ""),
+        # The chart member ID, as in the request. The eligibility check ID is a clearinghouse test ID in the demo.
+        ("Member ID", ((request.get("x12_278") or {}).get("subscriber") or {}).get("member_id")
+         or (coverage or {}).get("member_id") or ""),
         ("Patient date of birth", patient.get("birthDate", "")),
         ("Patient name", name),
         ("Procedure code (CPT)", cpt),
