@@ -16,4 +16,4 @@ One spec per feature. Write the spec before the code. Template: [_template.md](_
 | [SPEC-010](SPEC-010-follow-up.md) | Follow-up: records, info requests, denials, appeals | M5 | done |
 | [SPEC-011](SPEC-011-audit-replay-cost.md) | Audit replay and cost tracking | M6 | done |
 | [SPEC-012](SPEC-012-demo-snapshots.md) | Record and replay demo snapshots | M6 | done |
-| [SPEC-013](SPEC-013-order-entry-scheduling.md) | Doctor order entry and procedure scheduling | M6 | in progress |
+| [SPEC-013](SPEC-013-order-entry-scheduling.md) | Doctor order entry and procedure scheduling | M6 | done |
