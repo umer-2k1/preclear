@@ -63,11 +63,12 @@ def card(action: str, d: dict, case: dict, eligibility: dict | None = None) -> d
             return _card("policy", "Looked for the insurer's rules", "No rules are on file for this test, so a person must review it.", "warn")
         met, n = d.get("met", 0), d.get("met", 0) + d.get("not_met", 0) + d.get("unknown", 0)
         gaps = n - met
+        extra = {"policy_title": d.get("policy_title"), "results": d.get("results")}
         if not gaps:
-            return _card("policy", "Compared the chart with the insurer's rules", f"All {n} rules are met.", "ok")
+            return _card("policy", "Compared the chart with the insurer's rules", f"All {n} rules are met.", "ok", **extra)
         return _card("policy", "Compared the chart with the insurer's rules",
                      f"{met} of {n} rules are met. {gaps} item{'s are' if gaps > 1 else ' is'} missing, so the clinic got a task to find it.",
-                     "bad")
+                     "bad", **extra)
     if action == "request.prepared":
         return _card("prepare", "Wrote the approval request",
                      f"A request and a letter, backed by {d.get('supports', 0)} facts from the chart. "
