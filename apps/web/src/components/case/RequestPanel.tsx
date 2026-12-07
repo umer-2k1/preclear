@@ -10,16 +10,16 @@ export function RequestPanel({ request }: { request: CaseRequest }) {
   return (
     <Tabs defaultValue={request.followup ? 'followup' : 'letter'} className="px-3.5 py-3">
       <TabsList>
-        {request.followup && <TabsTrigger value="followup">{request.followup.kind === 'appeal' ? 'Appeal' : 'Reply to payer'}</TabsTrigger>}
-        <TabsTrigger value="letter">Letter</TabsTrigger>
-        <TabsTrigger value="x12">X12 278</TabsTrigger>
-        <TabsTrigger value="pas">PAS bundle</TabsTrigger>
+        {request.followup && <TabsTrigger value="followup">{request.followup.kind === 'appeal' ? 'Appeal' : 'Reply to insurer'}</TabsTrigger>}
+        <TabsTrigger value="letter">Letter to insurer</TabsTrigger>
+        <TabsTrigger value="x12" title="X12 278: the standard electronic prior auth form">Electronic form</TabsTrigger>
+        <TabsTrigger value="pas" title="Da Vinci PAS bundle: the FHIR data package for the insurer">Data package</TabsTrigger>
       </TabsList>
       {request.followup && (
         <TabsContent value="followup">
-          <p className="mt-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900">Payer: {request.followup.reason}</p>
+          <p className="mt-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900">Insurer asked: {request.followup.reason}</p>
           <p className="mt-2 text-[13px] leading-relaxed whitespace-pre-wrap">{request.followup.letter}</p>
-          <p className="mt-1 text-[11px] text-ink-4">Cites evidence {request.followup.evidence_ids.join(', ')} · {request.followup.sent ? 'sent' : 'not sent yet'}</p>
+          <p className="mt-1 text-[11px] text-ink-4">Backed by {request.followup.evidence_ids.length} facts from the chart · {request.followup.sent ? 'sent' : 'not sent yet'}</p>
         </TabsContent>
       )}
       <TabsContent value="letter">
