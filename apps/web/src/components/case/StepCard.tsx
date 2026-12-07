@@ -10,6 +10,7 @@ import { ReasoningBlock } from '@/components/thread/ReasoningBlock'
 import { ToolCallCard } from '@/components/thread/ToolCallCard'
 import type { BrowserSession, CaseDetail, Evidence } from '@/lib/api'
 import type { StepCardData, ThreadMsg } from '@/lib/thread'
+import { diagnosisText, procedureText } from '@/lib/plain'
 import { cn } from '@/lib/utils'
 
 const ICON: Record<StepCardData['kind'], typeof Bot> = {
@@ -45,6 +46,22 @@ function Quotes({ items }: { items: Evidence[] }) {
   )
 }
 
+/** A row of small labelled facts, for steps whose result is a few values. */
+function Facts({ items }: { items: [string, string | null | undefined][] }) {
+  const shown = items.filter(([, v]) => v)
+  if (!shown.length) return null
+  return (
+    <dl className="mt-2.5 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2">
+      {shown.map(([k, v]) => (
+        <div key={k} className="rounded-lg bg-[#f7f6f3] px-3 py-2">
+          <dt className="text-[10.5px] font-semibold tracking-wide text-ink-4 uppercase">{k}</dt>
+          <dd className="mt-0.5 text-[13px] font-medium">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
 /** One agent step in plain words. The raw reasoning and tool calls sit behind "Technical details". */
 export function StepCard({ m, c, sessions, latestPolicy }: {
   m: ThreadMsg; c: CaseDetail; sessions: BrowserSession[]; latestPolicy: boolean
@@ -71,7 +88,27 @@ export function StepCard({ m, c, sessions, latestPolicy }: {
         </div>
         {card.summary && <p className="mt-0.5 text-[13px] leading-relaxed text-neutral-600">{card.summary}</p>}
 
+        {card.kind === 'intake' && (
+          <Facts items={[['Patient', c.patient_name], ['Test ordered', procedureText(c)],
+            ['Reason', c.diagnosis_codes.map((d) => diagnosisText(d)).filter(Boolean).join(', ') || null], ['Insurance', c.payer]]} />
+        )}
+        {card.kind === 'coverage' && c.coverage && (
+          <Facts items={[['Insurer', c.payer], ['Plan active', c.coverage.active ? 'Yes' : c.coverage.active === false ? 'No' : 'Not confirmed'],
+            ['Needs approval', { required: 'Yes', not_required: 'No', unknown: 'Not clear' }[c.coverage.decision]]]} />
+        )}
         {card.kind === 'evidence' && <Quotes items={evidence} />}
+        {card.kind === 'prepare' && c.request?.letter && (
+          <details className="mt-2.5 rounded-lg border border-line bg-white">
+            <summary className="cursor-pointer px-3 py-2 text-[12.5px] font-medium">Read the letter to the insurer</summary>
+            <p className="border-t border-[#efeeea] px-3 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap">{c.request.letter}</p>
+          </details>
+        )}
+        {card.kind === 'submit' && card.tone !== 'info' && (
+          <div className={cn('mt-2.5 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[13px] font-semibold',
+            card.tone === 'ok' ? 'bg-emerald-100 text-emerald-800' : card.tone === 'bad' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-900')}>
+            {card.tone === 'ok' ? 'Approved' : card.tone === 'bad' ? (card.title.includes('send') ? 'Not sent' : 'Denied') : 'More information requested'}
+          </div>
+        )}
         {card.kind === 'policy' && (card.results?.length || latestPolicy) && (
           <RuleCompare title={card.policy_title} evidence={c.evidence}
             results={card.results?.length ? card.results : c.requirements.map((r) => ({ text: r.text, result: r.result, evidence_ids: r.evidence_ids, rationale: r.rationale }))} />
