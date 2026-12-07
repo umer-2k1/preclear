@@ -1,6 +1,6 @@
 # Preclear
 
-Preclear is a prior authorization agent for specialty clinics. A team of agents takes a new order from the EHR, checks if the payer needs prior auth, collects evidence from the chart, matches it to the payer's criteria, writes the request and sends it. A person approves every send. When the payer pends or denies, the agents draft the reply or the appeal.
+Preclear is a prior authorization agent for specialty clinics. A doctor signs an order in the EHR. A team of agents takes the new order, checks if the payer needs prior auth, collects evidence from the chart, matches it to the payer's criteria, writes the request and sends it. A person approves every send. When the payer pends or denies, the agents draft the reply or the appeal.
 
 This is a demo. Patients are synthetic and the payers are fictional. The integrations are real sandboxes where a free one exists.
 
@@ -16,6 +16,7 @@ This is a demo. Patients are synthetic and the payers are fictional. The integra
 | 6 | Human gate | A reviewer approves or rejects. Nothing is sent before that | Review row in Postgres |
 | 7 | Submit | Sends once (idempotency key). PAS payers get an API call; payers with no API get a browser agent on their portal | Mock PAS API and a fictional portal in this API, Playwright |
 | 8 | Follow-up | Answers a pend (A4) or appeals a denial (A3) from evidence, or asks the clinic for missing records | X12 306 review action codes |
+| 9 | Scheduling | After an approval, books the procedure in the EHR with the auth number | FHIR Appointment on HAPI (rule-based, no model) |
 
 Every agent run, tool call, human decision and payer answer goes into an append-only audit log. The Audit page replays a case step by step with tokens and estimated cost.
 
@@ -23,6 +24,7 @@ Every agent run, tool call, human decision and payer answer goes into an append-
 
 - **Dashboard**: cases, KPIs, live agent activity. "Import orders" runs intake and the first agents.
 - **Case**: the agent thread (reasoning, tool calls, results), criteria, request (letter, X12 278, PAS bundle), evidence, tasks, approval bar, payer answer, portal session replay.
+- **Order entry** (demo EHR): the doctor's side. Pick a patient and a procedure, then sign the order.
 - **Review queue**, **Payer follow-up**, **Browser sessions**, **Workflow graph**, **Audit replay**, **Integrations**, and a **Product tour** that links each step to a demo case.
 
 ## Stack
@@ -69,11 +71,32 @@ pnpm dev:api
 pnpm dev:web
 ```
 
-Open http://localhost:5173. To load demo data, seed the synthetic patients and then click "Import orders" on the Dashboard:
+Open http://localhost:5173.
+
+### Live demo, from the doctor's order to the booked MRI
+
+Start from an empty database, and seed the patient charts with no orders:
 
 ```bash
-cd api && .venv/bin/python -m scripts.seed_hapi
+cd api && .venv/bin/python -m scripts.reset_demo --yes
 ```
+
+```bash
+cd api && .venv/bin/python -m scripts.seed_hapi --charts-only
+```
+
+1. **Order entry**: Maria Alvarez is selected. Click **Sign order**, then open the new case.
+2. Click **Run agents**. Coverage, evidence and policy match run. The policy agent finds a gap: only 4 of 6 weeks of therapy are in the chart.
+3. In **Add outside record**, add the note from the other clinic (the text is below), then click **Run agents**. All criteria are met, and the request waits at the gate.
+4. Click **Approve**, then **Run agents**. The browser agent submits on the payer portal (A1), and the scheduling agent books the MRI.
+
+Outside note for step 3:
+
+```
+Lakeview Physical Therapy progress note dated 2026-10-16. Patient Maria Alvarez. Completed physical therapy weeks 5 and 6; total 6 weeks of physical therapy since 2026-09-04 with home exercise program. Radicular pain persists, no lasting relief. Continues naproxen.
+```
+
+To seed all scenario orders at once instead, run `seed_hapi` without `--charts-only` and click "Import orders" on the Dashboard.
 
 To load a recorded demo without calling any sandbox or model (`portal-ready` stops Maria's case at the approval gate; `full-story` has every path finished):
 
