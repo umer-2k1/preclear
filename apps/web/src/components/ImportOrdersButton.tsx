@@ -24,10 +24,10 @@ export function ImportOrdersButton({ onDone }: { onDone: () => void }) {
       const matched = Object.keys(await postJson<Record<string, unknown>>('/policy/run', {})).length
       setMsg(
         [
-          ...res.map((r) => `${r.source === 'epic' ? 'Epic' : 'Demo EHR'}: ${r.created} new, ${r.duplicate} existing, ${r.skipped} skipped${r.error ? `, ${r.error} errors` : ''}`),
-          `Eligibility: ${checked} checked`,
-          `Evidence: ${gathered} cases`,
-          `Policy: ${matched} cases`,
+          ...res.map((r) => `${r.source === 'epic' ? 'Epic test system' : 'Clinic system'}: ${r.created} new${r.error ? `, ${r.error} failed` : ''}`),
+          `Insurance checked: ${checked}`,
+          `Charts read: ${gathered}`,
+          `Rules checked: ${matched}`,
         ].join(' · '),
       )
       onDone()
@@ -41,9 +41,10 @@ export function ImportOrdersButton({ onDone }: { onDone: () => void }) {
   return (
     <div className="flex items-center gap-3">
       {msg && <span className="text-xs text-ink-3">{msg}</span>}
-      <Button size="sm" onClick={run} disabled={busy} className="bg-neutral-900 text-white hover:bg-neutral-800">
+      <Button size="sm" variant="outline" onClick={run} disabled={busy}
+        title="Reads all open orders from the Epic test system and the clinic system. For the live demo, sign an order on Order entry instead.">
         {busy ? <Loader2 className="animate-spin" /> : <DownloadCloud />}
-        {busy ? 'Reading orders…' : 'Import orders'}
+        {busy ? 'Reading orders…' : 'Import all open orders'}
       </Button>
     </div>
   )
