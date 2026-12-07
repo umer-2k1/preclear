@@ -1,0 +1,82 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#1c1b19; overflow:hidden; }
+.abs { position:absolute; }
+.card { position:absolute; background:#fff; border:1.5px solid #e8e7e3; border-radius:28px; box-shadow:0 30px 80px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.04); }
+.title { position:absolute; left:0; right:0; text-align:center; font-weight:900; letter-spacing:-0.045em; line-height:1.02; }
+.accent { color:#0f766e; }
+.muted { color:#86847d; }
+.pill { display:inline-flex; align-items:center; gap:14px; border-radius:999px; font-weight:700; }
+.ico { display:inline-grid; place-items:center; border-radius:50%; flex:none; }
+.word { display:inline-block; }
+.cursor { position:absolute; width:84px; height:112px; z-index:50; }
+
+
+#bk-wrap { position:absolute; inset:0; }
+#bk-teal { position:absolute; inset:0; background:#0f766e; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:40px; }
+#bk-circle { width:300px; height:300px; border-radius:50%; background:#fff; display:grid; place-items:center; }
+#bk-ap { font-size:170px; font-weight:900; letter-spacing:-0.05em; color:#fff; line-height:1; }
+#bk-title { top:110px; font-size:110px; }
+#bk-table { left:210px; top:300px; width:1500px; padding:20px 0; }
+.tr { display:grid; grid-template-columns:1.1fr 1fr 1fr 1.05fr; align-items:center; padding:26px 50px; font-size:34px; font-weight:700; }
+.th { font-size:28px; color:#86847d; text-transform:uppercase; letter-spacing:.06em; border-bottom:1.5px solid #e8e7e3; padding-top:16px; padding-bottom:20px; }
+.dim { color:#b9b7b0; }
+#bk-main { background:#f6fbfa; border-top:1.5px solid #e8e7e3; border-bottom:1.5px solid #e8e7e3; }
+.st { position:relative; height:60px; }
+.st > span { position:absolute; left:0; top:0; height:60px; padding:0 26px; border-radius:999px; font-size:30px; white-space:nowrap; }
+#bk-s1 { background:#fef3c7; color:#b45309; }
+#bk-s2 { background:#dcfce7; color:#15803d; }
+#bk-s3 { background:#0f766e; color:#fff; }
+#bk-cal { left:1110px; top:740px; width:600px; padding:30px 36px; display:flex; gap:30px; align-items:center; }
+#bk-cal .day { width:120px; border-radius:18px; overflow:hidden; text-align:center; border:2px solid #e8e7e3; flex:none; }
+#bk-cal .day .m { background:#dc2626; color:#fff; font-size:28px; font-weight:900; padding:6px 0; }
+#bk-cal .day .n { font-size:58px; font-weight:900; padding:6px 0 8px; }
+#bk-cal .t { font-size:40px; font-weight:900; letter-spacing:-0.03em; }
+#bk-cal .s { font-size:28px; color:#86847d; margin-top:4px; }
+
+  </style>
+  <div id="root" data-composition-id="booked" data-width="1920" data-height="1080">
+    <div id="bk-wrap">
+    <div id="bk-title" class="title">From order to <span class="accent">booked</span> MRI.</div>
+    <div id="bk-table" class="card">
+      <div class="tr th"><span>Patient</span><span>Test</span><span>Insurer</span><span>Status</span></div>
+      <div class="tr dim"><span>James Okafor</span><span>CT, chest</span><span>Northwind</span><span>Booked</span></div>
+      <div id="bk-main" class="tr"><span>Maria Alvarez</span><span>MRI, lower back</span><span>Northwind</span><div class="st"><span id="bk-s1" class="pill">Waiting on insurer</span><span id="bk-s2" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Approved</span><span id="bk-s3" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>MRI booked</span></div></div>
+      <div class="tr dim"><span>Priya Raman</span><span>Physical therapy</span><span>Harbor Health</span><span>Approved</span></div>
+    </div>
+    <div id="bk-cal" class="card"><div class="day"><div class="m">DEC</div><div class="n">10</div></div><div><div class="t">Thu, 9:00 AM</div><div class="s">MRI, lower back · Radiology</div></div></div>
+    </div>
+    <div id="bk-teal"><div id="bk-circle"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:170px;height:170px"><path id="bk-tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div id="bk-ap">Approved.</div></div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const typeIn = (sel, text, at, dur) => {
+        const el = document.querySelector(sel); const p = { n: 0 };
+        tl.fromTo(p, { n: 0 }, { n: text.length, duration: dur, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(p.n)); } }, at);
+      };
+      const count = (sel, from, to, at, dur, fmt) => {
+        const el = document.querySelector(sel); const p = { v: from };
+        tl.fromTo(p, { v: from }, { v: to, duration: dur, ease: "none", onUpdate: () => { el.textContent = fmt(p.v); } }, at);
+      };
+
+      tl.fromTo("#bk-circle", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.2);
+      tl.fromTo("#bk-tick", { strokeDasharray: 30, strokeDashoffset: 30 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 0.5);
+      tl.fromTo("#bk-ap", { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.6);
+      tl.fromTo("#bk-teal", { yPercent: 0 }, { yPercent: -100, duration: 0.5, ease: "power3.in" }, 1.6);
+      tl.fromTo("#bk-table", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 1.8);
+      tl.fromTo("#bk-title", { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 2.3);
+      tl.fromTo("#bk-s2", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 3.0);
+      tl.fromTo("#bk-s1", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 3.0);
+      tl.fromTo("#bk-s3", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 4.5);
+      tl.fromTo("#bk-s2", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 4.5);
+      tl.fromTo("#bk-main", { backgroundColor: "#f6fbfa" }, { keyframes: [{ backgroundColor: "#ccfbf1", duration: 0.15 }, { backgroundColor: "#f6fbfa", duration: 0.6 }] }, 4.5);
+      tl.fromTo("#bk-cal", { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 5.0);
+      tl.fromTo("#bk-wrap", { x: 0, opacity: 1, filter: "blur(0px)" }, { x: -500, opacity: 0, filter: "blur(18px)", duration: 0.3, ease: "power3.in" }, 6.7);
+
+      window.__timelines["booked"] = tl;
+    })();
+  </script>
+</template>
