@@ -85,10 +85,12 @@ cd api && .venv/bin/python -m scripts.reset_demo --yes
 cd api && .venv/bin/python -m scripts.seed_hapi --charts-only
 ```
 
-1. **Order entry**: Maria Alvarez is selected. Click **Sign order**, then open the new case.
-2. Click **Run agents**. Coverage, evidence and policy match run. The policy agent finds a gap: only 4 of 6 weeks of therapy are in the chart.
-3. In **Add outside record**, add the note from the other clinic (the text is below), then click **Run agents**. All criteria are met, and the request waits at the gate.
-4. Click **Approve**, then **Run agents**. The browser agent submits on the payer portal (A1), and the scheduling agent books the MRI.
+1. **Order entry**: Maria Alvarez is selected. Click **Sign order**, then open the new case. The agents start by themselves.
+2. Coverage, evidence and policy match run. The policy agent finds a gap: only 4 of 6 weeks of therapy are in the chart.
+3. In **Add outside record**, add the note from the other clinic (the text is below). The agents continue by themselves: all criteria are met, and the request waits for approval.
+4. Click **Live preview**, then **Approve**. Watch the browser agent fill the payer portal live (A1). Then the scheduling agent books the MRI.
+
+The full script with what to say at each step is in [docs/demo-script.md](docs/demo-script.md).
 
 Outside note for step 3:
 
