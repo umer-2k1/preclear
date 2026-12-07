@@ -1,4 +1,4 @@
-import { BookOpen, Bot, ChevronRight, Database, FileText, Globe, Network, Send, Wrench } from 'lucide-react'
+import { BookOpen, Bot, CalendarCheck, ChevronRight, Database, FileText, Globe, Network, Send, Wrench } from 'lucide-react'
 
 const TOOL: Record<string, { label: string; Icon: typeof Wrench; cls: string }> = {
   'fhir.read': { label: 'FHIR read', Icon: Database, cls: 'text-sky-600 bg-sky-50' },
@@ -12,6 +12,7 @@ const TOOL: Record<string, { label: string; Icon: typeof Wrench; cls: string }> 
   'pas.submit': { label: 'PAS Claim/$submit', Icon: Send, cls: 'text-emerald-700 bg-emerald-50' },
   'portal.submit': { label: 'Browser agent · payer portal', Icon: Globe, cls: 'text-teal-700 bg-teal-50' },
   'llm.followup': { label: 'LLM reply / appeal', Icon: Bot, cls: 'text-violet-700 bg-violet-50' },
+  'ehr.book_appointment': { label: 'EHR · book appointment', Icon: CalendarCheck, cls: 'text-emerald-700 bg-emerald-50' },
 }
 
 function toolInfo(name: string) {

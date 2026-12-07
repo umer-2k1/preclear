@@ -9,6 +9,7 @@ const NODE_LABEL: Record<string, string> = {
   prepare: 'Prepare agent is building the PAS request and letter…',
   submit: 'Submit agent is sending to the payer…',
   follow_up: 'Follow-up agent is reading the payer answer…',
+  schedule: 'Scheduling agent is booking the procedure…',
 }
 
 /** Runs the LangGraph workflow on a case and reports live progress. */
