@@ -1,16 +1,8 @@
 import { useCallback, useState } from 'react'
 
+import { WORKING } from '@/lib/plain'
 import { streamRun } from '@/lib/thread'
 
-const NODE_LABEL: Record<string, string> = {
-  coverage: 'Coverage agent is checking eligibility with Stedi…',
-  evidence: 'Evidence agent is reading the chart and notes…',
-  policy_match: 'Policy agent is checking payer criteria…',
-  prepare: 'Prepare agent is building the PAS request and letter…',
-  submit: 'Submit agent is sending to the payer…',
-  follow_up: 'Follow-up agent is reading the payer answer…',
-  schedule: 'Scheduling agent is booking the procedure…',
-}
 
 /** Runs the LangGraph workflow on a case and reports live progress. */
 export function useCaseRun(caseId: string, onChange: () => void) {
@@ -19,21 +11,21 @@ export function useCaseRun(caseId: string, onChange: () => void) {
 
   const run = useCallback(async () => {
     setRunning(true)
-    setLine('Starting workflow…')
+    setLine('Starting the agents…')
     let failed = false
     try {
       await streamRun(caseId, (e) => {
-        if (e.event === 'node_started') setLine(NODE_LABEL[e.data.node] ?? `${e.data.node} running…`)
+        if (e.event === 'node_started') setLine(WORKING[e.data.node] ?? 'Working…')
         if (e.event === 'node_finished') onChange()
         if (e.event === 'error') {
           failed = true
-          setLine(`Run failed: ${e.data.message}`)
+          setLine(`Stopped: ${e.data.message}`)
         }
         if (e.event === 'run_finished' && !failed)
-          setLine(e.data.steps.length ? `Done: ${e.data.steps.join(' → ')}. Stopped at ${e.data.stage.replace('_', ' ')}.` : 'Nothing to run: the case waits on a person or a later step.')
+          setLine(e.data.steps.length ? null : 'Nothing to do right now. The case is waiting for a person.')
       })
     } catch (err) {
-      setLine(`Run failed: ${err}`)
+      setLine(`Stopped: ${err}`)
     } finally {
       setRunning(false)
       onChange()

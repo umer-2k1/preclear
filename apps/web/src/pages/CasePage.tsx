@@ -1,27 +1,25 @@
-import { Activity, ArrowLeft, ClipboardList, FilePlus2, FileSearch, FileText, Globe, ListChecks, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
+import { ArrowLeft, ClipboardList, FilePlus2, FileSearch, FileText, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
-import { ActivityFeed } from '@/components/ActivityFeed'
 import { AddRecordForm } from '@/components/case/AddRecordForm'
 import { AppointmentCard } from '@/components/case/AppointmentCard'
 import { ApprovalBar } from '@/components/case/ApprovalBar'
-import { BrowserReplay } from '@/components/browser/BrowserReplay'
 import { CoverageCard } from '@/components/case/CoverageCard'
-import { CriteriaChecklist } from '@/components/case/CriteriaChecklist'
 import { EvidenceList } from '@/components/case/EvidenceList'
 import { Panel } from '@/components/case/Panel'
-import { PayerResponseCard } from '@/components/case/PayerResponseCard'
+import { CaseProgress } from '@/components/case/CaseProgress'
+import { CaseTimeline } from '@/components/case/CaseTimeline'
+import { CodeChip } from '@/components/case/CodeChip'
 import { RequestPanel } from '@/components/case/RequestPanel'
 import { TaskList } from '@/components/case/TaskList'
 import { Page } from '@/components/PageHeader'
-import { StageBar } from '@/components/StageBar'
 import { StatusPill } from '@/components/StatusPill'
-import { AgentThread } from '@/components/thread/AgentThread'
 import { useCaseRun } from '@/components/thread/useCaseRun'
 import { Button } from '@/components/ui/button'
 import type { BrowserSession, CaseDetail } from '@/lib/api'
 import { STATUS, sourceOf } from '@/lib/caseStatus'
+import { CODE_KIND, diagnosisText, PLAIN_STATUS, procedureText } from '@/lib/plain'
 import type { ThreadMsg } from '@/lib/thread'
 import { useApi } from '@/lib/useApi'
 
@@ -54,68 +52,60 @@ export function CasePage() {
       </Link>
       <div className="mb-4.5 flex flex-wrap items-end gap-3">
         <div>
-          <div className="font-mono text-xs text-ink-3">{c.id} · {sourceOf(c.source_order_ref).toUpperCase()}</div>
+          <div className="text-xs text-ink-3">Case {c.id} · order from the {sourceOf(c.source_order_ref) === 'epic' ? 'Epic' : 'clinic'} EHR</div>
           <h1 className="text-xl font-semibold tracking-tight">{c.patient_name ?? 'Unknown patient'}</h1>
-          <p className="mt-0.5 text-ink-3">
-            {c.service_display ?? c.service_code}
-            {/^\d{5}$/.test(c.service_code) && <span className="ml-1.5 font-mono text-xs">CPT {c.service_code}</span>}
-            {c.diagnosis_codes.length > 0 && <span className="ml-1.5 font-mono text-xs">· {c.diagnosis_codes.join(', ')}</span>}
+          <p className="mt-1 text-[13.5px]">
+            <span className="text-ink-3">Test:</span> {procedureText(c)}
+            {/^\d{5}$/.test(c.service_code) && <CodeChip code={c.service_code} title={CODE_KIND.procedure} />}
           </p>
+          {c.diagnosis_codes.length > 0 && (
+            <p className="mt-0.5 text-[13.5px]">
+              <span className="text-ink-3">Reason:</span> {c.diagnosis_codes.map((d) => diagnosisText(d)).filter(Boolean).join(', ') || 'See the chart'}
+              {c.diagnosis_codes.map((d) => <CodeChip key={d} code={d} title={CODE_KIND.diagnosis} />)}
+            </p>
+          )}
         </div>
         <div className="ml-auto flex items-center gap-3">
-          <StageBar c={c} />
-          <StatusPill tone={STATUS[c.status].tone}>{STATUS[c.status].label}</StatusPill>
+          <StatusPill tone={STATUS[c.status].tone}>{PLAIN_STATUS[c.status]}</StatusPill>
           <Button size="sm" onClick={run} disabled={running || !canRun} className="bg-neutral-900 text-white hover:bg-neutral-800"
             title={canRun ? 'Run the LangGraph workflow' : 'No agent step is waiting on this case'}>
             {running ? <Loader2 className="animate-spin" /> : <Play />} {running ? 'Agents working…' : 'Run agents'}
           </Button>
         </div>
       </div>
-      <PayerResponseCard audit={c.audit} />
+      <div className="mb-4 rounded-[10px] border border-line bg-white px-4 pt-3.5 pb-3 shadow-sm">
+        <CaseProgress c={c} live={running} />
+      </div>
       {c.request?.appointment && <AppointmentCard a={c.request.appointment} />}
       {c.status === 'needs_review' && c.request && (c.stage === 'human_review' || c.stage === 'follow_up') && (
         <ApprovalBar caseId={c.id} onDone={refresh}
-          label={c.stage === 'follow_up' ? (c.request.followup?.kind === 'appeal' ? 'Send appeal to payer' : 'Send reply to payer') : 'Submit request to payer'} />
+          label={c.stage === 'follow_up' ? (c.request.followup?.kind === 'appeal' ? 'Send the appeal to the insurer' : 'Send the reply to the insurer') : 'Send the request to the insurer'} />
       )}
       {c.next_action && (
         <div className="mb-4 rounded-lg border border-line bg-white px-3.5 py-2.5 text-[13px]">
-          <span className="text-ink-3">Next action:</span> <b className="font-semibold">{c.next_action}</b>
+          <span className="text-ink-3">Next step:</span> <b className="font-semibold">{c.next_action}</b>
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col gap-4">
-          <Panel icon={Workflow} title="Agent thread" meta={`${thread.data?.length ?? 0} steps · LangGraph`}>
-            {line && (
-              <div className="flex items-center gap-2 border-b border-[#efeeea] bg-brand-bg px-3.5 py-2 text-[12.5px] text-brand">
-                {running && <Loader2 className="size-3.5 animate-spin" />} {line}
-              </div>
-            )}
-            {thread.data?.length ? <AgentThread messages={thread.data} isRunning={running} /> : <div className="px-4 py-8 text-center text-ink-3">{thread.loading ? 'Loading agent steps…' : thread.error ? `Could not load the thread: ${thread.error}` : 'No agent steps yet.'}</div>}
+          <Panel icon={Workflow} title="What the agents did" meta={`${thread.data?.length ?? 0} steps`}>
+            {thread.data?.length || running
+              ? <CaseTimeline messages={thread.data ?? []} c={c} sessions={portal.data ?? []} running={running} line={line} />
+              : <div className="px-4 py-8 text-center text-ink-3">{thread.loading ? 'Loading…' : thread.error ? `Could not load the steps: ${thread.error}` : 'No agent steps yet. Press Run agents.'}</div>}
           </Panel>
-          {portal.data?.[0] && (
-            <Panel icon={Globe} title="Payer portal session" meta={`browser agent · ${portal.data[0].portal} · ${portal.data[0].steps.length} steps`}>
-              <BrowserReplay key={portal.data[0].id} session={portal.data[0]} />
-            </Panel>
-          )}
           {c.request && (
-            <Panel icon={FileText} title="Prior auth request" meta="Da Vinci PAS · X12 278 · letter">
+            <Panel icon={FileText} title="The request for the insurer" meta="letter and data">
               <RequestPanel request={c.request} />
             </Panel>
           )}
-          {(c.requirements.length > 0 || ['policy_match', 'prepare'].includes(c.stage)) && (
-            <Panel icon={ListChecks} title="Payer criteria"
-              meta={c.requirements.length ? `${c.requirements[0].policy_id} · demo policy · ${c.requirements.filter((r) => r.result === 'met').length}/${c.requirements.length} met` : undefined}>
-              <CriteriaChecklist items={c.requirements} evidence={c.evidence} />
-            </Panel>
-          )}
-          <Panel icon={FileSearch} title="Evidence" meta={`${c.evidence.length} facts · ${noteFacts} quoted from notes`}>
+          <Panel icon={FileSearch} title="All facts found in the chart" meta={`${c.evidence.length} facts · ${noteFacts} with a quote`}>
             <EvidenceList items={c.evidence} />
           </Panel>
         </div>
         <div className="flex flex-col gap-4">
           {openTasks.length > 0 && (
-            <Panel icon={ClipboardList} title="Open tasks" meta={`${openTasks.length}`}>
+            <Panel icon={ClipboardList} title="To do for the clinic" meta={`${openTasks.length}`}>
               <TaskList tasks={openTasks} />
             </Panel>
           )}
@@ -124,11 +114,8 @@ export function CasePage() {
               <AddRecordForm caseId={c.id} onDone={refresh} />
             </Panel>
           )}
-          <Panel icon={ShieldCheck} title="Coverage">
+          <Panel icon={ShieldCheck} title="Insurance">
             <CoverageCard payer={c.payer} coverage={c.coverage} />
-          </Panel>
-          <Panel icon={Activity} title="Audit trail" meta={`${c.audit.length} events`}>
-            <ActivityFeed events={[...c.audit].reverse()} />
           </Panel>
         </div>
       </div>
