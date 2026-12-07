@@ -46,7 +46,7 @@ export function CaseTable({ cases }: { cases: Case[] }) {
               <div className="truncate">{procedureText(c)}</div>
               {/^\d{5}$/.test(c.service_code) && <CodeChip code={c.service_code} title={CODE_KIND.procedure} />}
             </td>
-            <td className="px-3.5 py-2.5 whitespace-nowrap">
+            <td className="max-w-52 px-3.5 py-2.5">
               {c.payer ?? <span className="text-st-amber">Unknown</span>}
               <CoverageBadge coverage={c.coverage} />
             </td>

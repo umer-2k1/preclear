@@ -51,7 +51,6 @@ export function ActivityFeed({ events }: { events: AuditEvent[] }) {
           <div className="leading-snug">
             <b className="font-semibold">{who(e.actor)}</b> {EVENT_LABEL[e.action] ?? e.action}{' '}
             <span className="font-mono text-xs">{e.case_id}</span>
-            {typeof e.detail.service === 'string' && <span className="text-ink-3"> · {e.detail.service}</span>}
             <div className="mt-0.5 text-[11px] text-ink-4">
               {ago(e.created_at)}
               {typeof e.detail.met === 'number' && ` · ${e.detail.met} rules met, ${Number(e.detail.not_met) + Number(e.detail.unknown)} missing`}

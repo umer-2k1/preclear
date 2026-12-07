@@ -14,7 +14,7 @@ export function CoverageBadge({ coverage }: { coverage: Coverage | null }) {
   const d = DECISION[coverage.decision]
   const active = coverage.active === true ? 'Plan active' : coverage.active === false ? 'Plan inactive' : null
   return (
-    <div className="mt-0.5 flex items-center gap-1 text-[11px] whitespace-nowrap" title={coverage.reason}>
+    <div className="mt-0.5 flex flex-wrap items-center gap-x-1 text-[11px]" title={coverage.reason}>
       <d.Icon className={`size-3 ${d.cls}`} />
       <span className={`font-medium ${d.cls}`}>{d.label}</span>
       {active && <span className="text-ink-4">· {active}{coverage.plan ? ` · ${coverage.plan}` : ''}</span>}
