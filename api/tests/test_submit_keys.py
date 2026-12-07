@@ -13,7 +13,7 @@ def test_idempotency_key_is_stable_per_case_and_payload():
 
 
 def test_review_actions_map_to_case_states():
-    assert RESULT["A1"][:2] == ("closed", "approved")
+    assert RESULT["A1"][:2] == ("schedule", "agent_working")  # SPEC-013: book after approval
     assert RESULT["A3"][:2] == ("follow_up", "denied")
     assert RESULT["A4"][:2] == ("follow_up", "payer_pended")
 

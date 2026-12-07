@@ -22,7 +22,7 @@ from app.mock_payer.pas import review_action
 ACTOR = "submit_agent"
 # X12 306 review action -> (stage, status, next action)
 RESULT = {
-    "A1": ("closed", "approved", None),
+    "A1": ("schedule", "agent_working", "Book the procedure"),  # the scheduling agent runs next (SPEC-013)
     "A4": ("follow_up", "payer_pended", "Answer payer's information request"),
     "A3": ("follow_up", "denied", "Review denial and draft appeal"),
 }
@@ -101,7 +101,7 @@ def _finish(case_id: str, sub_id: int, url: str, answer: dict | None, error: str
         if kind == "request":
             c.stage, c.status, c.next_action = RESULT.get(code, RESULT["A4"])
         else:  # after a reply or an appeal the payer's answer is final in this demo
-            c.stage, c.status, c.next_action = "closed", ("approved" if code == "A1" else "denied"), None
+            c.stage, c.status, c.next_action = RESULT["A1"] if code == "A1" else ("closed", "denied", None)
             c.request = {**c.request, "followup": {**c.request["followup"], "sent": True}}
             flag_modified(c, "request")
         summary = {"channel": channel, "kind": kind, "review_action": code, "display": display, "reason": reason,
