@@ -44,7 +44,7 @@ export function DashboardPage() {
       />
       {cases.error && <p className="mb-4 text-st-red">API not reachable: {cases.error}</p>}
 
-      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-7">
+      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4 2xl:grid-cols-7">
         <Kpi icon={FolderOpen} label="Open cases" value={all.filter(OPEN).length} note={`+${today} new today`} />
         <Kpi icon={UserCheck} label="Awaiting review" value={count('needs_review')} note="Human approval gates" tone="text-st-amber" />
         <Kpi icon={Activity} label="Agent working" value={count('agent_working')} note="Running now" />
@@ -54,7 +54,7 @@ export function DashboardPage() {
         <Kpi icon={Wallet} label="Model cost / case" value={costs.data ? usd(perCase) : '–'} note="Estimate (D-024)" />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-1 gap-4 2xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
           <div className="flex items-center gap-2 border-b border-[#efeeea] px-3.5 py-3 font-semibold">Authorization cases</div>
           {cases.loading && !cases.data ? <div className="px-4 py-10 text-center text-ink-3">Loading cases…</div> : <CaseTable cases={all} />}

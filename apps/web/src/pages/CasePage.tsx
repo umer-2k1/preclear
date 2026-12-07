@@ -83,7 +83,7 @@ export function CasePage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col gap-4">
           <Panel icon={Workflow} title="Agent thread" meta={`${thread.data?.length ?? 0} steps · LangGraph`}>
             {line && (
