@@ -39,7 +39,7 @@ export function ToolCallCard({ toolName, args, result }: { toolName: string; arg
     <details className="group rounded-md border border-line bg-white">
       <summary className="flex cursor-pointer list-none items-center gap-2 px-2.5 py-1.5 text-[12.5px]">
         <span className={`grid size-5 place-items-center rounded ${t.cls}`}><t.Icon className="size-3" /></span>
-        <span className="font-medium">{t.label}</span>
+        <span className="shrink-0 font-medium whitespace-nowrap">{t.label}</span>
         <span className={`truncate text-ink-3 ${failed ? 'text-st-red' : ''}`}>{oneLine(result)}</span>
         <ChevronRight className="ml-auto size-3 shrink-0 text-ink-4 transition group-open:rotate-90" />
       </summary>
