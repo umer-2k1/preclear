@@ -25,7 +25,7 @@ def _in(col: str, values: tuple[str, ...]) -> str:
     return f"{col} IN ({', '.join(repr(v) for v in values)})"
 
 
-STAGES = ("intake", "coverage", "evidence", "policy_match", "prepare", "human_review", "submit", "follow_up", "closed")
+STAGES = ("intake", "coverage", "evidence", "policy_match", "prepare", "human_review", "submit", "follow_up", "schedule", "closed")
 STATUSES = (
     "agent_working", "needs_review", "missing_records", "submitted", "payer_pended",
     "approved", "denied", "no_auth_needed", "closed",
