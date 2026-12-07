@@ -21,6 +21,7 @@ export function useApi<T>(path: string) {
   }, [path])
 
   useEffect(() => {
+    setData(null) // a new path: show the loader, not the old page's data
     void reload()
   }, [reload])
 
