@@ -14,6 +14,7 @@ from app.followup import service as followup
 from app.policy import service as policy
 from app.request import service as prepare
 from app.request import submit
+from app.scheduling import service as scheduling
 
 
 class CaseState(TypedDict, total=False):
@@ -31,6 +32,7 @@ AGENTS = {
     "prepare": prepare.run_case,
     "submit": submit.run_case,  # only after a person approves (D-021)
     "follow_up": followup.run_case,
+    "schedule": scheduling.run_case,  # after an approval (SPEC-013)
 }
 
 
@@ -78,7 +80,8 @@ def build_graph():
     g.add_conditional_edges("evidence", _next, {"policy_match": "policy_match", END: END})
     g.add_conditional_edges("policy_match", _next, {"prepare": "prepare", END: END})
     g.add_conditional_edges("prepare", _next, {END: END})
-    g.add_conditional_edges("submit", _next, {"follow_up": "follow_up", END: END})
+    g.add_conditional_edges("submit", _next, {"follow_up": "follow_up", "schedule": "schedule", END: END})
+    g.add_conditional_edges("schedule", _next, {END: END})
     g.add_conditional_edges("follow_up", _next, {END: END})
     return g.compile()
 

@@ -12,6 +12,7 @@ def test_route_picks_agent_by_stage():
     assert route("follow_up", "payer_pended") == "follow_up"
     assert route("follow_up", "denied") == "follow_up"
     assert route("follow_up", "needs_review") == END
+    assert route("schedule", "agent_working") == "schedule"
 
 
 def test_route_ends_at_gates_and_unbuilt_stages():
@@ -23,4 +24,4 @@ def test_route_ends_at_gates_and_unbuilt_stages():
 
 def test_graph_has_agent_nodes():
     nodes = set(GRAPH.get_graph().nodes)
-    assert {"load", "coverage", "evidence", "policy_match", "prepare", "submit"} <= nodes
+    assert {"load", "coverage", "evidence", "policy_match", "prepare", "submit", "schedule"} <= nodes
