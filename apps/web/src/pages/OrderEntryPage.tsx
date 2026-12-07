@@ -6,7 +6,11 @@ import { Panel } from '@/components/case/Panel'
 import { Page, PageHeader } from '@/components/PageHeader'
 import { Button } from '@/components/ui/button'
 import { postJson, type EhrDirectory, type EhrPatient, type SignedOrder } from '@/lib/api'
+import { CodeChip } from '@/components/case/CodeChip'
 import { avatarColor, initials } from '@/lib/caseStatus'
+import { CODE_KIND, diagnosisText, procedureText } from '@/lib/plain'
+
+const PLAIN_PROC = (cpt: string, display: string) => procedureText({ service_code: cpt, service_display: display })
 import { useApi } from '@/lib/useApi'
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -55,11 +59,11 @@ export function OrderEntryPage() {
   return (
     <Page>
       <PageHeader title="Order entry"
-        subtitle="Demo EHR, the doctor's side. A signed order goes to the EHR (HAPI FHIR). Preclear's intake agent picks it up as a new case." />
+        subtitle="The doctor's side, in a demo clinic system. The doctor signs an order here. Preclear's agents pick it up at once and open a case." />
       {error && <p className="text-st-red">{error}</p>}
       {p && (
         <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
-          <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
+          <div className="self-start overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
             {patients.map((x) => (
               <button key={x.mrn} onClick={() => setMrn(x.mrn)}
                 className={`flex w-full items-center gap-2.5 border-b border-[#efeeea] px-3 py-2.5 text-left last:border-0 ${x.mrn === p.mrn ? 'bg-brand-bg' : 'hover:bg-[#fcfcfa]'}`}>
@@ -67,7 +71,7 @@ export function OrderEntryPage() {
                   style={{ background: avatarColor(x.mrn) }}>{initials(x.name)}</span>
                 <span className="min-w-0">
                   <span className="block text-[13px] font-semibold">{x.name}</span>
-                  <span className="block truncate text-xs text-ink-3">{x.mrn} · {x.dx}</span>
+                  <span className="block truncate text-xs text-ink-3">{diagnosisText(x.icd) ?? x.dx}</span>
                 </span>
               </button>
             ))}
@@ -75,31 +79,31 @@ export function OrderEntryPage() {
 
           <div className="flex flex-col gap-4">
             <Panel icon={Stethoscope} title={`${p.name} · chart`} meta={<span className="font-mono">{p.mrn}</span>}>
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-3.5 p-4 md:grid-cols-4">
                 <Field label="Date of birth">{p.birth}</Field>
                 <Field label="Sex">{p.gender}</Field>
                 <Field label="Insurance">{p.payer} {p.plan}</Field>
                 <Field label="Member ID"><span className="font-mono">{p.member}</span></Field>
-                <Field label="Problem">{p.dx} <span className="font-mono text-ink-3">{p.icd}</span></Field>
-                <Field label="Ordering provider">{p.requester}</Field>
+                <Field label="Problem">{diagnosisText(p.icd) ?? p.dx}<CodeChip code={p.icd} title={`${p.dx}. ${CODE_KIND.diagnosis}`} /></Field>
+                <Field label="Doctor">{p.requester}</Field>
               </div>
             </Panel>
 
             <Panel icon={PenLine} title="New order">
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-3.5 p-4">
                 <label className="text-[13px]">
-                  <span className="mb-1 block font-medium">Procedure</span>
+                  <span className="mb-1 block font-medium">Test or treatment</span>
                   <select value={cpt} onChange={(e) => setCpt(e.target.value)}
-                    className="w-full rounded-md border border-line bg-white px-2.5 py-1.5">
-                    {data?.procedures.map((x) => <option key={x.cpt} value={x.cpt}>{x.display} (CPT {x.cpt})</option>)}
+                    className="w-full rounded-md border border-line bg-white px-2.5 py-2">
+                    {data?.procedures.map((x) => <option key={x.cpt} value={x.cpt}>{PLAIN_PROC(x.cpt, x.display)} (code {x.cpt})</option>)}
                   </select>
                 </label>
                 <label className="text-[13px]">
                   <span className="mb-1 block font-medium">Reason for order</span>
                   <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={3}
-                    className="w-full rounded-md border border-line bg-white px-2.5 py-1.5" />
+                    className="w-full resize-y rounded-md border border-line bg-white px-2.5 py-2" />
                 </label>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 border-t border-[#efeeea] pt-3.5">
                   <span className="text-xs text-ink-3">Signed by {p.requester}</span>
                   <Button size="sm" className="ml-auto bg-neutral-900 text-white hover:bg-neutral-800" onClick={sign} disabled={busy || !cpt}>
                     {busy ? <Loader2 className="animate-spin" /> : <PenLine />} {busy ? 'Signing and sending…' : 'Sign order'}
@@ -108,12 +112,11 @@ export function OrderEntryPage() {
                 {fail && <p className="text-[13px] text-st-red">{fail}</p>}
                 {signed && (
                   <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-[13px] text-emerald-900">
-                    <div className="flex items-center gap-1.5 font-semibold"><CheckCircle2 className="size-4" /> Order signed in the EHR</div>
+                    <div className="flex items-center gap-1.5 font-semibold"><CheckCircle2 className="size-4" /> Order signed in the clinic system</div>
                     <div className="mt-1">
-                      <span className="font-mono">{signed.order_ref.replace('hapi:', '')}</span>
                       {signed.case_id
-                        ? <> · Preclear intake created case <Link to={`/cases/${signed.case_id}`} className="font-semibold underline">{signed.case_id}</Link>. Open it and press Run agents.</>
-                        : <> · Intake did not create a case ({signed.intake}{signed.reason ? `: ${signed.reason}` : ''}).</>}
+                        ? <>The intake agent opened case <Link to={`/cases/${signed.case_id}`} className="font-semibold underline">{signed.case_id}</Link>. Open it and press Run agents.</>
+                        : <>The intake agent did not open a case ({signed.intake}{signed.reason ? `: ${signed.reason}` : ''}).</>}
                     </div>
                   </div>
                 )}
