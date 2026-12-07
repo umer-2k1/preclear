@@ -26,6 +26,18 @@ def _service(case: dict) -> str:
     return (case.get("service_display") or "the test").rstrip(".")
 
 
+def _article(text: str) -> str:
+    """'an MRI ...', 'a CT scan ...'. Other orders, such as physical therapy, take no article."""
+    if not text[:2].isupper():
+        return text
+    return f"{'an' if text[0] in 'AEFHILMNORSX' else 'a'} {text}"
+
+
+def _lower(text: str) -> str:
+    """Lower the first letter for use inside a sentence, but keep acronyms such as MRI or CT."""
+    return text if text[:2].isupper() else text[:1].lower() + text[1:]
+
+
 def _card(kind: str, title: str, summary: str, tone: str = "ok", **extra: Any) -> dict:
     return {"kind": kind, "agent": AGENT[kind], "title": title, "summary": summary, "tone": tone, **extra}
 
@@ -35,7 +47,7 @@ def card(action: str, d: dict, case: dict, eligibility: dict | None = None) -> d
     name = _first(case)
     if action == "intake.case_created":
         return _card("intake", "New order received from the EHR",
-                     f"The doctor ordered {_service(case).lower()} for {case.get('patient_name') or 'a patient'}. "
+                     f"The doctor ordered {_article(_lower(_service(case)))} for {case.get('patient_name') or 'a patient'}. "
                      "A case was opened to get the insurer's approval.", "info")
     if action == "coverage.decided":
         e = eligibility or {}
@@ -107,7 +119,7 @@ def card(action: str, d: dict, case: dict, eligibility: dict | None = None) -> d
         start = d.get("start") or ""
         when = f"{start[:10]} at {start[11:16]}" if len(start) >= 16 else "a time to confirm"
         if d.get("status") == "booked":
-            return _card("schedule", f"Booked the {_service(case).split(',')[0].lower()}",
+            return _card("schedule", f"Booked the {_lower(_service(case).split(',')[0])}",
                          f"{when}, saved in the EHR with approval number {d.get('auth')}. The patient can come in.", "ok")
         return _card("schedule", "Picked a time for the test", f"{when}. {d.get('note') or ''}".strip(), "warn")
     if action == "document.added":
