@@ -6,6 +6,8 @@ reasoning, tool-call (toolCallId, toolName, args, result) and text.
 
 from typing import Any
 
+from app.workflow.plain import card
+
 Part = dict[str, Any]
 Msg = dict[str, Any]
 
@@ -231,41 +233,48 @@ def build_thread(case: dict, events: list[dict], runs: dict[int, dict], calls: d
     out: list[Msg] = []
     pending_check: dict | None = None
     pending_sent: dict | None = None
+
+    def add(msg: Msg, ev: dict, eligibility: dict | None = None) -> None:
+        detail = {**ev["detail"], "reviewer": ev["actor"]} if ev["action"] == "review.decided" else ev["detail"]
+        out.append({**msg, "card": card(ev["action"], detail, case, eligibility)})
+
     for ev in events:
         action = ev["action"]
         if action == "intake.case_created":
-            out.append(_intake(ev, case))
+            add(_intake(ev, case), ev)
         elif action == "coverage.eligibility_checked":
             pending_check = ev
         elif action == "coverage.decided":
-            out.append(_coverage(pending_check, ev, case))
+            add(_coverage(pending_check, ev, case), ev, (pending_check or {}).get("detail", {}).get("eligibility"))
             pending_check = None
         elif action == "evidence.collected":
             rid = ev["detail"].get("agent_run_id")
-            out.append(_evidence(ev, runs.get(rid), calls.get(rid, [])))
+            add(_evidence(ev, runs.get(rid), calls.get(rid, [])), ev)
         elif action == "request.prepared":
             rid = ev["detail"].get("agent_run_id")
-            out.append(_prepare(ev, runs.get(rid), calls.get(rid, [])))
+            add(_prepare(ev, runs.get(rid), calls.get(rid, [])), ev)
         elif action == "review.decided":
-            out.append(_review(ev))
+            add(_review(ev), ev)
         elif action == "submission.sent":
             pending_sent = ev
         elif action == "payer.responded":
             rid = ev["detail"].get("agent_run_id")
-            out.append(_submit(pending_sent, ev, runs.get(rid), calls.get(rid, [])))
+            add(_submit(pending_sent, ev, runs.get(rid), calls.get(rid, [])), ev)
         elif action == "followup.drafted":
             rid = ev["detail"].get("agent_run_id")
-            out.append(_followup(ev, runs.get(rid), calls.get(rid, [])))
+            add(_followup(ev, runs.get(rid), calls.get(rid, [])), ev)
         elif action == "appointment.booked":
             rid = ev["detail"].get("agent_run_id")
-            out.append(_schedule(ev, runs.get(rid), calls.get(rid, [])))
+            add(_schedule(ev, runs.get(rid), calls.get(rid, [])), ev)
         elif action == "document.added":
-            out.append(_document(ev))
+            add(_document(ev), ev)
         elif action == "submission.failed":
-            out.append(_msg(ev, [{"type": "text", "text": f"Submission failed: {ev['detail'].get('error')}"}]))
+            add(_msg(ev, [{"type": "text", "text": f"Submission failed: {ev['detail'].get('error')}"}]), ev)
+        elif action == "browser.session":
+            add(_msg(ev, [{"type": "text", "text": f"Browser session {ev['detail'].get('browser_session_id')}: {ev['detail'].get('steps')} steps, {ev['detail'].get('status')}."}]), ev)
         elif action == "policy.matched":
             rid = ev["detail"].get("agent_run_id")
-            out.append(_policy(ev, runs.get(rid), calls.get(rid, [])))
+            add(_policy(ev, runs.get(rid), calls.get(rid, [])), ev)
         else:
-            out.append(_msg(ev, [{"type": "text", "text": action}]))
+            add(_msg(ev, [{"type": "text", "text": action}]), ev)
     return out
