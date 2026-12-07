@@ -11,20 +11,28 @@ function ago(iso: string) {
 }
 
 export const EVENT_LABEL: Record<string, string> = {
-  'intake.case_created': 'created case from a new order',
-  'coverage.eligibility_checked': 'checked eligibility with Stedi (270/271)',
-  'coverage.decided': 'decided prior auth need',
-  'evidence.collected': 'collected chart evidence',
-  'policy.matched': 'checked payer policy criteria',
-  'request.prepared': 'prepared the PAS request',
-  'review.decided': 'decided a human approval',
-  'submission.sent': 'sent to the payer',
-  'payer.responded': 'answered',
-  'followup.drafted': 'drafted a payer follow-up',
+  'intake.case_created': 'opened a case for a new order',
+  'coverage.eligibility_checked': 'checked the insurance plan',
+  'coverage.decided': 'checked if the insurer must approve',
+  'evidence.collected': 'read the patient chart',
+  'policy.matched': 'compared the chart with the insurer rules',
+  'request.prepared': 'wrote the request to the insurer',
+  'review.decided': 'reviewed the request',
+  'submission.sent': 'sent the request to the insurer',
+  'payer.responded': 'got the insurer answer',
+  'followup.drafted': 'wrote a reply to the insurer',
   'document.added': 'added an outside record',
-  'browser.session': 'ran the browser agent on the payer portal',
-  'appointment.booked': 'booked the procedure in the EHR',
+  'browser.session': 'filled the insurer website form',
+  'appointment.booked': 'booked the test for the patient',
 }
+
+/** Agent names as the case timeline shows them (SPEC-014). */
+const AGENT: Record<string, string> = {
+  intake_agent: 'Intake agent', coverage_agent: 'Insurance agent', evidence_agent: 'Chart agent',
+  policy_agent: 'Rules agent', prepare_agent: 'Request agent', submit_agent: 'Submit agent',
+  followup_agent: 'Follow-up agent', scheduling_agent: 'Scheduling agent', payer: 'Insurer',
+}
+const who = (actor: string) => AGENT[actor] ?? 'You'
 
 const ICON = { intake: FilePlus2, coverage: ShieldCheck, evidence: FileSearch, policy: ListChecks } as const
 
@@ -41,15 +49,12 @@ export function ActivityFeed({ events }: { events: AuditEvent[] }) {
             })()}
           </div>
           <div className="leading-snug">
-            <b className="font-semibold capitalize">{e.actor.replace('_', ' ')}</b> {EVENT_LABEL[e.action] ?? e.action}{' '}
+            <b className="font-semibold">{who(e.actor)}</b> {EVENT_LABEL[e.action] ?? e.action}{' '}
             <span className="font-mono text-xs">{e.case_id}</span>
             {typeof e.detail.service === 'string' && <span className="text-ink-3"> · {e.detail.service}</span>}
             <div className="mt-0.5 text-[11px] text-ink-4">
               {ago(e.created_at)}
-              {typeof e.detail.source === 'string' && ` · ${e.detail.source}`}
-              {typeof e.detail.decision === 'string' && ` · ${e.detail.decision.replace('_', ' ')}`}
-              {typeof e.detail.note_facts === 'number' && ` · ${e.detail.note_facts} note facts`}
-              {typeof e.detail.met === 'number' && ` · ${e.detail.met} met, ${Number(e.detail.not_met) + Number(e.detail.unknown)} gaps`}
+              {typeof e.detail.met === 'number' && ` · ${e.detail.met} rules met, ${Number(e.detail.not_met) + Number(e.detail.unknown)} missing`}
             </div>
           </div>
         </div>
