@@ -23,7 +23,7 @@ export function BrowserPage() {
       {loading && !data && <div className="text-ink-3">Loading…</div>}
       {!loading && !rows.length && <div className="rounded-[10px] border border-line bg-white px-4 py-10 text-center text-ink-3">No portal runs yet. Approve a Northwind Health case to start one.</div>}
       {current && (
-        <div className="grid gap-4 lg:grid-cols-[240px_1fr]">
+        <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">
           <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
             {rows.map((r) => (
               <button key={r.id} onClick={() => setParams({ session: String(r.id) })}

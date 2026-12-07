@@ -58,7 +58,7 @@ export function OrderEntryPage() {
         subtitle="Demo EHR, the doctor's side. A signed order goes to the EHR (HAPI FHIR). Preclear's intake agent picks it up as a new case." />
       {error && <p className="text-st-red">{error}</p>}
       {p && (
-        <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
+        <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
           <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
             {patients.map((x) => (
               <button key={x.mrn} onClick={() => setMrn(x.mrn)}

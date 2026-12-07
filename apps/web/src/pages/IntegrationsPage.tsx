@@ -61,7 +61,7 @@ export function IntegrationsPage() {
                   {c.status === 'ok' ? <StatusPill tone="green">Connected</StatusPill> : c.status === 'error' ? <StatusPill tone="red">Error</StatusPill> : <StatusPill tone="gray">Checking</StatusPill>}
                 </div>
               </div>
-              <dl className="mt-3 grid grid-cols-[90px_1fr] gap-x-2 gap-y-1 text-xs">
+              <dl className="mt-3 grid grid-cols-[90px_minmax(0,1fr)] gap-x-2 gap-y-1 text-xs">
                 <dt className="text-ink-3">Environment</dt><dd>{m.env}</dd>
                 <dt className="text-ink-3">Result</dt><dd className="break-words">{c.detail}</dd>
                 <dt className="text-ink-3">Latency</dt><dd>{c.latency_ms ? `${c.latency_ms} ms` : '-'}</dd>

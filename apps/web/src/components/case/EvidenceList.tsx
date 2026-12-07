@@ -16,7 +16,7 @@ export function EvidenceList({ items }: { items: Evidence[] }) {
       {items.map((e) => {
         const s = SOURCE[e.source_type]
         return (
-          <li key={e.id} className="grid grid-cols-[150px_1fr] gap-3 border-b border-[#efeeea] px-3.5 py-2.5 last:border-0">
+          <li key={e.id} className="grid grid-cols-[150px_minmax(0,1fr)] gap-3 border-b border-[#efeeea] px-3.5 py-2.5 last:border-0">
             <div className="text-xs font-medium text-ink-3">{e.label}</div>
             <div className="min-w-0">
               <div>{e.value}</div>

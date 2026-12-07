@@ -28,7 +28,7 @@ export function AuditPage() {
           <Kpi label="Est. model cost" value={usd(costs.data.cost)} />
         </div>
       )}
-      <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
+      <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
         <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-sm">
           {costs.data?.cases.map((c) => (
             <button

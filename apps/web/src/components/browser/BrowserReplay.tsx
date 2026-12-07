@@ -29,7 +29,7 @@ export function BrowserReplay({ session }: { session: BrowserSession }) {
     setPlaying(true)
   }
   return (
-    <div className="grid gap-3 p-3 lg:grid-cols-[1fr_260px]">
+    <div className="grid gap-3 p-3 lg:grid-cols-[minmax(0,1fr)_260px]">
       <div>
         <div className="overflow-hidden rounded-lg border border-line bg-[#f3f5f8]">
           <div className="flex items-center gap-2 border-b border-line bg-white px-3 py-1.5 font-mono text-[11px] text-ink-3">
