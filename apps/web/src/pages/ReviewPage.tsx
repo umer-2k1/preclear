@@ -5,14 +5,15 @@ import { Page, PageHeader } from '@/components/PageHeader'
 import { StatusPill } from '@/components/StatusPill'
 import type { ReviewItem } from '@/lib/api'
 import { STATUS } from '@/lib/caseStatus'
+import { procedureText } from '@/lib/plain'
 import { useApi } from '@/lib/useApi'
 
 const GATE: Record<ReviewItem['gate'], string> = {
-  submit: 'Approve submission',
+  submit: 'Approve the request to send',
   appeal: 'Approve appeal',
-  info_reply: 'Approve reply to payer',
-  conflict: 'Resolve conflict',
-  coverage_unknown: 'Confirm coverage',
+  info_reply: 'Approve the reply to the insurer',
+  conflict: 'Chart facts disagree: choose one',
+  coverage_unknown: 'Confirm the insurance',
 }
 
 /** Every open human gate across cases. Agents never pass these alone. */
@@ -32,7 +33,7 @@ export function ReviewPage() {
             <div className="min-w-0 flex-1">
               <div className="text-[13px] font-semibold">{GATE[r.gate] ?? r.gate} · {r.case.patient_name ?? 'Unknown patient'}</div>
               <div className="truncate text-xs text-ink-3">
-                <span className="font-mono">{r.case.id}</span> · {r.case.service_display ?? r.case.service_code} · {r.case.payer ?? 'payer unknown'}
+                <span className="font-mono">{r.case.id}</span> · {procedureText(r.case)} · {r.case.payer ?? 'insurer unknown'}
                 {r.comment && ` · ${r.comment}`}
               </div>
             </div>
