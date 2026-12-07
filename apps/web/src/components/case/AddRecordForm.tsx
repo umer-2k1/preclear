@@ -40,8 +40,8 @@ export function AddRecordForm({ caseId, onDone }: { caseId: string; onDone: () =
       <textarea value={text} onChange={(e) => setText(e.target.value)} rows={4} placeholder="Paste the record text, or load a .txt file"
         className="rounded-md border border-line px-2.5 py-2 text-[13px]" />
       <div className="flex items-center gap-2">
-        <input type="file" accept=".txt,text/plain" onChange={(e) => loadFile(e.target.files?.[0])} className="text-xs" />
-        <Button size="sm" className="ml-auto" onClick={submit} disabled={busy || !title || text.length < 20}>
+        <input type="file" accept=".txt,text/plain" onChange={(e) => loadFile(e.target.files?.[0])} className="min-w-0 flex-1 text-xs" />
+        <Button size="sm" className="shrink-0" onClick={submit} disabled={busy || !title || text.length < 20}>
           {busy ? <Loader2 className="animate-spin" /> : <FilePlus2 />} Add record
         </Button>
       </div>
