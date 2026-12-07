@@ -6,6 +6,9 @@ import { StatusPill } from '@/components/StatusPill'
 import type { Case } from '@/lib/api'
 import { STATUS, avatarColor, initials, sourceOf } from '@/lib/caseStatus'
 
+/** Columns that only show on wide screens, so the table fits without a sideways scroll. */
+const HIDE: Record<string, string> = { Progress: 'hidden 2xl:table-cell', 'Next action': 'hidden 2xl:table-cell' }
+
 export function CaseTable({ cases }: { cases: Case[] }) {
   const nav = useNavigate()
   if (!cases.length) {
@@ -16,7 +19,7 @@ export function CaseTable({ cases }: { cases: Case[] }) {
       <thead>
         <tr className="bg-[#fbfbfa] text-left text-[11.5px] text-ink-3">
           {['Case', 'Patient', 'Service', 'Payer', 'Progress', 'Status', 'Next action'].map((h) => (
-            <th key={h} className="border-b border-[#efeeea] px-3.5 py-2.5 font-medium">{h}</th>
+            <th key={h} className={`border-b border-[#efeeea] px-3.5 py-2.5 font-medium ${HIDE[h] ?? ''}`}>{h}</th>
           ))}
         </tr>
       </thead>
@@ -45,9 +48,9 @@ export function CaseTable({ cases }: { cases: Case[] }) {
               {c.payer ?? <span className="text-st-amber">Unknown</span>}
               <CoverageBadge coverage={c.coverage} />
             </td>
-            <td className="px-3.5 py-2.5"><StageBar c={c} /></td>
+            <td className={`px-3.5 py-2.5 ${HIDE.Progress}`}><StageBar c={c} /></td>
             <td className="px-3.5 py-2.5"><StatusPill tone={STATUS[c.status].tone}>{STATUS[c.status].label}</StatusPill></td>
-            <td className="px-3.5 py-2.5 text-neutral-600">{c.next_action ?? '-'}</td>
+            <td className={`px-3.5 py-2.5 text-neutral-600 ${HIDE['Next action']}`}>{c.next_action ?? '-'}</td>
           </tr>
         ))}
       </tbody>
