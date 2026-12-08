@@ -2,6 +2,8 @@
 
 Use this script to record a demo video or to show Preclear live. It takes about 5 minutes.
 
+For a short Loom video (under 2 minutes), use `loom-script.md`.
+
 The story: a doctor orders a lower back MRI for Maria Alvarez. Her insurer, Northwind Health, must approve it first. The agents do the paperwork. A person does only 3 things: sign the order, add one missing record, and approve the request.
 
 All patients and insurers are made up. Northwind Health is a fictional insurer with a demo website.
