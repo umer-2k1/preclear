@@ -155,3 +155,5 @@
 @utility font-display {
     font-family: 'EB Garamond', Georgia, serif;
 }
+
+@keyframes grow { from { width: 0 } to { width: 100% } }
