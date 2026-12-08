@@ -4,7 +4,25 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Preclear AI · Prior auth on autopilot</title>
+    <title>Preclear AI · An AI browser agent for prior authorization</title>
+    <meta name="description" content="Preclear AI automates prior authorization for clinics. It reads the chart, checks insurance, and uses an AI browser agent to fill any insurance portal, with a person approving before anything is sent." />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Preclear AI" />
+    <meta property="og:title" content="Preclear AI · An AI browser agent for prior authorization" />
+    <meta property="og:description" content="Prior auth is admin work. Preclear AI reads the chart and fills any insurance portal with an AI browser agent, with a person approving first." />
+    <meta property="og:image" content="/media/preclear-ai-demo-v3-poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Preclear AI · An AI browser agent for prior authorization" />
+    <meta name="twitter:description" content="Prior auth is admin work. Let an AI agent do it." />
+    <link rel="alternate" type="text/markdown" title="LLM summary" href="/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Full page content for LLMs" href="/llms-full.txt" />
+    <script>
+      // The prerendered landing HTML is only for "/". Hide it before first paint on app routes.
+      if (location.pathname !== '/') document.documentElement.classList.add('app-route')
+    </script>
+    <style>.app-route [data-prerendered] > * { display: none }</style>
   </head>
   <body>
     <div id="root"></div>
