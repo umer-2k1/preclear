@@ -22,6 +22,8 @@ Method: render, then extract frames every 0.5 s (144 frames) and read all of the
 - The hub zoom ended in an empty frame. Replaced with the same soft blur exit as the other scenes.
 - Overflow audit: every scene checked every 0.25 s in a browser with the render font. Rule: text stays 8 px inside its card and inside the 5% safe margin. 0 failures.
 
+- Headline "Prior auth is admin work.": background dimmed to 6% with more blur, DENIED stamp fades out first.
+
 ## Left as is
 - Scale table rows flip from "Checking" to "Approved" fast (0.13 s per row). This is on purpose: it shows speed.
 - Check warning on the closing lines (1.4 to 1.8 s) is a measuring quirk. The text is still from about 68.5 s to 72 s.

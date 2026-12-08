@@ -112,7 +112,8 @@
       count("#pb-day", 1, 14, B(11), B(4), (v) => "Day " + Math.floor(v));
       tl.fromTo("#pb-stamp", { opacity: 0, scale: 1.9, rotation: -16 }, { opacity: 1, scale: 1, rotation: -9, duration: 0.28, ease: "power4.in" }, B(15) - 0.28);
       tl.fromTo("#pb-stage", { x: 0 }, { keyframes: [{ x: -14, duration: 0.04 }, { x: 10, duration: 0.05 }, { x: -5, duration: 0.05 }, { x: 0, duration: 0.06 }] }, B(15));
-      tl.fromTo("#pb-stage", { filter: "blur(0px)", opacity: 1 }, { filter: "blur(16px)", opacity: 0.16, duration: 0.6, ease: "power2.out", immediateRender: false }, B(17));
+      out("#pb-stamp", B(16.6), 0.3);
+      tl.fromTo("#pb-stage", { filter: "blur(0px)", opacity: 1, scale: 1 }, { filter: "blur(28px)", opacity: 0.06, scale: 0.94, duration: 0.7, ease: "power2.out", immediateRender: false }, B(17));
       typeIn("#pb-ta", "Prior auth is ", B(17), 0.6);
       typeIn("#pb-tb", "admin work.", B(17) + 0.65, 0.5);
       rise("#pb-t2", B(20));
