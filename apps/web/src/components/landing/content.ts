@@ -10,12 +10,46 @@ export const LINKS = {
 }
 
 export const SECTIONS = [
+  { id: 'demo', label: 'Demo' },
   { id: 'problem', label: 'Problem' },
   { id: 'solution', label: 'Browser agent' },
-  { id: 'how', label: 'How it works' },
+  { id: 'product', label: 'Product' },
   { id: 'integrations', label: 'Integrations' },
   { id: 'impact', label: 'Impact' },
-  { id: 'demo', label: 'Demo' },
+]
+
+/** Real screens from the app, captured with the full-story demo data (synthetic). */
+export const SCREENS = [
+  {
+    id: 'dashboard', tab: 'Dashboard', img: '/media/app-dashboard.webp',
+    title: 'Every request in one place',
+    body: 'See which cases need you, which the agents are working on, and what each insurer said.',
+    alt: 'Preclear AI dashboard with counts for cases that need approval, approved and missing records, and a list of 8 cases',
+  },
+  {
+    id: 'case', tab: 'Case timeline', img: '/media/app-case.webp',
+    title: 'What the agents did, step by step',
+    body: 'Each case shows the insurance check, the chart facts quoted word for word, and the request the agents built.',
+    alt: 'A case page with a progress bar from order to booked, and a timeline of what each agent did',
+  },
+  {
+    id: 'browser', tab: 'Browser agent', img: '/media/app-browser-agent.webp',
+    title: 'The agent fills the insurer website',
+    body: 'It signs in, types each field and saves a screenshot of every step. You can replay the whole run.',
+    alt: 'The browser agent replay: an insurer prior authorization form filled in, with the list of typed fields beside it',
+  },
+  {
+    id: 'answers', tab: 'Insurer answers', img: '/media/app-insurer-answers.webp',
+    title: 'Answers, replies and appeals',
+    body: 'Approvals, requests for more info and denials come back here. An agent drafts the reply or the appeal for you to approve.',
+    alt: 'A list of insurer answers: approved, more info requested and denied, each with a reference number',
+  },
+]
+
+export const PORTALS = [
+  { name: 'Northwind Health', color: '#1e3a8a', member: 'NWH-448120' },
+  { name: 'Lakeshore HMO', color: '#9a3412', member: 'LKS-209311' },
+  { name: 'Summit Choice', color: '#6d28d9', member: 'SMT-775046' },
 ]
 
 export const PAINS = [
