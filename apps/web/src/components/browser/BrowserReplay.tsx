@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, MousePointerClick, Pause, Play, Type, Eye, Globe } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import type { BrowserSession } from '@/lib/api'
+import { apiUrl, type BrowserSession } from '@/lib/api'
 
 const STEP_MS = 900
 const ICON = { open: Globe, type: Type, click: MousePointerClick, read: Eye } as const
@@ -36,7 +36,7 @@ export function BrowserReplay({ session }: { session: BrowserSession }) {
             <span className="flex gap-1"><i className="size-2 rounded-full bg-[#e8e7e3]" /><i className="size-2 rounded-full bg-[#e8e7e3]" /><i className="size-2 rounded-full bg-[#e8e7e3]" /></span>
             <span className="truncate">{step.url}</span>
           </div>
-          <img src={step.screenshot} alt={`Step ${step.n}: ${step.action} ${step.target}`} className="block w-full" />
+          <img src={apiUrl(step.screenshot)} alt={`Step ${step.n}: ${step.action} ${step.target}`} className="block w-full" />
         </div>
         <div className="mt-2 flex items-center gap-2">
           <button onClick={() => setI(Math.max(0, i - 1))} className="rounded-md border border-line p-1" aria-label="Previous step"><ChevronLeft className="size-4" /></button>

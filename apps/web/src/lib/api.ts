@@ -1,5 +1,28 @@
+/** Where the API lives. Empty in local dev (the Vite proxy serves /api); the deployed API URL on Vercel (SPEC-017). */
+export const API_BASE = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '')
+
+/** Full URL for an API path ("/api/..."), for fetch, EventSource and screenshot images. */
+export const apiUrl = (path: string) => (path.startsWith('/api') ? `${API_BASE}${path}` : path)
+
+const KEY = 'preclear-demo-key'
+
+async function send(path: string, init?: RequestInit) {
+  const headers = new Headers(init?.headers)
+  const key = localStorage.getItem(KEY)
+  if (key) headers.set('X-Demo-Key', key)
+  return fetch(apiUrl(`/api${path}`), { ...init, headers })
+}
+
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const r = await fetch(`/api${path}`, init)
+  let r = await send(path, init)
+  if (r.status === 401) {
+    // The public deploy guards write actions with a demo key. Ask once, keep it, try again.
+    const key = window.prompt('This action needs the demo key. Ask Muhammad Umer for it, or book a call.')
+    if (key) {
+      localStorage.setItem(KEY, key.trim())
+      r = await send(path, init)
+    }
+  }
   if (!r.ok) throw new Error(`${r.status} ${r.statusText} on ${path}`)
   return r.json() as Promise<T>
 }
