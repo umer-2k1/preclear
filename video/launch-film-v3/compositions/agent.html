@@ -1,0 +1,162 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#18181b; overflow:hidden; }
+.abs { position:absolute; }
+.h { position:absolute; left:0; right:0; text-align:center; font-weight:500; letter-spacing:-0.035em; line-height:1.05; }
+.accent { color:#0f766e; }
+.card { position:absolute; background:#fff; border:1.5px solid #e7e6e1; border-radius:26px; box-shadow:0 24px 70px rgba(24,24,27,.09); }
+.shim { color:transparent; background:linear-gradient(90deg,#0f766e 0%,#5eead4 25%,#0f766e 50%,#5eead4 75%,#0f766e 100%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; }
+.ico { display:inline-grid; place-items:center; flex:none; }
+.mono { display:grid; place-items:center; flex:none; border-radius:16px; color:#fff; font-weight:800; }
+.cursor { position:absolute; width:58px; height:78px; z-index:60; }
+.tagc { position:absolute; left:46px; top:62px; background:#0f766e; color:#fff; font-size:28px; font-weight:650; border-radius:999px; padding:6px 16px; white-space:nowrap; box-shadow:0 8px 20px rgba(15,118,110,.35); }
+
+
+#ag-win { left:90px; top:80px; width:1200px; height:920px; overflow:hidden; border-radius:24px; }
+#ag-bar { height:76px; background:#f3f2ef; border-bottom:1.5px solid #e7e6e1; display:flex; align-items:center; gap:12px; padding:0 24px; }
+#ag-bar .d { width:16px; height:16px; border-radius:50%; background:#d9d8d2; }
+#ag-url { margin-left:18px; flex:1; height:50px; border-radius:12px; background:#fff; border:1.5px solid #e7e6e1; font-size:28px; color:#52525b; display:flex; align-items:center; padding:0 20px; white-space:nowrap; overflow:hidden; }
+#ag-live { display:flex; gap:10px; align-items:center; border-radius:999px; background:#fee2e2; color:#dc2626; font-size:28px; font-weight:700; padding:8px 18px; }
+#ag-live .dt { width:12px; height:12px; border-radius:50%; background:#dc2626; }
+#ag-page { position:relative; height:844px; padding:30px 50px; }
+#ag-brand { display:flex; align-items:center; gap:16px; font-size:30px; font-weight:800; color:#1e3a8a; }
+#ag-brand .nm { width:46px; height:46px; border-radius:11px; background:#1e3a8a; color:#fff; display:grid; place-items:center; font-size:28px; }
+#ag-login { position:absolute; left:50px; right:50px; top:120px; }
+#ag-login h2, #ag-form h2 { font-size:42px; font-weight:700; letter-spacing:-0.03em; margin-bottom:22px; }
+.fld .lb { font-size:28px; font-weight:600; color:#8a8a92; margin-bottom:8px; }
+.in { height:70px; border:2px solid #e2e0da; border-radius:14px; font-size:30px; font-weight:550; display:flex; align-items:center; padding:0 20px; white-space:nowrap; overflow:hidden; }
+#ag-signin { margin-top:26px; width:240px; height:74px; border-radius:16px; background:#1e3a8a; color:#fff; font-size:30px; font-weight:700; display:grid; place-items:center; }
+#ag-form { position:absolute; left:50px; right:50px; top:120px; opacity:0; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:18px 30px; }
+#ag-dz { margin-top:22px; border:3px dashed #cbd5e1; border-radius:16px; padding:16px 20px; }
+#ag-dz .lb { font-size:28px; font-weight:650; color:#3f3f46; }
+.fr { display:flex; align-items:center; gap:14px; font-size:26px; font-weight:600; margin-top:10px; opacity:0; }
+.fr .pdf { width:34px; height:40px; border-radius:6px; background:#fee2e2; color:#dc2626; font-size:13px; font-weight:800; display:grid; place-items:center; }
+.fr .bar { flex:1; height:10px; border-radius:5px; background:#eceae4; overflow:hidden; }
+.fr .bar i { display:block; height:100%; background:#14b8a6; transform-origin:0 50%; }
+#ag-submit { position:absolute; right:50px; top:112px; width:250px; height:80px; border-radius:16px; background:#1e3a8a; color:#fff; font-size:32px; font-weight:700; display:grid; place-items:center; }
+#ag-res { position:absolute; left:50px; right:50px; top:330px; height:200px; border-radius:20px; background:#f0fdf4; border:3px solid #16a34a; display:flex; align-items:center; gap:28px; padding:0 36px; opacity:0; }
+#ag-res .ok { width:96px; height:96px; border-radius:50%; background:#16a34a; display:grid; place-items:center; flex:none; }
+#ag-res .big { font-size:54px; font-weight:700; letter-spacing:-0.035em; color:#15803d; }
+#ag-res .ref { font-size:28px; color:#52525b; font-weight:600; }
+#ag-log { left:1320px; top:80px; width:520px; padding:30px 30px; }
+#ag-log h3 { display:flex; align-items:center; gap:14px; font-size:32px; font-weight:700; margin-bottom:12px; }
+.st { display:flex; align-items:center; gap:16px; min-height:96px; border-top:1.5px solid #f1f0ec; font-size:28px; font-weight:600; opacity:0.3; }
+.st .ic { width:42px; height:42px; border-radius:50%; border:3px solid #d4d4d8; position:relative; flex:none; }
+.st .ic span { position:absolute; inset:-3px; border-radius:50%; background:#16a34a; display:grid; place-items:center; opacity:0; }
+
+  </style>
+  <div id="root" data-composition-id="agent" data-width="1920" data-height="1080">
+    <div id="ag-win" class="card">
+      <div id="ag-bar"><span class="d"></span><span class="d"></span><span class="d"></span><div id="ag-url"><span id="ag-urlt"></span></div><span id="ag-live"><span id="ag-ldot" class="dt"></span>Live</span></div>
+      <div id="ag-page">
+        <div id="ag-brand"><span class="nm">N</span>Northwind Health · Insurance portal</div>
+        <div id="ag-login"><h2>Provider sign in</h2>
+          <div class="fld"><div class="lb">Username</div><div class="in" id="ag-u"><span id="ag-u-v"></span></div></div>
+          <div class="fld" style="margin-top:16px"><div class="lb">Password</div><div class="in" id="ag-pw"><span id="ag-pw-v"></span></div></div>
+          <div id="ag-signin">Sign in</div></div>
+        <div id="ag-form"><h2>New prior authorization request</h2>
+          <div class="grid">
+          <div class="fld"><div class="lb">Member ID</div><div class="in" id="ag-f0"><span id="ag-f0-v"></span></div></div>
+          <div class="fld"><div class="lb">Date of birth</div><div class="in" id="ag-f1"><span id="ag-f1-v"></span></div></div>
+          <div class="fld"><div class="lb">Patient</div><div class="in" id="ag-f2"><span id="ag-f2-v"></span></div></div>
+          <div class="fld"><div class="lb">Service</div><div class="in" id="ag-f3"><span id="ag-f3-v"></span></div></div>
+          <div class="fld"><div class="lb">Diagnosis</div><div class="in" id="ag-f4"><span id="ag-f4-v"></span></div></div>
+          <div class="fld"><div class="lb">Ordering clinic</div><div class="in" id="ag-f5"><span id="ag-f5-v"></span></div></div>
+          </div>
+          <div id="ag-dz"><div class="lb">Clinical documents</div>
+          <div class="fr" id="ag-fr0"><span class="pdf" data-layout-ignore>PDF</span>Visit note, Oct 2<span class="bar"><i id="ag-fb0"></i></span></div>
+          <div class="fr" id="ag-fr1"><span class="pdf" data-layout-ignore>PDF</span>Lakeview PT note<span class="bar"><i id="ag-fb1"></i></span></div>
+          <div class="fr" id="ag-fr2"><span class="pdf" data-layout-ignore>PDF</span>MRI order<span class="bar"><i id="ag-fb2"></i></span></div>
+          </div>
+        </div>
+        <div id="ag-submit">Submit</div>
+        <div id="ag-res"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:56px;height:56px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><div class="big">Certified in total</div><div class="ref">Reference NWH-7A152161 · Approved</div></div></div>
+      </div>
+    </div>
+    <div id="ag-log" class="card"><h3><div class="ico" style="width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#0f766e,#14b8a6);"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:25px;height:25px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><span>Agent at work</span></h3>
+        <div class="st" id="ag-s0"><span class="ic"><span id="ag-s0-k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>Opened the insurance portal</div>
+        <div class="st" id="ag-s1"><span class="ic"><span id="ag-s1-k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>Signed in</div>
+        <div class="st" id="ag-s2"><span class="ic"><span id="ag-s2-k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>Filled 6 fields</div>
+        <div class="st" id="ag-s3"><span class="ic"><span id="ag-s3-k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>Uploaded 3 documents</div>
+        <div class="st" id="ag-s4"><span class="ic"><span id="ag-s4-k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>Submitted the request</div>
+        <div class="st" id="ag-s5"><span class="ic"><span id="ag-s5-k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>Approved · NWH-7A152161</div>
+    </div>
+    <div id="ag-cur" class="cursor" style="left:700px;top:600px"><svg viewBox="0 0 24 32" style="width:100%;height:100%;filter:drop-shadow(0 5px 8px rgba(0,0,0,.25))"><path d="M2 2 L2 26 L8.5 20 L13 30 L17 28.2 L12.6 18.6 L21 18.6 Z" fill="#0f766e" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span class="tagc" data-layout-allow-overlap>Preclear AI</span></div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const B = (n) => n * 0.5193;
+      const typeIn = (sel, text, at, dur) => {
+        const el = document.querySelector(sel); const p = { n: 0 };
+        tl.fromTo(p, { n: 0 }, { n: text.length, duration: dur, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(p.n)); } }, at);
+      };
+      const count = (sel, from, to, at, dur, fmt) => {
+        const el = document.querySelector(sel); const p = { v: from };
+        tl.fromTo(p, { v: from }, { v: to, duration: dur, ease: "none", onUpdate: () => { el.textContent = fmt(p.v); } }, at);
+      };
+      const shimmer = (sel, at, dur) => tl.fromTo(sel, { backgroundPosition: "100% 0" }, { backgroundPosition: "-100% 0", duration: dur, ease: "none" }, at);
+      const rise = (sel, at, d) => tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d || 0.5, ease: "expo.out" }, at);
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at);
+      const out = (sel, at, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: d || 0.2, immediateRender: false }, at);
+      const swap = (a, c, at) => { out(a, at, 0.15); tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at); };
+      const click = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.82, duration: 0.08 }, { scale: 1, duration: 0.18 }] }, at);
+      const press = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.94, duration: 0.08 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }] }, at);
+      const blurOut = (sel, at) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(18px)", duration: 0.4, ease: "power3.in", immediateRender: false }, at);
+      const title = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 30, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, at);
+
+
+      tl.fromTo("#ag-win", { opacity: 0, scale: 0.7, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0);
+      rise("#ag-log", B(0.5));
+      tl.fromTo("#ag-ldot", { opacity: 1 }, { keyframes: Array.from({ length: 22 }, (_, i) => ({ opacity: i % 2 ? 1 : 0.2, duration: B(1) })) }, B(0.5));
+      typeIn("#ag-urlt", "provider.northwind-health.example", 0.2, 0.7);
+      const STEP_AT = [1, 3.5, 12, 15, 16.5, 17.5];
+      STEP_AT.forEach((a, i) => {
+        tl.fromTo("#ag-s" + i, { opacity: 0.3 }, { opacity: 1, duration: 0.2 }, B(a) - 0.3);
+        tl.fromTo("#ag-s" + i + "-k", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, B(a));
+      });
+      // sign in
+      const C = "#ag-cur";
+      tl.fromTo(C, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: -260, y: -190, duration: B(1), ease: "power2.out" }, B(0.8));
+      typeIn("#ag-u-v", "cedargrove.auth", B(1.4), 0.55);
+      tl.fromTo(C, { x: -260, y: -190 }, { x: -260, y: -60, duration: 0.3, ease: "power2.inOut", immediateRender: false }, B(2.3));
+      typeIn("#ag-pw-v", "••••••••••", B(2.5), 0.4);
+      tl.fromTo(C, { x: -260, y: -60 }, { x: -420, y: 50, duration: 0.3, ease: "power2.inOut", immediateRender: false }, B(3.1));
+      click(C, B(3.5)); press("#ag-signin", B(3.5));
+      out("#ag-login", B(3.9));
+      tl.fromTo(["#ag-form", "#ag-submit"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, B(4));
+      const F = ["NWH-448120", "03/14/1978", "Maria Alvarez", "MRI lumbar spine (72148)", "Lumbar radiculopathy (M54.16)", "Cedar Grove Clinic"];
+      const FX = [-260, 305, -260, 305, -260, 305], FY = [-188, -188, -66, -66, 56, 56];
+      let px = -420, py = 50;
+      F.forEach((v, i) => {
+        const at = B(4.5 + i * 1.25);
+        tl.fromTo(C, { x: px, y: py }, { x: FX[i], y: FY[i], duration: 0.3, ease: "power2.inOut", immediateRender: false }, at - 0.32);
+        click(C, at - 0.02);
+        tl.fromTo("#ag-f" + i, { borderColor: "#e2e0da", boxShadow: "0 0 0 0px rgba(20,184,166,0)" }, { borderColor: "#14b8a6", boxShadow: "0 0 0 6px rgba(20,184,166,.18)", duration: 0.1 }, at);
+        typeIn("#ag-f" + i + "-v", v, at + 0.05, 0.5);
+        tl.fromTo("#ag-f" + i, { borderColor: "#14b8a6", boxShadow: "0 0 0 6px rgba(20,184,166,.18)" }, { borderColor: "#e2e0da", boxShadow: "0 0 0 0px rgba(20,184,166,0)", duration: 0.12, immediateRender: false }, at + 0.6);
+        px = FX[i]; py = FY[i];
+      });
+      // upload 3 docs
+      tl.fromTo(C, { x: px, y: py }, { x: 40, y: 150, duration: 0.35, ease: "power2.inOut", immediateRender: false }, B(12.2));
+      [0, 1, 2].forEach((i) => {
+        const at = B(12.7 + i * 0.7);
+        tl.fromTo("#ag-fr" + i, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, at);
+        tl.fromTo("#ag-fb" + i, { scaleX: 0 }, { scaleX: 1, duration: B(1.2), ease: "power1.inOut" }, at + 0.05);
+      });
+      tl.fromTo("#ag-dz", { borderColor: "#cbd5e1" }, { borderColor: "#14b8a6", duration: 0.2 }, B(12.6));
+      // submit
+      tl.fromTo(C, { x: 40, y: 150 }, { x: 390, y: -345, duration: 0.4, ease: "power2.inOut", immediateRender: false }, B(16));
+      click(C, B(16.5)); press("#ag-submit", B(16.5));
+      out(["#ag-submit", C, "#ag-form"], B(17));
+      tl.fromTo("#ag-res", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, B(17.5));
+      blurOut(["#ag-win", "#ag-log"], B(21.2));
+
+      window.__timelines["agent"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,125 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#18181b; overflow:hidden; }
+.abs { position:absolute; }
+.h { position:absolute; left:0; right:0; text-align:center; font-weight:500; letter-spacing:-0.035em; line-height:1.05; }
+.accent { color:#0f766e; }
+.card { position:absolute; background:#fff; border:1.5px solid #e7e6e1; border-radius:26px; box-shadow:0 24px 70px rgba(24,24,27,.09); }
+.shim { color:transparent; background:linear-gradient(90deg,#0f766e 0%,#5eead4 25%,#0f766e 50%,#5eead4 75%,#0f766e 100%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; }
+.ico { display:inline-grid; place-items:center; flex:none; }
+.mono { display:grid; place-items:center; flex:none; border-radius:16px; color:#fff; font-weight:800; }
+.cursor { position:absolute; width:58px; height:78px; z-index:60; }
+.tagc { position:absolute; left:46px; top:62px; background:#0f766e; color:#fff; font-size:28px; font-weight:650; border-radius:999px; padding:6px 16px; white-space:nowrap; box-shadow:0 8px 20px rgba(15,118,110,.35); }
+
+
+#pb-bg { position:absolute; inset:0; background:#e9e8e3; }
+#pb-stage { position:absolute; inset:0; }
+#pb-order { left:640px; top:300px; width:640px; padding:44px 50px; }
+#pb-order .lab { font-size:28px; font-weight:700; color:#8a8a92; letter-spacing:.08em; }
+#pb-order h2 { font-size:66px; font-weight:700; letter-spacing:-0.04em; margin:12px 0 6px; }
+#pb-order .who { font-size:30px; color:#52525b; }
+#pb-sig { display:flex; justify-content:space-between; align-items:flex-end; margin-top:30px; padding-top:22px; border-top:2px dashed #e7e6e1; }
+#pb-signed { background:#dcfce7; color:#15803d; font-size:30px; font-weight:700; border-radius:999px; padding:10px 24px; }
+.pc { padding:24px 28px; }
+.pc .t { font-size:30px; font-weight:700; }
+.pc .s { font-size:28px; color:#71717a; margin-top:4px; }
+#pb-phone { left:760px; top:90px; width:520px; display:flex; gap:22px; align-items:center; }
+#pb-phone .ring { width:76px; height:76px; border-radius:50%; background:#fee2e2; display:grid; place-items:center; flex:none; }
+#pb-hold { font-variant-numeric:tabular-nums; color:#dc2626; }
+#pb-wave { display:flex; gap:6px; align-items:center; height:40px; margin-left:auto; }
+#pb-wave i { display:block; width:7px; border-radius:4px; background:#d4d4d8; }
+#pb-fax { left:1330px; top:130px; width:480px; height:330px; }
+.paper { position:absolute; width:250px; height:310px; background:#fff; border:1.5px solid #e4e4e7; border-radius:6px; box-shadow:0 6px 16px rgba(0,0,0,.06); }
+.paper i { display:block; height:10px; border-radius:5px; background:#ececec; margin:18px 22px 0; }
+#pb-portals { left:1210px; top:500px; width:640px; height:380px; }
+.win { position:absolute; width:560px; background:#fff; border:1.5px solid #e4e4e7; border-radius:16px; box-shadow:0 14px 40px rgba(0,0,0,.08); overflow:hidden; }
+.win .bar { height:44px; background:#f4f4f5; display:flex; gap:8px; align-items:center; padding:0 16px; }
+.win .bar i { width:12px; height:12px; border-radius:50%; background:#d4d4d8; display:block; }
+.win .bd { padding:20px 24px; font-size:28px; font-weight:650; }
+.win .err { color:#dc2626; font-size:28px; font-weight:600; margin-top:6px; }
+#pb-note { left:140px; top:640px; width:330px; height:250px; background:#fde68a; border-radius:6px; box-shadow:0 14px 30px rgba(0,0,0,.12); padding:28px; font-size:36px; font-weight:700; color:#713f12; line-height:1.2; }
+#pb-mail { left:520px; top:780px; width:600px; display:flex; gap:20px; align-items:center; }
+#pb-mail .env { width:70px; height:70px; border-radius:16px; background:#e0e7ff; display:grid; place-items:center; flex:none; }
+#pb-cal { left:110px; top:180px; width:300px; text-align:center; padding:0 0 22px; overflow:hidden; }
+#pb-cal .m { background:#dc2626; color:#fff; font-size:28px; font-weight:800; padding:10px 0; letter-spacing:.1em; }
+#pb-day { font-size:100px; font-weight:800; letter-spacing:-0.04em; margin-top:10px; font-variant-numeric:tabular-nums; }
+#pb-cal .s { font-size:28px; color:#71717a; }
+#pb-stamp { left:640px; top:380px; padding:14px 46px; border:10px solid #dc2626; color:#dc2626; border-radius:22px; font-size:150px; font-weight:900; letter-spacing:.04em; background:rgba(255,255,255,.6); z-index:20; }
+#pb-t { top:360px; font-size:132px; font-weight:600; z-index:30; }
+#pb-t .red { color:#dc2626; }
+#pb-t2 { top:660px; font-size:44px; font-weight:450; color:#3f3f46; z-index:30; }
+#pb-flash { position:absolute; inset:0; background:#fff; opacity:0; z-index:40; }
+
+  </style>
+  <div id="root" data-composition-id="problem" data-width="1920" data-height="1080">
+    <div id="pb-bg"></div>
+    <div id="pb-stage">
+      <div id="pb-cal" class="card"><div class="m">WAITING</div><div id="pb-day">Day 1</div><div class="s">since the order</div></div>
+      <div id="pb-phone" class="card pc"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2" style="width:38px;height:38px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><div class="t">Calling the insurer</div><div class="s">On hold <b id="pb-hold">46:58</b></div></div><div id="pb-wave"><i style="height:14px"></i><i style="height:30px"></i><i style="height:22px"></i><i style="height:38px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:12px"></i></div></div>
+      <div id="pb-fax" class="abs"><div class="paper pp0" id="pb-p0" style="left:40px;top:10px;transform:rotate(-6deg)"><i></i><i style="width:60%"></i><i></i><i style="width:75%"></i><i></i><i style="width:50%"></i></div><div class="paper pp1" id="pb-p1" style="left:110px;top:16px;transform:rotate(-1deg)"><i></i><i style="width:60%"></i><i></i><i style="width:75%"></i><i></i><i style="width:50%"></i></div><div class="paper pp2" id="pb-p2" style="left:180px;top:22px;transform:rotate(4deg)"><i></i><i style="width:60%"></i><i></i><i style="width:75%"></i><i></i><i style="width:50%"></i></div><div class="card pc" style="left:150px;top:220px;width:330px"><div class="t">Faxing 11 pages</div><div class="s" id="pb-faxp">Page 1 of 11</div></div></div>
+      <div id="pb-portals" class="abs"><div class="win" id="pb-w0" style="left:0px;top:0px"><div class="bar"><i></i><i></i><i></i></div><div class="bd">Northwind Health · Sign in<div class="err">Wrong password (2 of 3 tries)</div></div></div><div class="win" id="pb-w1" style="left:40px;top:100px"><div class="bar"><i></i><i></i><i></i></div><div class="bd">Harbor Health portal<div class="err">Session timed out</div></div></div><div class="win" id="pb-w2" style="left:80px;top:200px"><div class="bar"><i></i><i></i><i></i></div><div class="bd">Summit Mutual · Provider<div class="err">Form version 4 required</div></div></div></div>
+      <div id="pb-note" class="abs">Find the physical therapy notes!</div>
+      <div id="pb-mail" class="card pc"><span class="env"><svg viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2.2" style="width:36px;height:36px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><div class="t">Insurer: more information needed</div><div class="s">Request returned. Send again.</div></div></div>
+      <div id="pb-order" class="card"><div class="lab">NEW ORDER</div><h2>MRI, lower back</h2><div class="who">Maria Alvarez, 47 · Northwind Health</div>
+        <div id="pb-sig"><svg viewBox="0 0 340 90" style="width:300px;height:80px"><path id="pb-sigp" d="M8 62 C 30 10, 52 10, 50 58 S 80 80, 96 40 S 128 18, 132 56 C 140 70, 160 30, 178 44 S 214 70, 236 36 C 248 22, 262 70, 290 48 L 330 40" fill="none" stroke="#18181b" stroke-width="5" stroke-linecap="round"/></svg><span id="pb-signed">Signed</span></div></div>
+      <div id="pb-stamp" class="abs" data-layout-allow-overlap>DENIED</div>
+    </div>
+    <div id="pb-t" class="h"><span id="pb-ta">Prior auth is </span><span id="pb-tb" class="red">admin work.</span></div>
+    <div id="pb-t2" class="h">Phone calls, faxes, portals and paperwork. For every order.</div>
+    <div id="pb-flash"></div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const B = (n) => n * 0.5193;
+      const typeIn = (sel, text, at, dur) => {
+        const el = document.querySelector(sel); const p = { n: 0 };
+        tl.fromTo(p, { n: 0 }, { n: text.length, duration: dur, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(p.n)); } }, at);
+      };
+      const count = (sel, from, to, at, dur, fmt) => {
+        const el = document.querySelector(sel); const p = { v: from };
+        tl.fromTo(p, { v: from }, { v: to, duration: dur, ease: "none", onUpdate: () => { el.textContent = fmt(p.v); } }, at);
+      };
+      const shimmer = (sel, at, dur) => tl.fromTo(sel, { backgroundPosition: "100% 0" }, { backgroundPosition: "-100% 0", duration: dur, ease: "none" }, at);
+      const rise = (sel, at, d) => tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d || 0.5, ease: "expo.out" }, at);
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at);
+      const out = (sel, at, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: d || 0.2, immediateRender: false }, at);
+      const swap = (a, c, at) => { out(a, at, 0.15); tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at); };
+      const click = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.82, duration: 0.08 }, { scale: 1, duration: 0.18 }] }, at);
+      const press = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.94, duration: 0.08 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }] }, at);
+      const blurOut = (sel, at) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(18px)", duration: 0.4, ease: "power3.in", immediateRender: false }, at);
+      const title = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 30, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, at);
+
+
+      tl.fromTo("#pb-bg", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0);
+      rise("#pb-order", 0.1);
+      tl.fromTo("#pb-sigp", { strokeDasharray: 700, strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 0.3);
+      pop("#pb-signed", B(2));
+      tl.fromTo("#pb-order", { x: 0, scale: 1 }, { x: -60, y: 20, scale: 1, duration: 0.6, ease: "power2.inOut", immediateRender: false }, B(3));
+      pop("#pb-phone", B(4));
+      count("#pb-hold", 46 * 60 + 58, 47 * 60 + 12, B(4), B(14), (v) => { v = Math.floor(v); return Math.floor(v / 60) + ":" + String(v % 60).padStart(2, "0"); });
+      document.querySelectorAll("#pb-wave i").forEach((w, i) => tl.fromTo(w, { scaleY: 1 }, { keyframes: Array.from({ length: 14 }, (_, k) => ({ scaleY: [0.4, 1.3, 0.7, 1.1][(k + i) % 4], duration: B(0.5) })) }, B(4)));
+      rise("#pb-fax", B(5));
+      [0, 1, 2].forEach((i) => tl.fromTo("#pb-p" + i, { y: -120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, B(5) + i * B(1)));
+      count("#pb-faxp", 1, 7, B(5), B(9), (v) => "Page " + Math.floor(v) + " of 11");
+      [0, 1, 2].forEach((i) => pop("#pb-w" + i, B(7) + i * B(0.5)));
+      tl.fromTo("#pb-note", { opacity: 0, rotation: -14, scale: 1.3 }, { opacity: 1, rotation: -5, scale: 1, duration: 0.45, ease: "back.out(2)" }, B(9));
+      pop("#pb-mail", B(10));
+      pop("#pb-cal", B(11));
+      count("#pb-day", 1, 14, B(11), B(4), (v) => "Day " + Math.floor(v));
+      tl.fromTo("#pb-stamp", { opacity: 0, scale: 1.9, rotation: -16 }, { opacity: 1, scale: 1, rotation: -9, duration: 0.28, ease: "power4.in" }, B(15) - 0.28);
+      tl.fromTo("#pb-stage", { x: 0 }, { keyframes: [{ x: -14, duration: 0.04 }, { x: 10, duration: 0.05 }, { x: -5, duration: 0.05 }, { x: 0, duration: 0.06 }] }, B(15));
+      tl.fromTo("#pb-stage", { filter: "blur(0px)", opacity: 1 }, { filter: "blur(16px)", opacity: 0.16, duration: 0.6, ease: "power2.out", immediateRender: false }, B(17));
+      typeIn("#pb-ta", "Prior auth is ", B(17), 0.6);
+      typeIn("#pb-tb", "admin work.", B(17) + 0.65, 0.5);
+      rise("#pb-t2", B(20));
+      tl.fromTo(["#pb-t", "#pb-t2"], { scale: 1 }, { scale: 1.05, duration: B(10), ease: "none", immediateRender: false }, B(18));
+      tl.fromTo("#pb-flash", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.in" }, B(28) - 0.25);
+
+      window.__timelines["problem"] = tl;
+    })();
+  </script>
+</template>

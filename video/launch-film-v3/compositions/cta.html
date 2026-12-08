@@ -1,0 +1,71 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#18181b; overflow:hidden; }
+.abs { position:absolute; }
+.h { position:absolute; left:0; right:0; text-align:center; font-weight:500; letter-spacing:-0.035em; line-height:1.05; }
+.accent { color:#0f766e; }
+.card { position:absolute; background:#fff; border:1.5px solid #e7e6e1; border-radius:26px; box-shadow:0 24px 70px rgba(24,24,27,.09); }
+.shim { color:transparent; background:linear-gradient(90deg,#0f766e 0%,#5eead4 25%,#0f766e 50%,#5eead4 75%,#0f766e 100%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; }
+.ico { display:inline-grid; place-items:center; flex:none; }
+.mono { display:grid; place-items:center; flex:none; border-radius:16px; color:#fff; font-weight:800; }
+.cursor { position:absolute; width:58px; height:78px; z-index:60; }
+.tagc { position:absolute; left:46px; top:62px; background:#0f766e; color:#fff; font-size:28px; font-weight:650; border-radius:999px; padding:6px 16px; white-space:nowrap; box-shadow:0 8px 20px rgba(15,118,110,.35); }
+
+
+#ct-lock { position:absolute; left:0; right:0; top:200px; display:flex; justify-content:center; align-items:center; gap:34px; }
+#ct-name { font-size:140px; font-weight:600; letter-spacing:-0.05em; line-height:1; }
+#ct-q { top:430px; font-size:64px; font-weight:500; }
+#ct-btn { position:absolute; left:50%; top:580px; width:460px; height:120px; margin-left:-230px; border-radius:999px; background:#0f766e; color:#fff; font-size:46px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:18px; box-shadow:0 24px 60px rgba(15,118,110,.4); }
+#ct-ring { position:absolute; left:50%; top:580px; width:460px; height:120px; margin-left:-230px; border-radius:999px; border:4px solid #14b8a6; }
+#ct-chips { position:absolute; left:0; right:0; top:790px; display:flex; justify-content:center; gap:18px; }
+#ct-chips span { background:rgba(255,255,255,.8); border-radius:999px; padding:14px 28px; font-size:28px; font-weight:600; color:#3f3f46; }
+
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1920" data-height="1080">
+    <div id="ct-lock"><div id="ct-mw"><div class="ico" style="width:140px;height:140px;border-radius:37px;background:linear-gradient(135deg,#0f766e,#14b8a6);box-shadow:0 20px 60px rgba(15,118,110,.35)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:81px;height:81px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div></div><div id="ct-name">Preclear <span class="accent">AI</span></div></div>
+    <div id="ct-q" class="h">Want to automate your healthcare workflows?</div>
+    <div id="ct-ring"></div>
+    <div id="ct-btn">Book a call<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="width:40px;height:40px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div id="ct-chips"><span id="ct-c1">Works with Epic</span><span id="ct-c2">Stedi insurance checks</span><span id="ct-c3">Insurer websites</span></div>
+    <div id="ct-cur" class="cursor" style="left:1300px;top:900px"><svg viewBox="0 0 24 32" style="width:100%;height:100%;filter:drop-shadow(0 5px 8px rgba(0,0,0,.25))"><path d="M2 2 L2 26 L8.5 20 L13 30 L17 28.2 L12.6 18.6 L21 18.6 Z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const B = (n) => n * 0.5193;
+      const typeIn = (sel, text, at, dur) => {
+        const el = document.querySelector(sel); const p = { n: 0 };
+        tl.fromTo(p, { n: 0 }, { n: text.length, duration: dur, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(p.n)); } }, at);
+      };
+      const count = (sel, from, to, at, dur, fmt) => {
+        const el = document.querySelector(sel); const p = { v: from };
+        tl.fromTo(p, { v: from }, { v: to, duration: dur, ease: "none", onUpdate: () => { el.textContent = fmt(p.v); } }, at);
+      };
+      const shimmer = (sel, at, dur) => tl.fromTo(sel, { backgroundPosition: "100% 0" }, { backgroundPosition: "-100% 0", duration: dur, ease: "none" }, at);
+      const rise = (sel, at, d) => tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d || 0.5, ease: "expo.out" }, at);
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at);
+      const out = (sel, at, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: d || 0.2, immediateRender: false }, at);
+      const swap = (a, c, at) => { out(a, at, 0.15); tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at); };
+      const click = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.82, duration: 0.08 }, { scale: 1, duration: 0.18 }] }, at);
+      const press = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.94, duration: 0.08 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }] }, at);
+      const blurOut = (sel, at) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(18px)", duration: 0.4, ease: "power3.in", immediateRender: false }, at);
+      const title = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 30, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, at);
+
+
+      tl.fromTo("#ct-mw", { scale: 0.4, opacity: 0, rotation: -15 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.8, ease: "expo.out" }, B(0.3));
+      tl.fromTo("#ct-name", { opacity: 0, x: -50, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, B(1));
+      title("#ct-q", B(2.5));
+      pop("#ct-btn", B(4.5));
+      ["#ct-c1", "#ct-c2", "#ct-c3"].forEach((c, i) => rise(c, B(5) + i * 0.12, 0.45));
+      tl.fromTo("#ct-cur", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: -270, y: -240, duration: B(1.7), ease: "power2.inOut" }, B(5.6));
+      click("#ct-cur", B(7.4)); press("#ct-btn", B(7.4));
+      tl.fromTo("#ct-ring", { scale: 1, opacity: 0.9 }, { scale: 1.35, opacity: 0, duration: 0.5, ease: "power2.out" }, B(7.4));
+      tl.fromTo("#ct-btn", { backgroundColor: "#0f766e" }, { backgroundColor: "#115e59", duration: 0.15 }, B(7.4));
+
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

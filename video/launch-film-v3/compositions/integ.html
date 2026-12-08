@@ -1,0 +1,82 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#18181b; overflow:hidden; }
+.abs { position:absolute; }
+.h { position:absolute; left:0; right:0; text-align:center; font-weight:500; letter-spacing:-0.035em; line-height:1.05; }
+.accent { color:#0f766e; }
+.card { position:absolute; background:#fff; border:1.5px solid #e7e6e1; border-radius:26px; box-shadow:0 24px 70px rgba(24,24,27,.09); }
+.shim { color:transparent; background:linear-gradient(90deg,#0f766e 0%,#5eead4 25%,#0f766e 50%,#5eead4 75%,#0f766e 100%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; }
+.ico { display:inline-grid; place-items:center; flex:none; }
+.mono { display:grid; place-items:center; flex:none; border-radius:16px; color:#fff; font-weight:800; }
+.cursor { position:absolute; width:58px; height:78px; z-index:60; }
+.tagc { position:absolute; left:46px; top:62px; background:#0f766e; color:#fff; font-size:28px; font-weight:650; border-radius:999px; padding:6px 16px; white-space:nowrap; box-shadow:0 8px 20px rgba(15,118,110,.35); }
+
+
+#ig-t { top:80px; font-size:84px; }
+.ig { width:490px; height:116px; display:flex; align-items:center; gap:22px; padding:0 22px; z-index:5; }
+.ig .t { font-size:32px; font-weight:700; letter-spacing:-0.02em; }
+.ig .s { font-size:28px; color:#71717a; margin-top:2px; white-space:nowrap; }
+#ig-svg { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+#ig-hub { position:absolute; left:860px; top:560px; z-index:6; }
+#ig-hring { position:absolute; left:860px; top:560px; width:200px; height:200px; border-radius:54px; border:4px solid #14b8a6; }
+
+  </style>
+  <div id="root" data-composition-id="integ" data-width="1920" data-height="1080">
+    <div id="ig-t" class="h">Works with the systems <span class="accent">you already use.</span></div>
+    <svg id="ig-svg" viewBox="0 0 1920 1080" data-layout-ignore><line id="ig-l-epic" x1="960" y1="660" x2="470" y2="420" stroke="#14b8a6" stroke-width="3" stroke-dasharray="1200" stroke-dashoffset="1200" /><line id="ig-l-stedi" x1="960" y1="660" x2="1450" y2="420" stroke="#14b8a6" stroke-width="3" stroke-dasharray="1200" stroke-dashoffset="1200" /><line id="ig-l-web" x1="960" y1="660" x2="370" y2="660" stroke="#14b8a6" stroke-width="3" stroke-dasharray="1200" stroke-dashoffset="1200" /><line id="ig-l-pas" x1="960" y1="660" x2="1550" y2="660" stroke="#14b8a6" stroke-width="3" stroke-dasharray="1200" stroke-dashoffset="1200" /><line id="ig-l-docs" x1="960" y1="660" x2="470" y2="900" stroke="#14b8a6" stroke-width="3" stroke-dasharray="1200" stroke-dashoffset="1200" /><line id="ig-l-cal" x1="960" y1="660" x2="1450" y2="900" stroke="#14b8a6" stroke-width="3" stroke-dasharray="1200" stroke-dashoffset="1200" /><circle id="ig-d-epic" cx="960" cy="660" r="9" fill="#0f766e" opacity="0" /><circle id="ig-d-stedi" cx="960" cy="660" r="9" fill="#0f766e" opacity="0" /><circle id="ig-d-web" cx="960" cy="660" r="9" fill="#0f766e" opacity="0" /><circle id="ig-d-pas" cx="960" cy="660" r="9" fill="#0f766e" opacity="0" /><circle id="ig-d-docs" cx="960" cy="660" r="9" fill="#0f766e" opacity="0" /><circle id="ig-d-cal" cx="960" cy="660" r="9" fill="#0f766e" opacity="0" /></svg>
+    <div id="ig-hring"></div>
+    <div id="ig-hub"><div class="ico" style="width:200px;height:200px;border-radius:54px;background:linear-gradient(135deg,#0f766e,#14b8a6);box-shadow:0 24px 70px rgba(15,118,110,.4)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:115px;height:115px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div></div>
+    <div id="ig-epic" class="card ig" style="left:225px;top:362px"><span class="mono" style="width:76px;height:76px;background:#c8102e;font-size:34px">E</span><div><div class="t">Epic</div><div class="s">Orders and charts, read live</div></div></div>
+    <div id="ig-stedi" class="card ig" style="left:1205px;top:362px"><span class="mono" style="width:76px;height:76px;background:#18181b;font-size:34px">S</span><div><div class="t">Stedi</div><div class="s">Insurance checks in seconds</div></div></div>
+    <div id="ig-web" class="card ig" style="left:125px;top:602px"><span class="mono" style="width:76px;height:76px;background:#1e3a8a;font-size:34px">N</span><div><div class="t">Insurer websites</div><div class="s">Filled in by the agent</div></div></div>
+    <div id="ig-pas" class="card ig" style="left:1305px;top:602px"><span class="mono" style="width:76px;height:76px;background:#0f766e;font-size:28px">278</span><div><div class="t">e-Prior auth</div><div class="s">X12 278 and FHIR PAS</div></div></div>
+    <div id="ig-docs" class="card ig" style="left:225px;top:842px"><span class="mono" style="width:76px;height:76px;background:#64748b;font-size:34px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" style="width:34px;height:34px;flex:none"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg></span><div><div class="t">Faxes and PDFs</div><div class="s">Read, quoted and filed</div></div></div>
+    <div id="ig-cal" class="card ig" style="left:1205px;top:842px"><span class="mono" style="width:76px;height:76px;background:#dc2626;font-size:34px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" style="width:34px;height:34px"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div><div class="t">Clinic calendar</div><div class="s">Visit booked when approved</div></div></div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const B = (n) => n * 0.5193;
+      const typeIn = (sel, text, at, dur) => {
+        const el = document.querySelector(sel); const p = { n: 0 };
+        tl.fromTo(p, { n: 0 }, { n: text.length, duration: dur, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(p.n)); } }, at);
+      };
+      const count = (sel, from, to, at, dur, fmt) => {
+        const el = document.querySelector(sel); const p = { v: from };
+        tl.fromTo(p, { v: from }, { v: to, duration: dur, ease: "none", onUpdate: () => { el.textContent = fmt(p.v); } }, at);
+      };
+      const shimmer = (sel, at, dur) => tl.fromTo(sel, { backgroundPosition: "100% 0" }, { backgroundPosition: "-100% 0", duration: dur, ease: "none" }, at);
+      const rise = (sel, at, d) => tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d || 0.5, ease: "expo.out" }, at);
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at);
+      const out = (sel, at, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: d || 0.2, immediateRender: false }, at);
+      const swap = (a, c, at) => { out(a, at, 0.15); tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at); };
+      const click = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.82, duration: 0.08 }, { scale: 1, duration: 0.18 }] }, at);
+      const press = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.94, duration: 0.08 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }] }, at);
+      const blurOut = (sel, at) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(18px)", duration: 0.4, ease: "power3.in", immediateRender: false }, at);
+      const title = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 30, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, at);
+
+
+      title("#ig-t", 0.1);
+      tl.fromTo("#ig-hub", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.1);
+      const NODES = [["epic", 470, 420], ["stedi", 1450, 420], ["web", 370, 660], ["pas", 1550, 660], ["docs", 470, 900], ["cal", 1450, 900]];
+      NODES.forEach(([k, x, y], i) => {
+        const at = B(1.5 + i);
+        tl.fromTo("#ig-l-" + k, { strokeDashoffset: 1200 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, at);
+        pop("#ig-" + k, at + 0.15);
+        for (let r = 0; r < 3; r++) {
+          const s = at + 0.6 + r * B(2.5) + (i % 2) * B(0.5);
+          const dir = (r + i) % 2 === 0;
+          tl.fromTo("#ig-d-" + k, { attr: { cx: dir ? 960 : x, cy: dir ? 660 : y }, opacity: 1 }, { attr: { cx: dir ? x : 960, cy: dir ? y : 660 }, opacity: 1, duration: B(1.4), ease: "power1.inOut", immediateRender: false }, s);
+        }
+      });
+      [B(4), B(8), B(12)].forEach((t) => tl.fromTo("#ig-hring", { scale: 1, opacity: 0.8 }, { scale: 1.9, opacity: 0, duration: 1.0, ease: "power2.out" }, t));
+      tl.fromTo("#ig-hub", { scale: 1 }, { scale: 9, duration: 0.6, ease: "power3.in", immediateRender: false }, B(15) - 0.1);
+      blurOut(["#ig-t", "#ig-svg", ".ig", "#ig-hring"], B(14.6));
+
+      window.__timelines["integ"] = tl;
+    })();
+  </script>
+</template>

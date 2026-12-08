@@ -1,0 +1,117 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#18181b; overflow:hidden; }
+.abs { position:absolute; }
+.h { position:absolute; left:0; right:0; text-align:center; font-weight:500; letter-spacing:-0.035em; line-height:1.05; }
+.accent { color:#0f766e; }
+.card { position:absolute; background:#fff; border:1.5px solid #e7e6e1; border-radius:26px; box-shadow:0 24px 70px rgba(24,24,27,.09); }
+.shim { color:transparent; background:linear-gradient(90deg,#0f766e 0%,#5eead4 25%,#0f766e 50%,#5eead4 75%,#0f766e 100%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; }
+.ico { display:inline-grid; place-items:center; flex:none; }
+.mono { display:grid; place-items:center; flex:none; border-radius:16px; color:#fff; font-weight:800; }
+.cursor { position:absolute; width:58px; height:78px; z-index:60; }
+.tagc { position:absolute; left:46px; top:62px; background:#0f766e; color:#fff; font-size:28px; font-weight:650; border-radius:999px; padding:6px 16px; white-space:nowrap; box-shadow:0 8px 20px rgba(15,118,110,.35); }
+
+
+#dc-t { top:70px; font-size:80px; }
+#dc-stack { position:absolute; left:150px; top:220px; width:640px; height:800px; }
+.pg { position:absolute; width:600px; height:760px; background:#fff; border:1.5px solid #e4e4e7; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,.09); padding:44px 46px; overflow:hidden; }
+.pg .k { font-size:28px; font-weight:700; color:#0f766e; letter-spacing:.06em; }
+.pg h4 { font-size:40px; font-weight:700; letter-spacing:-0.03em; margin:8px 0 20px; }
+.pg i { display:block; height:12px; border-radius:6px; background:#efefee; margin:16px 0; }
+.pg .ln { font-size:28px; color:#3f3f46; padding:8px 12px; margin:10px -12px; border-radius:10px; position:relative; }
+.pg .hlb { position:absolute; inset:0; border-radius:10px; background:#fef08a; opacity:0; }
+.pg .ln span { position:relative; }
+#dc-scan { position:absolute; left:0; right:0; height:90px; top:0; background:linear-gradient(180deg, rgba(20,184,166,0) 0%, rgba(20,184,166,.28) 85%, rgba(20,184,166,.9) 100%); }
+#dc-badge { position:absolute; left:170px; top:960px; display:flex; gap:14px; align-items:center; background:#18181b; color:#fff; border-radius:999px; padding:14px 26px; font-size:28px; font-weight:600; z-index:10; white-space:nowrap; }
+#dc-rules { left:900px; top:250px; width:880px; padding:36px 40px; }
+#dc-rules h3 { font-size:40px; font-weight:700; letter-spacing:-0.03em; display:flex; align-items:center; justify-content:space-between; }
+#dc-count { font-size:28px; background:#fef3c7; color:#b45309; border-radius:999px; padding:8px 20px; }
+.rr { display:flex; align-items:center; gap:20px; height:118px; border-top:1.5px solid #f1f0ec; position:relative; }
+.rr .ic { width:50px; height:50px; border-radius:50%; border:3px solid #d4d4d8; position:relative; flex:none; }
+.rr .ic > span { position:absolute; inset:-3px; border-radius:50%; display:grid; place-items:center; opacity:0; }
+.rr .rt { font-size:32px; font-weight:650; }
+.rr .rq { font-size:28px; color:#0f766e; font-weight:600; margin-top:4px; opacity:0; }
+.miss .rq { color:#b91c1c; }
+.qchip { position:absolute; left:0; top:0; background:#fff; border:2px solid #14b8a6; color:#0f766e; border-radius:12px; padding:8px 16px; font-size:28px; font-weight:650; white-space:nowrap; z-index:20; box-shadow:0 10px 24px rgba(15,118,110,.2); opacity:0; }
+
+  </style>
+  <div id="root" data-composition-id="docs" data-width="1920" data-height="1080">
+    <div id="dc-t" class="h">Reads the chart. <span class="accent">Quotes the proof.</span></div>
+    <div id="dc-stack">
+      <div class="pg" style="left:44px;top:30px;transform:rotate(3deg)" data-layout-ignore><div class="k">PT NOTE</div><h4>Cedar Grove PT · Sep 25</h4><i></i><i style="width:70%"></i><i></i></div>
+      <div class="pg" style="left:22px;top:14px;transform:rotate(1.5deg)" data-layout-ignore><div class="k">MRI ORDER</div><h4>Imaging order · Oct 2</h4><i></i><i style="width:70%"></i><i></i></div>
+      <div class="pg" id="dc-front" style="left:0;top:0">
+        <div class="k">DOCTOR'S NOTE</div><h4>Visit note · Oct 2</h4>
+        <i data-layout-ignore></i><i style="width:80%" data-layout-ignore></i>
+        <div class="ln" id="dc-hl0"><span class="hlb" id="dc-hl0-b"></span><span>Pain goes down the left leg to the foot.</span></div><i style="width:90%" data-layout-ignore></i>
+        <div class="ln" id="dc-hl1"><span class="hlb" id="dc-hl1-b"></span><span>Low back pain since early September.</span></div><i style="width:78%" data-layout-ignore></i>
+        <div class="ln" id="dc-hl2"><span class="hlb" id="dc-hl2-b"></span><span>Straight leg raise positive on the left.</span></div><i style="width:66%" data-layout-ignore></i>
+        <i data-layout-ignore></i><i style="width:60%" data-layout-ignore></i>
+        <div id="dc-scan" data-layout-ignore></div>
+      </div>
+    </div>
+    <div id="dc-badge" class="shimwrap"><svg viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linejoin="round" style="width:30px;height:30px;flex:none"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg><span id="dc-read">Reading note 1 of 14</span></div>
+    <div id="dc-rules" class="card">
+      <h3>Northwind MRI rules <span id="dc-count">0 of 4 met</span></h3>
+        <div class="rr" id="dc-r0"><span class="ic"><span id="dc-r0-ok" style="background:#16a34a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><div><div class="rt">Leg pain</div><div class="rq" id="dc-r0-q">Quoted from the visit note, Oct 2</div></div></div>
+        <div class="rr" id="dc-r1"><span class="ic"><span id="dc-r1-ok" style="background:#16a34a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><div><div class="rt">Pain over 6 weeks</div><div class="rq" id="dc-r1-q">Quoted from the visit note, Oct 2</div></div></div>
+        <div class="rr" id="dc-r2"><span class="ic"><span id="dc-r2-ok" style="background:#16a34a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><div><div class="rt">Exam findings</div><div class="rq" id="dc-r2-q">Quoted from the visit note, Oct 2</div></div></div>
+        <div class="rr miss" id="dc-r3"><span class="ic"><span id="dc-r3-ok" style="background:#dc2626"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" style="width:26px;height:26px;flex:none"><path d="M7 7l10 10M17 7L7 17"/></svg></span></span><div><div class="rt">6 weeks of physical therapy</div><div class="rq" id="dc-r3-q">Missing. Chart shows 4 of 6 weeks.</div></div></div>
+    </div>
+    <div class="qchip" id="dc-q0" data-layout-allow-overlap>“Pain goes down the left leg”</div>
+    <div class="qchip" id="dc-q1" data-layout-allow-overlap>“Since early September”</div>
+    <div class="qchip" id="dc-q2" data-layout-allow-overlap>“Straight leg raise positive”</div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const B = (n) => n * 0.5193;
+      const typeIn = (sel, text, at, dur) => {
+        const el = document.querySelector(sel); const p = { n: 0 };
+        tl.fromTo(p, { n: 0 }, { n: text.length, duration: dur, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(p.n)); } }, at);
+      };
+      const count = (sel, from, to, at, dur, fmt) => {
+        const el = document.querySelector(sel); const p = { v: from };
+        tl.fromTo(p, { v: from }, { v: to, duration: dur, ease: "none", onUpdate: () => { el.textContent = fmt(p.v); } }, at);
+      };
+      const shimmer = (sel, at, dur) => tl.fromTo(sel, { backgroundPosition: "100% 0" }, { backgroundPosition: "-100% 0", duration: dur, ease: "none" }, at);
+      const rise = (sel, at, d) => tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d || 0.5, ease: "expo.out" }, at);
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at);
+      const out = (sel, at, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: d || 0.2, immediateRender: false }, at);
+      const swap = (a, c, at) => { out(a, at, 0.15); tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at); };
+      const click = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.82, duration: 0.08 }, { scale: 1, duration: 0.18 }] }, at);
+      const press = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.94, duration: 0.08 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }] }, at);
+      const blurOut = (sel, at) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(18px)", duration: 0.4, ease: "power3.in", immediateRender: false }, at);
+      const title = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 30, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, at);
+
+
+      title("#dc-t", 0.1);
+      tl.fromTo("#dc-stack", { opacity: 0, x: -120, rotation: -3 }, { opacity: 1, x: 0, rotation: 0, duration: 0.7, ease: "expo.out" }, 0.1);
+      rise("#dc-rules", B(1));
+      rise("#dc-badge", B(1.5));
+      count("#dc-read", 1, 14, B(1.5), B(15), (v) => "Reading note " + Math.floor(v) + " of 14");
+      tl.fromTo("#dc-scan", { y: -90 }, { y: 760, duration: B(6), ease: "none" }, B(1.5));
+      tl.fromTo("#dc-scan", { y: -90 }, { y: 760, duration: B(6), ease: "none", immediateRender: false }, B(8));
+      const ST = [[190, 470], [190, 560], [190, 650]], EN = [[1000, 390], [1000, 508], [1000, 626]];
+      [0, 1, 2].forEach((i) => {
+        const at = B(3 + i * 2.5), land = at + 2.3;
+        tl.fromTo("#dc-hl" + i + "-b", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at);
+        tl.fromTo("#dc-q" + i, { opacity: 0, x: ST[i][0], y: ST[i][1], scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.2 }, at + 0.2);
+        tl.fromTo("#dc-q" + i, { x: ST[i][0], y: ST[i][1] }, { x: EN[i][0] + 330, y: EN[i][1] + 34, duration: 0.7, ease: "power2.inOut", immediateRender: false }, at + 1.4);
+        tl.fromTo("#dc-q" + i, { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.6, duration: 0.15, immediateRender: false }, land);
+        tl.fromTo("#dc-r" + i + "-ok", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, land);
+        tl.fromTo("#dc-r" + i + "-q", { opacity: 0 }, { opacity: 1, duration: 0.25 }, land);
+      });
+      count("#dc-count", 0, 3, B(3) + 2.3, B(5) + 0.01, (v) => Math.floor(v) + " of 4 met");
+      tl.fromTo("#dc-r3-ok", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, B(14));
+      tl.fromTo("#dc-r3-q", { opacity: 0 }, { opacity: 1, duration: 0.25 }, B(14));
+      tl.fromTo("#dc-r3", { backgroundColor: "rgba(254,242,242,0)" }, { backgroundColor: "rgba(254,242,242,1)", duration: 0.3 }, B(14));
+      blurOut(["#dc-t", "#dc-stack", "#dc-badge", "#dc-rules"], B(19.2));
+
+      window.__timelines["docs"] = tl;
+    })();
+  </script>
+</template>
