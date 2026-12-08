@@ -39,7 +39,7 @@ Live demo from the doctor's order: `reset_demo --yes`, `seed_hapi --charts-only`
 - Product name final: **Preclear AI** (D-029). Sidebar, tab title, README, tour and film updated.
 - Launch film v2: `video/launch-film` (HyperFrames). 58 s, ImagineArt-style, owner's funky track, teal only. Rebuild with `python3 tools/v2.py`, render to `renders/` (git-ignored).
 - Launch film v3: `video/launch-film-v3`. 72 s. Adds the problem montage, integrations hub, document reading, browser agent on an insurance portal, and a "Book a call" CTA. Rebuild with `python3 tools/v3.py`. v2 unchanged.
-- Landing page (SPEC-016): `/` is a case-study landing page, prerendered at build, with llms.txt, llms-full.txt, JSON-LD, robots.txt for AI bots and Ask AI links. The dashboard moved to `/dashboard`. Metrics are estimates. Set `SITE_URL` at build for the sitemap and canonical link.
+- Landing page (SPEC-016): `/` is a case-study landing page for the end-to-end workflow. The demo video sits right under the hero; an "Inside the product" section shows 4 real app screens (captured from the `full-story` snapshot). It is prerendered at build, with llms.txt, llms-full.txt, JSON-LD, robots.txt for AI bots and Ask AI links. The dashboard moved to `/dashboard`. Metrics are estimates. Set `SITE_URL` at build for the sitemap and canonical link.
 - Launch film v4: `video/launch-film-v4`. 67 s. New look from the open-design.ai and motionvideo.xyz references: dark open, tilted card walls, one evidence-chain panel with tool steps, portal zoom, serif type. Rebuild with `python3 tools/v4.py`. v2 and v3 unchanged.
 
 ## In progress
