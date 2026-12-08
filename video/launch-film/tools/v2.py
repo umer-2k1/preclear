@@ -149,7 +149,7 @@ css = BOX_CSS + """
 #op-sub { top:540px; font-size:32px; font-weight:600; letter-spacing:.24em; color:#18181b; opacity:.75; }
 #op-box { top:700px; }
 """
-body = f'''    <div id="op-lock"><div id="op-mw">{mark(170, "op-mark", "box-shadow:0 20px 60px rgba(15,118,110,.35)")}</div><div id="op-name">Preclear</div></div>
+body = f'''    <div id="op-lock"><div id="op-mw">{mark(170, "op-mark", "box-shadow:0 20px 60px rgba(15,118,110,.35)")}</div><div id="op-name">Preclear <span class="accent">AI</span></div></div>
     <div id="op-sub" class="h">THE PRIOR AUTH AGENT</div>
 {box("op")}'''
 js = """
@@ -447,7 +447,7 @@ css = """
 #en-chips { position:absolute; left:0; right:0; top:690px; display:flex; justify-content:center; gap:18px; }
 #en-chips span { background:rgba(255,255,255,.75); border-radius:999px; padding:14px 28px; font-size:28px; font-weight:600; color:#3f3f46; }
 """
-body = f'''    <div id="en-lock"><div id="en-mw">{mark(170, "", "box-shadow:0 20px 60px rgba(15,118,110,.35)")}</div><div id="en-name">Preclear</div></div>
+body = f'''    <div id="en-lock"><div id="en-mw">{mark(170, "", "box-shadow:0 20px 60px rgba(15,118,110,.35)")}</div><div id="en-name">Preclear <span class="accent">AI</span></div></div>
     <div id="en-sub" class="h">PRIOR AUTH ON AUTOPILOT</div>
     <div id="en-chips"><span id="en-c1">Works with Epic</span><span id="en-c2">Insurance checks</span><span id="en-c3">Insurer websites</span></div>'''
 js = """
