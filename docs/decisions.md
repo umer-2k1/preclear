@@ -93,3 +93,5 @@ Owner feedback after the full demo: a human step (sign, add the missing record, 
 - Why: The owner wanted the name to show that the work is automated. "Auth" names were rejected because they sound like login and security. "ClearFlow AI" was rejected because it is generic and likely taken in healthcare.
 - Applied to: sidebar wordmark, browser tab title, README, product tour, launch film open and end card.
 - Open: trademark and domain search not done yet.
+### D-030 · 2026-12-08 · Public landing page at `/`, dashboard at `/dashboard`
+Owner asked for a landing page that tells the story (problem, manual workflow, browser agent, integrations, impact, demo) with "Book a call" (Cal.com) and "Get started" (the real dashboard). The landing page takes `/`, and the dashboard moves to `/dashboard`, so the public URL opens on the story. Other app routes stay the same. Impact numbers are illustrative estimates with the assumptions shown on the page, until a pilot clinic gives measured results. The demo video is launch film V3, kept in `apps/web/public/media/` so the page works offline. **Status:** active.
