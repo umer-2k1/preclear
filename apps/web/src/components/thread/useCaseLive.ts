@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { apiUrl, postJson, type BrowserStep } from '@/lib/api'
+import { postJson, type BrowserStep } from '@/lib/api'
+import { openEvents } from '@/lib/live'
 import { WORKING } from '@/lib/plain'
 
 /** The browser agent as the live channel reports it (SPEC-015). */
@@ -27,10 +28,10 @@ export function useCaseLive(caseId: string, onChange: () => void) {
   changed.current = onChange
 
   useEffect(() => {
-    const es = new EventSource(apiUrl(`/api/cases/${caseId}/live`))
+    const es = openEvents(`/api/cases/${caseId}/live`)
     let failed = false
     const on = <T,>(name: string, fn: (d: T) => void) =>
-      es.addEventListener(name, (e) => fn(JSON.parse((e as MessageEvent<string>).data) as T))
+      es.addEventListener(name, (e) => fn(JSON.parse(e.data) as T))
 
     on<{ running: boolean; node: string | null; browser: LiveBrowser | null; frame: string | null }>('state', (d) => {
       setRunning(d.running)

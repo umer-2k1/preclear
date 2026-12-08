@@ -1,7 +1,8 @@
 import { ChevronLeft, ChevronRight, MousePointerClick, Pause, Play, Type, Eye, Globe } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { apiUrl, type BrowserSession } from '@/lib/api'
+import type { BrowserSession } from '@/lib/api'
+import { useApiImage } from '@/lib/live'
 
 const STEP_MS = 900
 const ICON = { open: Globe, type: Type, click: MousePointerClick, read: Eye } as const
@@ -24,10 +25,14 @@ export function BrowserReplay({ session }: { session: BrowserSession }) {
 
   if (!steps.length) return <div className="px-3.5 py-6 text-center text-ink-3">No steps recorded ({session.status}).</div>
   const step = steps[Math.max(0, i)]
-  const play = () => {
-    if (i >= steps.length - 1) setI(0)
-    setPlaying(true)
-  }
+  return <ReplayView steps={steps} step={step} i={i} setI={setI} playing={playing} setPlaying={setPlaying} play={() => { if (i >= steps.length - 1) setI(0); setPlaying(true) }} />
+}
+
+function ReplayView({ steps, step, i, setI, playing, setPlaying, play }: {
+  steps: BrowserSession['steps']; step: BrowserSession['steps'][number]; i: number; setI: (n: number) => void
+  playing: boolean; setPlaying: (p: boolean) => void; play: () => void
+}) {
+  const src = useApiImage(step.screenshot)
   return (
     <div className="grid gap-3 p-3 lg:grid-cols-[minmax(0,1fr)_260px]">
       <div>
@@ -36,7 +41,7 @@ export function BrowserReplay({ session }: { session: BrowserSession }) {
             <span className="flex gap-1"><i className="size-2 rounded-full bg-[#e8e7e3]" /><i className="size-2 rounded-full bg-[#e8e7e3]" /><i className="size-2 rounded-full bg-[#e8e7e3]" /></span>
             <span className="truncate">{step.url}</span>
           </div>
-          <img src={apiUrl(step.screenshot)} alt={`Step ${step.n}: ${step.action} ${step.target}`} className="block w-full" />
+          <img src={src} alt={`Step ${step.n}: ${step.action} ${step.target}`} className="block w-full" />
         </div>
         <div className="mt-2 flex items-center gap-2">
           <button onClick={() => setI(Math.max(0, i - 1))} className="rounded-md border border-line p-1" aria-label="Previous step"><ChevronLeft className="size-4" /></button>

@@ -10,6 +10,7 @@ async function send(path: string, init?: RequestInit) {
   const headers = new Headers(init?.headers)
   const key = localStorage.getItem(KEY)
   if (key) headers.set('X-Demo-Key', key)
+  if (API_BASE) headers.set('ngrok-skip-browser-warning', '1') // free ngrok warning page (SPEC-017)
   return fetch(apiUrl(`/api${path}`), { ...init, headers })
 }
 
