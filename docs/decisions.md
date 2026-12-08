@@ -85,3 +85,11 @@ Owner feedback: the dashboard and the agent thread were full of jargon (codes, s
 
 ### D-028 · 2026-12-07 · Agents continue after a human step; live browser video
 Owner feedback after the full demo: a human step (sign, add the missing record, approve) should hand the case straight back to the agents, and the insurer website step should be visible live, not only as a replay. The API now starts the next run itself, in the background, after each human step. The one-run-per-case lock stays. Each case has a live event channel in memory; the case page listens to it over Server-Sent Events, so a run looks the same whether a click or a human step started it. The browser agent stays Playwright (D-025). It sends the Chromium screencast (JPEG frames over CDP) to the same channel, types one character at a time and pauses between steps, so a person can follow. The owner suggested Vercel agent-browser, which also streams its view; Playwright's screencast gives the same result without replacing a working agent. The channel lives in one API process; several API workers would need a shared channel (for example Redis). **Status:** active.
+
+## D-029: Product name is "Preclear AI"
+
+- Date: 2026-12-08
+- Decision: The product name is **Preclear AI**. Short form "Preclear" stays fine in running text.
+- Why: The owner wanted the name to show that the work is automated. "Auth" names were rejected because they sound like login and security. "ClearFlow AI" was rejected because it is generic and likely taken in healthcare.
+- Applied to: sidebar wordmark, browser tab title, README, product tour, launch film open and end card.
+- Open: trademark and domain search not done yet.
