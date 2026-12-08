@@ -1,9 +1,9 @@
-# SPEC-017 · Free public deploy: Vercel website, Render API
+# SPEC-017 · Free public deploy: Vercel website, API through ngrok
 
 - **Status:** in progress
 - **Milestone:** Launch
 - **Owner:** Muhammad Umer
-- **Related decisions:** D-031, D-032
+- **Related decisions:** D-031, D-032, D-033
 
 ## Goal
 Put the working application online with no paid service. Visitors open the landing page and the dashboard, and the agents (including the browser agent) run on the live API.
@@ -11,7 +11,7 @@ Put the working application online with no paid service. Visitors open the landi
 ## Scope
 In:
 - Website (`apps/web`) on Vercel Hobby (free). It calls the API at `VITE_API_BASE`.
-- API (`api`) as a Docker web service on Render's free plan (512 MB, 0.1 CPU, sleeps after 15 min). Chromium is in the image. Port 7860.
+- API (`api`) runs on the owner's Mac and is reachable at a free static ngrok domain (`scripts/serve-public.sh`). The Docker image (`deploy/api`, `render.yaml`) stays for a future host.
 - Database stays on Neon (free), the same one used now.
 - Config from environment variables: Epic private key as text, CORS origins, portal and mock PAS URLs, demo key.
 - A demo key on write actions, so strangers cannot spend the LLM and Stedi quota.
@@ -26,6 +26,7 @@ Out:
 3. The API allows CORS from `CORS_ORIGINS` (comma list) plus `http://localhost:5173`.
 4. If `DEMO_KEY` is set, any non-GET request under `/api/` needs the header `X-Demo-Key`. Without it the API returns 401. GET requests, `/portal/*` and `/mock/pas/*` stay open (the browser agent and the request agent call them).
 5. On a 401, the web app asks for the demo key once, keeps it in localStorage and retries.
+5a. For a remote API, every request sends `ngrok-skip-browser-warning`. The live channel uses a fetch-based EventSource and screenshots load as blobs, because native EventSource and `<img>` cannot send headers.
 6. The browser agent and the request agent reach the mock portal and mock PAS inside the same container (`PORTAL_BASE_URL`, `PAS_BASE_URL` point to `http://localhost:7860`).
 7. At startup, if the screenshots folder is empty, the API copies the bundled demo screenshots into it. Screenshots of new runs live until the service restarts or sleeps.
 8. Secrets are typed by the owner into Render's Blueprint form (`sync: false` in `render.yaml`). They are never in the repo or the image.

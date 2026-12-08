@@ -103,3 +103,7 @@ The owner wants a working public app with no paid service. Vercel Hobby hosts th
 
 ### D-032 · 2026-12-08 · API on Render free instead of a Hugging Face Space
 Hugging Face now needs a paid PRO plan for Docker Spaces (402 on create), so D-031's API host is replaced by a Render free web service, deployed from `render.yaml`. No card is needed. Limits: 512 MB RAM, 0.1 CPU, sleep after 15 minutes idle with about 1 minute to wake, disk reset on restart. Reads work well; a live browser agent run may be slow or run out of memory, so the Loom recording uses the API on the owner's Mac.
+
+### D-033 · 2026-12-08 · API through a free ngrok domain, from the owner's Mac
+Render now asks for a card for any service, and Cloudflare quick tunnels do not support SSE (named tunnels need a paid domain). The owner wants no card and no cost, so the API runs on the owner's Mac and is published at a free static ngrok domain. The website on Vercel calls it directly.
+- Trade-offs: the live API works only while the Mac runs `scripts/serve-public.sh`; free ngrok allows 1 GB and 20,000 requests a month; ngrok's browser warning page is skipped with a header, so the live channel and screenshots load through fetch.
