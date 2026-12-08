@@ -10,9 +10,9 @@ import {
 import { LandingPage } from '@/pages/LandingPage'
 
 export const META = {
-  title: 'Preclear AI · An AI browser agent for prior authorization',
+  title: 'Preclear AI · End-to-end prior authorization, run by AI agents',
   description:
-    'Preclear AI automates prior authorization for clinics. It reads the chart, checks insurance, and uses an AI browser agent to fill any insurance portal, with a person approving before anything is sent.',
+    'Preclear AI runs the whole prior authorization workflow for clinics: from the doctor’s order to the insurer’s answer. AI agents check insurance, read the chart, fill any insurance portal with a browser agent, follow up and book the visit. A person approves before anything is sent.',
 }
 
 export function render() {
@@ -89,7 +89,7 @@ Preclear AI handles prior authorization (insurer approval before a test or proce
 
 export function llmsFullTxt(site: string) {
   const list = (xs: string[]) => xs.map((x) => `- ${x}`).join('\n')
-  return `# Preclear AI: an AI browser agent for prior authorization
+  return `# Preclear AI: end-to-end prior authorization, run by AI agents
 
 ${META.description}
 
