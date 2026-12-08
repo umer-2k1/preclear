@@ -39,6 +39,7 @@ Live demo from the doctor's order: `reset_demo --yes`, `seed_hapi --charts-only`
 - Product name final: **Preclear AI** (D-029). Sidebar, tab title, README, tour and film updated.
 - Launch film v2: `video/launch-film` (HyperFrames). 58 s, ImagineArt-style, owner's funky track, teal only. Rebuild with `python3 tools/v2.py`, render to `renders/` (git-ignored).
 - Launch film v3: `video/launch-film-v3`. 72 s. Adds the problem montage, integrations hub, document reading, browser agent on an insurance portal, and a "Book a call" CTA. Rebuild with `python3 tools/v3.py`. v2 unchanged.
+- Launch film v4: `video/launch-film-v4`. 67 s. New look from the open-design.ai and motionvideo.xyz references: dark open, tilted card walls, one evidence-chain panel with tool steps, portal zoom, serif type. Rebuild with `python3 tools/v4.py`. v2 and v3 unchanged.
 
 ## In progress
 - Nothing.
