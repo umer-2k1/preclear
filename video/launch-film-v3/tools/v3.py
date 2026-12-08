@@ -264,12 +264,12 @@ write("meet", css, body, js)
 
 # ================================================================ integrations (44-60)
 NODES = [  # id, mono, color, title, sub, cx, cy
-    ("epic", "E", "#c8102e", "Epic", "Orders and charts, read live", 470, 420),
-    ("stedi", "S", "#18181b", "Stedi", "Insurance checks in seconds", 1450, 420),
-    ("web", "N", "#1e3a8a", "Insurer websites", "Filled in by the agent", 370, 660),
-    ("pas", "278", "#0f766e", "e-Prior auth", "X12 278 and FHIR PAS", 1550, 660),
-    ("docs", "", "#64748b", "Faxes and PDFs", "Read, quoted and filed", 470, 900),
-    ("cal", "", "#dc2626", "Clinic calendar", "Visit booked when approved", 1450, 900),
+    ("epic", "E", "#c8102e", "Epic", "Orders and charts, read live", 480, 420),
+    ("stedi", "S", "#18181b", "Stedi", "Insurance checks in seconds", 1440, 420),
+    ("web", "N", "#1e3a8a", "Insurer websites", "Filled in by the agent", 420, 660),
+    ("pas", "278", "#0f766e", "e-Prior auth", "X12 278 and FHIR PAS", 1500, 660),
+    ("docs", "", "#64748b", "Faxes and PDFs", "Read, quoted and filed", 480, 900),
+    ("cal", "", "#dc2626", "Clinic calendar", "Visit booked when approved", 1440, 900),
 ]
 CX, CY = 960, 660
 CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" style="width:34px;height:34px"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>'
@@ -277,17 +277,17 @@ def node(n):
     k, m, c, t, s, x, y = n
     inner = doc_icon("#fff", 34) if k == "docs" else CAL if k == "cal" else m
     fs = 28 if len(m) > 1 else 34
-    return f'''    <div id="ig-{k}" class="card ig" style="left:{x-245}px;top:{y-58}px"><span class="mono" style="width:76px;height:76px;background:{c};font-size:{fs}px">{inner}</span><div><div class="t">{t}</div><div class="s">{s}</div></div></div>'''
+    return f'''    <div id="ig-{k}" class="card ig" style="left:{x-290}px;top:{y-58}px"><span class="mono" style="width:76px;height:76px;background:{c};font-size:{fs}px">{inner}</span><div><div class="t">{t}</div><div class="s">{s}</div></div></div>'''
 lines = "".join(f'<line id="ig-l-{n[0]}" x1="{CX}" y1="{CY}" x2="{n[5]}" y2="{n[6]}" stroke="#14b8a6" stroke-width="3" stroke-dasharray="1200" stroke-dashoffset="1200" />' for n in NODES)
 dots = "".join(f'<circle id="ig-d-{n[0]}" cx="{CX}" cy="{CY}" r="9" fill="#0f766e" opacity="0" />' for n in NODES)
 css = """
 #ig-t { top:80px; font-size:84px; }
-.ig { width:490px; height:116px; display:flex; align-items:center; gap:22px; padding:0 22px; z-index:5; }
+.ig { width:580px; height:116px; display:flex; align-items:center; gap:22px; padding:0 22px; z-index:5; }
 .ig .t { font-size:32px; font-weight:700; letter-spacing:-0.02em; }
 .ig .s { font-size:28px; color:#71717a; margin-top:2px; white-space:nowrap; }
 #ig-svg { position:absolute; left:0; top:0; width:1920px; height:1080px; }
 #ig-hub { position:absolute; left:860px; top:560px; z-index:6; }
-#ig-hring { position:absolute; left:860px; top:560px; width:200px; height:200px; border-radius:54px; border:4px solid #14b8a6; }
+#ig-hring { position:absolute; left:860px; top:560px; width:200px; height:200px; border-radius:54px; border:4px solid #14b8a6; opacity:0; }
 """
 body = f'''    <div id="ig-t" class="h">Works with the systems <span class="accent">you already use.</span></div>
     <svg id="ig-svg" viewBox="0 0 1920 1080" data-layout-ignore>{lines}{dots}</svg>
@@ -299,18 +299,17 @@ js = f"""
       tl.fromTo("#ig-hub", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }}, 0.1);
       const NODES = {J([[n[0], n[5], n[6]] for n in NODES])};
       NODES.forEach(([k, x, y], i) => {{
-        const at = B(1.5 + i);
-        tl.fromTo("#ig-l-" + k, {{ strokeDashoffset: 1200 }}, {{ strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }}, at);
-        pop("#ig-" + k, at + 0.15);
-        for (let r = 0; r < 3; r++) {{
-          const s = at + 0.6 + r * B(2.5) + (i % 2) * B(0.5);
-          const dir = (r + i) % 2 === 0;
-          tl.fromTo("#ig-d-" + k, {{ attr: {{ cx: dir ? {CX} : x, cy: dir ? {CY} : y }}, opacity: 1 }}, {{ attr: {{ cx: dir ? x : {CX}, cy: dir ? y : {CY} }}, opacity: 1, duration: B(1.4), ease: "power1.inOut", immediateRender: false }}, s);
-        }}
+        const hit = B(1.5 + i);
+        tl.fromTo("#ig-l-" + k, {{ strokeDashoffset: 1200 }}, {{ strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }}, hit + 0.05);
+        pop("#ig-" + k, hit);
+        [8, 10, 12].forEach((bt, r) => {{
+          const out = r % 2 === 0;
+          tl.fromTo("#ig-d-" + k, {{ attr: {{ cx: out ? {CX} : x, cy: out ? {CY} : y }}, opacity: 1 }}, {{ attr: {{ cx: out ? x : {CX}, cy: out ? y : {CY} }}, opacity: 1, duration: B(1.2), ease: "power1.inOut", immediateRender: false }}, B(bt));
+          tl.fromTo("#ig-d-" + k, {{ opacity: 1 }}, {{ opacity: 0, duration: 0.05, immediateRender: false }}, B(bt) + B(1.2));
+        }});
       }});
-      [B(4), B(8), B(12)].forEach((t) => tl.fromTo("#ig-hring", {{ scale: 1, opacity: 0.8 }}, {{ scale: 1.9, opacity: 0, duration: 1.0, ease: "power2.out" }}, t));
-      tl.fromTo("#ig-hub", {{ scale: 1 }}, {{ scale: 9, duration: 0.6, ease: "power3.in", immediateRender: false }}, B(15) - 0.1);
-      blurOut(["#ig-t", "#ig-svg", ".ig", "#ig-hring"], B(14.6));
+      [B(8), B(10), B(12)].forEach((t) => tl.fromTo("#ig-hring", {{ scale: 1, opacity: 0.8 }}, {{ scale: 1.7, opacity: 0, duration: 0.8, ease: "power2.out", immediateRender: false }}, t));
+      blurOut(["#ig-t", "#ig-svg", ".ig", "#ig-hub"], B(15));
 """
 write("integ", css, body, js)
 
@@ -682,8 +681,8 @@ SFX = [
     ("mt-hit", "impact-bass-1", at("meet", 0), 0.6), ("mt-mark", "sparkle", at("meet", 0.2), 0.35), ("mt-out", "whoosh", at("meet", 7.2), 0.3),
 ]
 for i in range(6):
-    SFX.append((f"ig-n{i}", "pop", at("integ", 1.5 + i) + 0.15, 0.3))
-SFX += [("ig-zoom", "whoosh-cinematic", at("integ", 14.6), 0.3)]
+    SFX.append((f"ig-n{i}", "pop", at("integ", 1.5 + i), 0.3))
+SFX += [("ig-out", "whoosh", at("integ", 15), 0.3)] + [(f"ig-p{k}", "ping", at("integ", bt), 0.18) for k, bt in enumerate([8, 10, 12])]
 for i in range(3):
     SFX.append((f"dc-q{i}", "whoosh-short", at("docs", 3 + i * 2.5) + 1.4, 0.25))
     SFX.append((f"dc-k{i}", "click-soft", at("docs", 3 + i * 2.5) + 2.3, 0.5))
