@@ -1,70 +1,105 @@
-# Loom script: Preclear AI in under 2 minutes
+# Loom script: Preclear AI in about 2 minutes
 
-Target length: about 1:50. About 250 spoken words. Speak at a calm pace.
+Record on the live site, https://preclear.umer2k1.com, with the backend running from your Mac.
 
-The longer live demo (about 5 minutes, from the doctor's order) is in `demo-script.md`. This short version starts from a case that already waits at the approval step, so you do not wait for the chart reading on camera.
+The story: a doctor orders a lower back MRI for Maria Alvarez. The agents check her insurance and read her chart. One insurer rule is not met: it asks for 6 weeks of therapy, and the chart shows only 4. The clinic adds the missing note, the agents finish the request, you approve, and the browser agent submits it on the insurer website.
+
+Target length: about 2 minutes. While the agents work, press **pause** in Loom, so the waiting does not count.
+
+The longer live demo (about 5 minutes) is in `demo-script.md`.
 
 ## Before you record
 
-1. Start the app from the repo folder, in two terminals:
+1. Reset the demo, so it starts from the doctor's order. This clears all cases and open orders and keeps the patient charts:
    ```bash
-   pnpm dev:api
+   cd ~/Documents/Github/preclear/api && .venv/bin/python -m scripts.reset_demo --yes && .venv/bin/python -m scripts.seed_hapi --charts-only
    ```
+2. Start the backend. Keep this terminal tab running while you record. Stop `pnpm dev:api` first if it runs, because both use port 8080:
    ```bash
-   pnpm dev:web
-   ```
-2. Load the case that waits at the approval step (Maria Alvarez, AUTH-1003):
-   ```bash
-   cd api && .venv/bin/python -m scripts.snapshot load portal-ready --yes
+   cd ~/Documents/Github/preclear && scripts/serve-public.sh lego-credible-both.ngrok-free.dev
    ```
 3. Open 2 browser tabs:
-   - Tab 1: http://localhost:5173/ (the landing page, scrolled to the top)
-   - Tab 2: http://localhost:5173/cases/AUTH-1003
-4. Set the browser zoom to 110%. Hide the bookmarks bar. Turn on Do Not Disturb.
-5. Do one dry run. Then load the snapshot again (step 2) before the real take, because approving changes the case.
+   - Tab 1: https://preclear.umer2k1.com (the landing page, scrolled to the top)
+   - Tab 2: https://preclear.umer2k1.com/ehr (Order entry)
+4. Have the demo key ready. The site asks for it the first time you click a button that starts the agents. It then remembers it in this browser:
+   ```bash
+   grep DEMO_KEY ~/Documents/Github/preclear/.env.public
+   ```
+   Enter it once before the real take (for example in a dry run), so the prompt does not show on camera.
+5. Copy the note text from "Note to paste" below, so you can paste it quickly.
+6. Set the browser zoom to 110%. Hide the bookmarks bar. Turn on Do Not Disturb.
+7. Do one dry run. Then repeat step 1 before the real take, because each run changes the data.
 
 ## The script
 
-### 0:00 to 0:20 · The problem
-**Screen:** Tab 1. Start on the hero. Scroll slowly to "The problem".
+### The problem
+**Screen:** Tab 1, the landing page.
 
 **Say:**
-> Before a clinic can do many tests, like an MRI, the patient's insurer has to approve it. That's prior authorization. Today staff do it by hand: phone calls on hold, faxes, and a different insurer website for every payer. It eats hours every week, and patients wait days for care.
+> Before a clinic can do many tests, like an MRI, the insurer has to approve it. That's prior authorization. Staff do it by hand, with phone calls, faxes and a different website for every insurer. It costs hours, and patients wait.
 
-### 0:20 to 0:30 · The idea
-**Screen:** Scroll to "Twelve steps by hand". Pause for one second. Switch to Tab 2.
-
-**Say:**
-> That's twelve manual steps for every order. I built Preclear AI so agents run the whole workflow, from the doctor's order to the insurer's answer. People only approve.
-
-### 0:30 to 0:55 · What the agents already did
-**Screen:** Tab 2. Point at the step tracker at the top. Then scroll the "What the agents did" panel: the insurance card, the chart quotes, the rules card.
+### The doctor's order
+**Screen:** Tab 2, Order entry. Select **Maria Alvarez**. Click **Sign order**. Click the case link in the green box.
 
 **Say:**
-> Here's a real case. Maria needs an MRI of her lower back. The agents opened the case from the clinic system, checked her insurance, and read her chart. Every fact is quoted word for word from the doctor's notes. Then they matched each insurer rule to that proof and wrote the request. Now it waits for me.
+> I built Preclear AI so agents run the whole workflow. Here the doctor signs an MRI order, and Preclear picks it up at once.
 
-### 0:55 to 1:30 · Approve, and watch the browser agent
-**Screen:** Click **Live preview** (top right). Then click **Approve as Sara Khan**. Let the panel run.
-
-**Say:**
-> Nothing goes out without a person. I approve, and the browser agent takes over. This insurer has no direct connection, so the agent uses its website like a staff member would. It signs in, finds each field by its label, and types the data from the chart. Every step is saved with a screenshot.
-
-If the run takes longer than your words, stay quiet and let it play. You can trim the pause in the Loom editor.
-
-### 1:30 to 1:45 · The result
-**Screen:** The panel shows "Certified in total" and a reference number. Close the panel (Esc). Show the green booked box and the full step tracker.
+### The agents work
+**Screen:** The case page. Watch "What the agents did" fill in. Pause Loom if it is slow, then resume.
 
 **Say:**
-> The insurer approved it. The agent saved the reference number, and the MRI is booked. My part was one click.
+> The agents checked her insurance, read her chart and quoted every fact from the doctor's notes. Then they compared each insurer rule with that proof.
 
-### 1:45 to 1:55 · Close
-**Screen:** Switch to Tab 1. Scroll to the bottom call to action, "Want to automate your healthcare workflows?".
+### The missing record
+**Screen:** The case stops at **Missing records**. Point at the red rule on the Rules card.
 
 **Say:**
-> That's Preclear AI. If your team loses hours to prior auth, book a call. The link is on the page.
+> One rule is not met. The insurer asks for 6 weeks of therapy, and the chart shows only 4. A person would find this after a denial, weeks later. The agent found it before anything was sent.
+
+### The clinic adds the note
+**Screen:** The **Add outside record** panel on the right. Paste the title and the text (below). Click **Add record**. The AI reads the note in about 20 seconds; pause Loom if needed.
+
+**Say:**
+> The clinic gets the note for weeks 5 and 6 from the other therapy clinic. I add it here, and the agents continue by themselves.
+
+### Ready for approval
+**Screen:** The Rules card shows all rules met. The case stops at **Waiting for your approval**.
+
+**Say:**
+> Now every rule is met, and the request is written. Nothing goes out without a person.
+
+### Approve, and the browser agent submits
+**Screen:** Click **Live preview** (top right) first. Then click **Approve as Sara Khan**. Let the panel run.
+
+**Say:**
+> I approve, and the browser agent takes over. It signs in to the insurer website, fills each field from the chart and submits. Every step is saved with a screenshot.
+
+### The result and close
+**Screen:** The panel shows "Certified in total". Close the panel. Show the green booked box. Then switch to Tab 1 and scroll to the bottom call to action.
+
+**Say:**
+> The insurer approved it, and the MRI is booked. That's Preclear AI. If your team loses hours to prior auth, book a call.
+
+## Note to paste
+
+Title:
+```
+Lakeview PT progress note
+```
+
+Text:
+```
+Lakeview Physical Therapy progress note dated 2026-10-16. Patient Maria Alvarez. Completed physical therapy weeks 5 and 6; total 6 weeks of physical therapy since 2026-09-04 with home exercise program. Radicular pain persists, no lasting relief. Continues naproxen.
+```
+
+## After you record
+
+Press **Ctrl+C** in the terminal tab that runs `serve-public.sh`. This stops the backend and the tunnel. The landing page stays online; the dashboard shows no data until you start the backend again.
 
 ## If something goes wrong
 
+- **The site asks for a demo key:** paste the value from step 4.
+- **The dashboard shows no cases:** the backend is not running. Start it (step 2).
+- **The case shows other patients (Epic test cases):** someone clicked **Import orders**. Reset (step 1) and start again.
+- **A step stops with an error:** click **Run agents** on the case once.
 - **No booked box after the approval:** click **Run agents** on the case once.
-- **The case is already approved:** you approved it in the dry run. Load the snapshot again (step 2).
-- **"API not reachable":** start the API with `pnpm dev:api`.
