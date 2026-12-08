@@ -19,9 +19,9 @@
 .pg .k { font-size:28px; font-weight:700; color:#0f766e; letter-spacing:.06em; }
 .pg h4 { font-size:40px; font-weight:700; letter-spacing:-0.03em; margin:8px 0 20px; }
 .pg i { display:block; height:12px; border-radius:6px; background:#efefee; margin:16px 0; }
-.pg .ln { font-size:28px; color:#3f3f46; padding:8px 12px; margin:10px -12px; border-radius:10px; position:relative; }
+.pg .ln { font-size:28px; color:#3f3f46; padding:8px 12px; margin:10px -12px 62px; border-radius:10px; position:relative; }
 .pg .hlb { position:absolute; inset:0; border-radius:10px; background:#fef08a; opacity:0; }
-.pg .ln span { position:relative; }
+.pg .ln .tx { position:relative; }
 #dc-scan { position:absolute; left:0; right:0; height:90px; top:0; background:linear-gradient(180deg, rgba(20,184,166,0) 0%, rgba(20,184,166,.28) 85%, rgba(20,184,166,.9) 100%); }
 #dc-badge { position:absolute; left:170px; top:960px; display:flex; gap:14px; align-items:center; background:#18181b; color:#fff; border-radius:999px; padding:14px 26px; font-size:28px; font-weight:600; z-index:10; white-space:nowrap; }
 #dc-rules { left:900px; top:250px; width:880px; padding:36px 40px; }
@@ -44,9 +44,9 @@
       <div class="pg" id="dc-front" style="left:0;top:0">
         <div class="k">DOCTOR'S NOTE</div><h4>Visit note · Oct 2</h4>
         <i data-layout-ignore></i><i style="width:80%" data-layout-ignore></i>
-        <div class="ln" id="dc-hl0"><span class="hlb" id="dc-hl0-b"></span><span>Pain goes down the left leg to the foot.</span></div><i style="width:90%" data-layout-ignore></i>
-        <div class="ln" id="dc-hl1"><span class="hlb" id="dc-hl1-b"></span><span>Low back pain since early September.</span></div><i style="width:78%" data-layout-ignore></i>
-        <div class="ln" id="dc-hl2"><span class="hlb" id="dc-hl2-b"></span><span>Straight leg raise positive on the left.</span></div><i style="width:66%" data-layout-ignore></i>
+        <div class="ln" id="dc-hl0"><span class="hlb" id="dc-hl0-b"></span><span class="tx">Pain goes down the left leg.</span></div><i style="width:90%" data-layout-ignore></i>
+        <div class="ln" id="dc-hl1"><span class="hlb" id="dc-hl1-b"></span><span class="tx">Low back pain since early September.</span></div><i style="width:78%" data-layout-ignore></i>
+        <div class="ln" id="dc-hl2"><span class="hlb" id="dc-hl2-b"></span><span class="tx">Straight leg raise positive on the left.</span></div><i style="width:66%" data-layout-ignore></i>
         <i data-layout-ignore></i><i style="width:60%" data-layout-ignore></i>
         <div id="dc-scan" data-layout-ignore></div>
       </div>
@@ -95,7 +95,7 @@
       count("#dc-read", 1, 14, B(1.5), B(15), (v) => "Reading note " + Math.floor(v) + " of 14");
       tl.fromTo("#dc-scan", { y: -90 }, { y: 760, duration: B(6), ease: "none" }, B(1.5));
       tl.fromTo("#dc-scan", { y: -90 }, { y: 760, duration: B(6), ease: "none", immediateRender: false }, B(8));
-      const ST = [[190, 470], [190, 560], [190, 650]], EN = [[1000, 390], [1000, 508], [1000, 626]];
+      const ST = [[198, 488], [198, 628], [198, 768]], EN = [[1000, 376], [1000, 494], [1000, 612]];
       [0, 1, 2].forEach((i) => {
         const at = B(3 + i * 2.5), land = at + 2.3;
         tl.fromTo("#dc-hl" + i + "-b", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at);
@@ -105,7 +105,8 @@
         tl.fromTo("#dc-r" + i + "-ok", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, land);
         tl.fromTo("#dc-r" + i + "-q", { opacity: 0 }, { opacity: 1, duration: 0.25 }, land);
       });
-      count("#dc-count", 0, 3, B(3) + 2.3, B(5) + 0.01, (v) => Math.floor(v) + " of 4 met");
+      const cp = { v: 0 }, ce = document.querySelector("#dc-count");
+      tl.fromTo(cp, { v: 0 }, { v: 3, duration: B(7.5), ease: "steps(3)", onUpdate: () => { ce.textContent = Math.round(cp.v) + " of 4 met"; } }, B(3) + 2.3 - B(2.5));
       tl.fromTo("#dc-r3-ok", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, B(14));
       tl.fromTo("#dc-r3-q", { opacity: 0 }, { opacity: 1, duration: 0.25 }, B(14));
       tl.fromTo("#dc-r3", { backgroundColor: "rgba(254,242,242,0)" }, { backgroundColor: "rgba(254,242,242,1)", duration: 0.3 }, B(14));

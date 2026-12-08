@@ -163,7 +163,7 @@ css = """
 .pc { padding:24px 28px; }
 .pc .t { font-size:30px; font-weight:700; }
 .pc .s { font-size:28px; color:#71717a; margin-top:4px; }
-#pb-phone { left:760px; top:90px; width:520px; display:flex; gap:22px; align-items:center; }
+#pb-phone { left:760px; top:90px; width:600px; display:flex; gap:22px; align-items:center; }
 #pb-phone .ring { width:76px; height:76px; border-radius:50%; background:#fee2e2; display:grid; place-items:center; flex:none; }
 #pb-hold { font-variant-numeric:tabular-nums; color:#dc2626; }
 #pb-wave { display:flex; gap:6px; align-items:center; height:40px; margin-left:auto; }
@@ -171,8 +171,8 @@ css = """
 #pb-fax { left:1330px; top:130px; width:480px; height:330px; }
 .paper { position:absolute; width:250px; height:310px; background:#fff; border:1.5px solid #e4e4e7; border-radius:6px; box-shadow:0 6px 16px rgba(0,0,0,.06); }
 .paper i { display:block; height:10px; border-radius:5px; background:#ececec; margin:18px 22px 0; }
-#pb-portals { left:1210px; top:500px; width:640px; height:380px; }
-.win { position:absolute; width:560px; background:#fff; border:1.5px solid #e4e4e7; border-radius:16px; box-shadow:0 14px 40px rgba(0,0,0,.08); overflow:hidden; }
+#pb-portals { left:1250px; top:470px; width:640px; height:380px; }
+.win { position:absolute; width:500px; background:#fff; border:1.5px solid #e4e4e7; border-radius:16px; box-shadow:0 14px 40px rgba(0,0,0,.08); overflow:hidden; }
 .win .bar { height:44px; background:#f4f4f5; display:flex; gap:8px; align-items:center; padding:0 16px; }
 .win .bar i { width:12px; height:12px; border-radius:50%; background:#d4d4d8; display:block; }
 .win .bd { padding:20px 24px; font-size:28px; font-weight:650; }
@@ -184,7 +184,7 @@ css = """
 #pb-cal .m { background:#dc2626; color:#fff; font-size:28px; font-weight:800; padding:10px 0; letter-spacing:.1em; }
 #pb-day { font-size:100px; font-weight:800; letter-spacing:-0.04em; margin-top:10px; font-variant-numeric:tabular-nums; }
 #pb-cal .s { font-size:28px; color:#71717a; }
-#pb-stamp { left:640px; top:380px; padding:14px 46px; border:10px solid #dc2626; color:#dc2626; border-radius:22px; font-size:150px; font-weight:900; letter-spacing:.04em; background:rgba(255,255,255,.6); z-index:20; }
+#pb-stamp { left:590px; top:380px; padding:14px 46px; border:10px solid #dc2626; color:#dc2626; border-radius:22px; font-size:150px; font-weight:900; letter-spacing:.04em; background:rgba(255,255,255,.6); z-index:20; }
 #pb-t { top:360px; font-size:132px; font-weight:600; z-index:30; }
 #pb-t .red { color:#dc2626; }
 #pb-t2 { top:660px; font-size:44px; font-weight:450; color:#3f3f46; z-index:30; }
@@ -193,7 +193,7 @@ css = """
 waves = "".join(f'<i style="height:{h}px"></i>' for h in [14, 30, 22, 38, 18, 28, 12])
 papers = "".join(f'<div class="paper pp{i}" id="pb-p{i}" style="left:{40 + i*70}px;top:{10 + i*6}px;transform:rotate({-6 + i*5}deg)"><i></i><i style="width:60%"></i><i></i><i style="width:75%"></i><i></i><i style="width:50%"></i></div>' for i in range(3))
 wins = [("Northwind Health · Sign in", "Wrong password (2 of 3 tries)"), ("Harbor Health portal", "Session timed out"), ("Summit Mutual · Provider", "Form version 4 required")]
-win_html = "".join(f'<div class="win" id="pb-w{i}" style="left:{i*40}px;top:{i*100}px"><div class="bar"><i></i><i></i><i></i></div><div class="bd">{t}<div class="err">{e}</div></div></div>' for i, (t, e) in enumerate(wins))
+win_html = "".join(f'<div class="win" id="pb-w{i}" style="left:{(2-i)*40}px;top:{i*165}px"><div class="bar"><i></i><i></i><i></i></div><div class="bd">{t}<div class="err">{e}</div></div></div>' for i, (t, e) in enumerate(wins))
 PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2" style="width:38px;height:38px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
 MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2.2" style="width:36px;height:36px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
 body = f'''    <div id="pb-bg"></div>
@@ -216,7 +216,7 @@ js = """
       rise("#pb-order", 0.1);
       tl.fromTo("#pb-sigp", { strokeDasharray: 700, strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 0.3);
       pop("#pb-signed", B(2));
-      tl.fromTo("#pb-order", { x: 0, scale: 1 }, { x: -60, y: 20, scale: 1, duration: 0.6, ease: "power2.inOut", immediateRender: false }, B(3));
+      tl.fromTo("#pb-order", { x: 0, scale: 1 }, { x: -110, y: 20, scale: 1, duration: 0.6, ease: "power2.inOut", immediateRender: false }, B(3));
       pop("#pb-phone", B(4));
       count("#pb-hold", 46 * 60 + 58, 47 * 60 + 12, B(4), B(14), (v) => { v = Math.floor(v); return Math.floor(v / 60) + ":" + String(v % 60).padStart(2, "0"); });
       document.querySelectorAll("#pb-wave i").forEach((w, i) => tl.fromTo(w, { scaleY: 1 }, { keyframes: Array.from({ length: 14 }, (_, k) => ({ scaleY: [0.4, 1.3, 0.7, 1.1][(k + i) % 4], duration: B(0.5) })) }, B(4)));
@@ -316,7 +316,7 @@ write("integ", css, body, js)
 
 # ================================================================ docs (60-80)
 DOC_LINES = [
-    ("hl0", "Pain goes down the left leg to the foot."),
+    ("hl0", "Pain goes down the left leg."),
     ("hl1", "Low back pain since early September."),
     ("hl2", "Straight leg raise positive on the left."),
 ]
@@ -329,9 +329,9 @@ css = """
 .pg .k { font-size:28px; font-weight:700; color:#0f766e; letter-spacing:.06em; }
 .pg h4 { font-size:40px; font-weight:700; letter-spacing:-0.03em; margin:8px 0 20px; }
 .pg i { display:block; height:12px; border-radius:6px; background:#efefee; margin:16px 0; }
-.pg .ln { font-size:28px; color:#3f3f46; padding:8px 12px; margin:10px -12px; border-radius:10px; position:relative; }
+.pg .ln { font-size:28px; color:#3f3f46; padding:8px 12px; margin:10px -12px 62px; border-radius:10px; position:relative; }
 .pg .hlb { position:absolute; inset:0; border-radius:10px; background:#fef08a; opacity:0; }
-.pg .ln span { position:relative; }
+.pg .ln .tx { position:relative; }
 #dc-scan { position:absolute; left:0; right:0; height:90px; top:0; background:linear-gradient(180deg, rgba(20,184,166,0) 0%, rgba(20,184,166,.28) 85%, rgba(20,184,166,.9) 100%); }
 #dc-badge { position:absolute; left:170px; top:960px; display:flex; gap:14px; align-items:center; background:#18181b; color:#fff; border-radius:999px; padding:14px 26px; font-size:28px; font-weight:600; z-index:10; white-space:nowrap; }
 #dc-rules { left:900px; top:250px; width:880px; padding:36px 40px; }
@@ -350,7 +350,7 @@ pages = f'''      <div class="pg" style="left:44px;top:30px;transform:rotate(3de
       <div class="pg" id="dc-front" style="left:0;top:0">
         <div class="k">DOCTOR'S NOTE</div><h4>Visit note · Oct 2</h4>
         <i data-layout-ignore></i><i style="width:80%" data-layout-ignore></i>
-{chr(10).join(f'        <div class="ln" id="dc-{k}"><span class="hlb" id="dc-{k}-b"></span><span>{t}</span></div><i style="width:{90 - 12*n}%" data-layout-ignore></i>' for n, (k, t) in enumerate(DOC_LINES))}
+{chr(10).join(f'        <div class="ln" id="dc-{k}"><span class="hlb" id="dc-{k}-b"></span><span class="tx">{t}</span></div><i style="width:{90 - 12*n}%" data-layout-ignore></i>' for n, (k, t) in enumerate(DOC_LINES))}
         <i data-layout-ignore></i><i style="width:60%" data-layout-ignore></i>
         <div id="dc-scan" data-layout-ignore></div>
       </div>'''
@@ -367,8 +367,8 @@ body = f'''    <div id="dc-t" class="h">Reads the chart. <span class="accent">Qu
     </div>
 {chips}'''
 # chip start (on page line) and end (rule row) positions in scene pixels
-starts = [(190, 470), (190, 560), (190, 650)]
-ends = [(1000, 390), (1000, 508), (1000, 626)]
+starts = [(198, 488), (198, 628), (198, 768)]
+ends = [(1000, 376), (1000, 494), (1000, 612)]
 js = f"""
       title("#dc-t", 0.1);
       tl.fromTo("#dc-stack", {{ opacity: 0, x: -120, rotation: -3 }}, {{ opacity: 1, x: 0, rotation: 0, duration: 0.7, ease: "expo.out" }}, 0.1);
@@ -387,7 +387,8 @@ js = f"""
         tl.fromTo("#dc-r" + i + "-ok", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }}, land);
         tl.fromTo("#dc-r" + i + "-q", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, land);
       }});
-      count("#dc-count", 0, 3, B(3) + 2.3, B(5) + 0.01, (v) => Math.floor(v) + " of 4 met");
+      const cp = {{ v: 0 }}, ce = document.querySelector("#dc-count");
+      tl.fromTo(cp, {{ v: 0 }}, {{ v: 3, duration: B(7.5), ease: "steps(3)", onUpdate: () => {{ ce.textContent = Math.round(cp.v) + " of 4 met"; }} }}, B(3) + 2.3 - B(2.5));
       tl.fromTo("#dc-r3-ok", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }}, B(14));
       tl.fromTo("#dc-r3-q", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, B(14));
       tl.fromTo("#dc-r3", {{ backgroundColor: "rgba(254,242,242,0)" }}, {{ backgroundColor: "rgba(254,242,242,1)", duration: 0.3 }}, B(14));
@@ -585,7 +586,7 @@ def row(i):
     return f'        <div class="tr" id="sc-r{i}"><span class="tg" id="sc-tg{i}"><span class="kn"></span></span><span class="nm">{PEOPLE[i]}</span><span>{t}</span><span>{ins}</span><span class="stw"><span class="st s-run" data-layout-ignore>Checking</span>{last}</span></div>'
 css = """
 #sc-t { top:60px; font-size:76px; }
-#sc-win { left:160px; top:180px; width:1600px; height:840px; overflow:hidden; border-radius:24px; }
+#sc-win { left:160px; top:170px; width:1600px; height:770px; overflow:hidden; border-radius:24px; }
 #sc-top { padding:30px 46px 0; }
 #sc-hd { display:flex; align-items:center; gap:16px; font-size:34px; font-weight:700; }
 #sc-count { margin-left:auto; font-size:32px; font-weight:700; font-variant-numeric:tabular-nums; }
@@ -603,7 +604,8 @@ css = """
 .s-run { background:#f1f0ec; color:#8a8a92; }
 .s-ok { background:#dcfce7; color:#15803d; opacity:0; }
 .s-need { background:#ffedd5; color:#c2410c; opacity:0; }
-#sc-toast { position:absolute; left:50%; bottom:40px; transform:translateX(-50%); background:#18181b; color:#fff; border-radius:999px; padding:18px 34px; font-size:30px; font-weight:600; display:flex; gap:14px; align-items:center; white-space:nowrap; z-index:5; }
+#sc-tw { position:absolute; left:0; right:0; top:968px; display:flex; justify-content:center; }
+#sc-toast { background:#18181b; color:#fff; border-radius:999px; padding:18px 34px; font-size:30px; font-weight:600; display:flex; gap:14px; align-items:center; white-space:nowrap; z-index:5; }
 """
 body = f'''    <div id="sc-t" class="h">Every order. <span class="accent">Every insurer.</span></div>
     <div id="sc-win" class="card">
@@ -612,8 +614,8 @@ body = f'''    <div id="sc-t" class="h">Every order. <span class="accent">Every 
       <div id="sc-list"><div id="sc-rows">
 {chr(10).join(row(i) for i in range(N))}
       </div></div>
-      <div id="sc-toast" data-layout-allow-overlap>{check('#4ade80', 30)}22 approved today · zero phone calls</div>
-    </div>'''
+    </div>
+    <div id="sc-tw"><div id="sc-toast">{check('#4ade80', 30)}22 approved today · zero phone calls</div></div>'''
 js = f"""
       title("#sc-t", 0.05);
       tl.fromTo("#sc-win", {{ opacity: 0, y: 60 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }}, 0.05);
@@ -631,7 +633,7 @@ js = f"""
       count("#sc-count", 0, 22, B(1), (N - 1) * 0.13, (v) => Math.round(v) + "/" + N + " approved");
       tl.fromTo("#sc-count", {{ color: "#18181b" }}, {{ color: "#15803d", duration: 0.3 }}, B(1) + (N - 1) * 0.13);
       tl.fromTo("#sc-toast", {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }}, B(5.5));
-      blurOut(["#sc-t", "#sc-win"], B(9.3));
+      blurOut(["#sc-t", "#sc-win", "#sc-tw"], B(9.3));
 """
 write("scale", css, body, js)
 
@@ -641,7 +643,7 @@ css = """
 #ct-name { font-size:140px; font-weight:600; letter-spacing:-0.05em; line-height:1; }
 #ct-q { top:430px; font-size:64px; font-weight:500; }
 #ct-btn { position:absolute; left:50%; top:580px; width:460px; height:120px; margin-left:-230px; border-radius:999px; background:#0f766e; color:#fff; font-size:46px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:18px; box-shadow:0 24px 60px rgba(15,118,110,.4); }
-#ct-ring { position:absolute; left:50%; top:580px; width:460px; height:120px; margin-left:-230px; border-radius:999px; border:4px solid #14b8a6; }
+#ct-ring { position:absolute; left:50%; top:580px; width:460px; height:120px; margin-left:-230px; border-radius:999px; border:4px solid #14b8a6; opacity:0; }
 #ct-chips { position:absolute; left:0; right:0; top:790px; display:flex; justify-content:center; gap:18px; }
 #ct-chips span { background:rgba(255,255,255,.8); border-radius:999px; padding:14px 28px; font-size:28px; font-weight:600; color:#3f3f46; }
 """
@@ -658,9 +660,9 @@ js = """
       title("#ct-q", B(2.5));
       pop("#ct-btn", B(4.5));
       ["#ct-c1", "#ct-c2", "#ct-c3"].forEach((c, i) => rise(c, B(5) + i * 0.12, 0.45));
-      tl.fromTo("#ct-cur", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: -270, y: -240, duration: B(1.7), ease: "power2.inOut" }, B(5.6));
+      tl.fromTo("#ct-cur", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: -150, y: -225, duration: B(1.7), ease: "power2.inOut" }, B(5.6));
       click("#ct-cur", B(7.4)); press("#ct-btn", B(7.4));
-      tl.fromTo("#ct-ring", { scale: 1, opacity: 0.9 }, { scale: 1.35, opacity: 0, duration: 0.5, ease: "power2.out" }, B(7.4));
+      tl.fromTo("#ct-ring", { scale: 1, opacity: 0.9 }, { scale: 1.35, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, B(7.4));
       tl.fromTo("#ct-btn", { backgroundColor: "#0f766e" }, { backgroundColor: "#115e59", duration: 0.15 }, B(7.4));
 """
 write("cta", css, body, js)

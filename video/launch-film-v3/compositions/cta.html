@@ -17,7 +17,7 @@
 #ct-name { font-size:140px; font-weight:600; letter-spacing:-0.05em; line-height:1; }
 #ct-q { top:430px; font-size:64px; font-weight:500; }
 #ct-btn { position:absolute; left:50%; top:580px; width:460px; height:120px; margin-left:-230px; border-radius:999px; background:#0f766e; color:#fff; font-size:46px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:18px; box-shadow:0 24px 60px rgba(15,118,110,.4); }
-#ct-ring { position:absolute; left:50%; top:580px; width:460px; height:120px; margin-left:-230px; border-radius:999px; border:4px solid #14b8a6; }
+#ct-ring { position:absolute; left:50%; top:580px; width:460px; height:120px; margin-left:-230px; border-radius:999px; border:4px solid #14b8a6; opacity:0; }
 #ct-chips { position:absolute; left:0; right:0; top:790px; display:flex; justify-content:center; gap:18px; }
 #ct-chips span { background:rgba(255,255,255,.8); border-radius:999px; padding:14px 28px; font-size:28px; font-weight:600; color:#3f3f46; }
 
@@ -60,9 +60,9 @@
       title("#ct-q", B(2.5));
       pop("#ct-btn", B(4.5));
       ["#ct-c1", "#ct-c2", "#ct-c3"].forEach((c, i) => rise(c, B(5) + i * 0.12, 0.45));
-      tl.fromTo("#ct-cur", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: -270, y: -240, duration: B(1.7), ease: "power2.inOut" }, B(5.6));
+      tl.fromTo("#ct-cur", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: -150, y: -225, duration: B(1.7), ease: "power2.inOut" }, B(5.6));
       click("#ct-cur", B(7.4)); press("#ct-btn", B(7.4));
-      tl.fromTo("#ct-ring", { scale: 1, opacity: 0.9 }, { scale: 1.35, opacity: 0, duration: 0.5, ease: "power2.out" }, B(7.4));
+      tl.fromTo("#ct-ring", { scale: 1, opacity: 0.9 }, { scale: 1.35, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, B(7.4));
       tl.fromTo("#ct-btn", { backgroundColor: "#0f766e" }, { backgroundColor: "#115e59", duration: 0.15 }, B(7.4));
 
       window.__timelines["cta"] = tl;
