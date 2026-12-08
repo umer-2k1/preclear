@@ -1,6 +1,6 @@
-# Preclear
+# Preclear AI
 
-Preclear is a prior authorization agent for specialty clinics. A doctor signs an order in the EHR. A team of agents takes the new order, checks if the payer needs prior auth, collects evidence from the chart, matches it to the payer's criteria, writes the request and sends it. A person approves every send. When the payer pends or denies, the agents draft the reply or the appeal.
+Preclear AI is a prior authorization agent for specialty clinics. A doctor signs an order in the EHR. A team of agents takes the new order, checks if the payer needs prior auth, collects evidence from the chart, matches it to the payer's criteria, writes the request and sends it. A person approves every send. When the payer pends or denies, the agents draft the reply or the appeal.
 
 This is a demo. Patients are synthetic and the payers are fictional. The integrations are real sandboxes where a free one exists.
 

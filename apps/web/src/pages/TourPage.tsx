@@ -42,7 +42,7 @@ const STOPS: Stop[] = [
 export function TourPage() {
   return (
     <Page>
-      <PageHeader title="Product tour" subtitle="Preclear gets insurer approval for ordered tests with a team of agents. A person approves every send. Made-up patients and insurers, real test systems." />
+      <PageHeader title="Product tour" subtitle="Preclear AI gets insurer approval for ordered tests with a team of agents. A person approves every send. Made-up patients and insurers, real test systems." />
       <ol className="relative space-y-3 border-l border-line pl-6">
         {STOPS.map((s, i) => (
           <li key={s.title} className="relative">

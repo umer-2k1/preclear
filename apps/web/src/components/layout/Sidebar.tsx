@@ -14,7 +14,7 @@ export function Sidebar() {
           <ShieldCheck className="size-4" />
         </div>
         <div className="leading-tight">
-          <div className="text-[15px] font-semibold tracking-tight">Preclear</div>
+          <div className="text-[15px] font-semibold tracking-tight">Preclear <span className="text-brand">AI</span></div>
           <div className="text-[11px] font-medium text-ink-3">Prior auth operations</div>
         </div>
       </div>
