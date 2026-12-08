@@ -150,3 +150,8 @@
     --color-st-gray: #6b6a64;
     --color-st-gray-bg: #f1f0ec;
 }
+
+/* Landing page display serif (SPEC-016) */
+@utility font-display {
+    font-family: 'EB Garamond', Georgia, serif;
+}
