@@ -1,0 +1,98 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#18181b; overflow:hidden; }
+.abs { position:absolute; }
+.h { position:absolute; left:0; right:0; text-align:center; font-weight:500; letter-spacing:-0.035em; line-height:1.05; }
+.serif { font-family: 'EB Garamond', serif; font-weight:500; letter-spacing:-0.02em; }
+.accent { color:#0f766e; }
+.mk { display:inline-block; overflow:hidden; vertical-align:top; padding:0 0.04em 0.12em; margin-bottom:-0.12em; }
+.mk > span { display:inline-block; }
+.card { position:absolute; background:#fff; border:1.5px solid #e7e3d9; border-radius:26px; box-shadow:0 24px 70px rgba(24,24,27,.08); }
+.ico { display:inline-grid; place-items:center; flex:none; }
+.mono { display:grid; place-items:center; flex:none; border-radius:12px; color:#fff; font-weight:800; }
+.cursor { position:absolute; left:0; top:0; width:58px; height:78px; z-index:60; }
+.tagc { position:absolute; left:46px; top:62px; background:#0f766e; color:#fff; font-size:28px; font-weight:650; border-radius:999px; padding:6px 16px; white-space:nowrap; box-shadow:0 8px 20px rgba(15,118,110,.35); }
+
+
+#pb-stage { position:absolute; inset:0; }
+#pb-tilt { position:absolute; left:-112px; top:219px; width:2144px; height:642px; transform:perspective(1700px) rotateX(30deg) rotateZ(-10deg) scale(1.12); }
+#pb-wall { position:absolute; inset:0; }
+.pc { position:absolute; width:400px; height:190px; background:#fbfaf7; border-radius:22px; padding:30px 30px; box-shadow:0 30px 60px rgba(0,0,0,.45); }
+.pc .t { font-size:32px; font-weight:700; letter-spacing:-0.02em; }
+.pc .s { font-size:28px; font-weight:600; margin-top:10px; font-variant-numeric:tabular-nums; }
+.pc.note { background:#fde68a; color:#713f12; font-size:38px; font-weight:800; line-height:1.15; }
+.pc.deny { background:#fff; border:8px solid #dc2626; }
+.pc.deny .dt { color:#dc2626; font-size:64px; font-weight:900; letter-spacing:.04em; line-height:1; }
+.pc.deny .s { color:#dc2626; }
+#pb-t { top:380px; font-size:136px; white-space:nowrap; color:#f4f1ea; z-index:30; }
+#pb-t2 { top:600px; font-size:42px; font-weight:450; color:#cbd5d1; z-index:30; letter-spacing:-0.01em; }
+#pb-t .red { color:#f87171; }
+
+  </style>
+  <div id="root" data-composition-id="problem" data-width="1920" data-height="1080">
+    <div id="pb-stage" data-layout-ignore><div id="pb-tilt" data-layout-ignore><div id="pb-wall" data-layout-ignore>
+      <div class="pc" id="pb-c0" style="left:0px;top:0px"><div class="t">Calling the insurer</div><div class="s" style="color:#dc2626">On hold <b id='pb-hold'>46:58</b></div></div>
+      <div class="pc" id="pb-c1" style="left:436px;top:0px"><div class="t">Faxing 11 pages</div><div class="s" style="color:#52525b"><span id='pb-faxp'>Page 1 of 11</span></div></div>
+      <div class="pc" id="pb-c2" style="left:872px;top:0px"><div class="t">Northwind Health · Sign in</div><div class="s" style="color:#dc2626">Wrong password (2 of 3)</div></div>
+      <div class="pc note" id="pb-c3" style="left:1308px;top:0px">Find the PT notes!</div>
+      <div class="pc" id="pb-c4" style="left:1744px;top:0px"><div class="t">More information needed</div><div class="s" style="color:#4338ca">Request returned. Send again.</div></div>
+      <div class="pc" id="pb-c5" style="left:0px;top:226px"><div class="t">Harbor Health portal</div><div class="s" style="color:#dc2626">Session timed out</div></div>
+      <div class="pc" id="pb-c6" style="left:436px;top:226px"><div class="t"><span id='pb-day'>Day 1</span></div><div class="s" style="color:#dc2626">Still waiting for a decision</div></div>
+      <div class="pc" id="pb-c7" style="left:872px;top:226px"><div class="t">Summit Mutual · Provider</div><div class="s" style="color:#dc2626">Form version 4 required</div></div>
+      <div class="pc" id="pb-c8" style="left:1308px;top:226px"><div class="t">Calling the insurer</div><div class="s" style="color:#dc2626">Transferred again</div></div>
+      <div class="pc" id="pb-c9" style="left:1744px;top:226px"><div class="t">Fax failed</div><div class="s" style="color:#52525b">Line busy. Retry at 4 pm.</div></div>
+      <div class="pc" id="pb-c10" style="left:0px;top:452px"><div class="t">Peer to peer call</div><div class="s" style="color:#4338ca">Booked for Friday</div></div>
+      <div class="pc" id="pb-c11" style="left:436px;top:452px"><div class="t">Chart notes</div><div class="s" style="color:#52525b">Printed, scanned, faxed</div></div>
+      <div class="pc" id="pb-c12" style="left:872px;top:452px"><div class="t">Bluewater Care portal</div><div class="s" style="color:#dc2626">Upload failed</div></div>
+      <div class="pc deny" id="pb-c13" style="left:1308px;top:452px"><div class="dt">DENIED</div><div class="s">Missing documents</div></div>
+      <div class="pc" id="pb-c14" style="left:1744px;top:452px"><div class="t">Calling the clinic</div><div class="s" style="color:#dc2626">Where is the MRI order?</div></div>
+    </div></div></div>
+    <div id="pb-t" class="h serif"><span class="mk"><span id="pb-w0" class="">Prior</span></span> <span class="mk"><span id="pb-w1" class="">auth</span></span> <span class="mk"><span id="pb-w2" class="">is</span></span> <span class="mk"><span id="pb-w3" class="red">admin</span></span> <span class="mk"><span id="pb-w4" class="red">work.</span></span></div>
+    <div id="pb-t2" class="h"><span class="mk"><span id="pb-sub" class="">Phone calls, faxes, portals and paperwork. For every order.</span></span></div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const B = (n) => n * 0.5193;
+      const typeIn = (sel, text, at, dur) => {
+        const el = document.querySelector(sel); const p = { n: 0 };
+        tl.fromTo(p, { n: 0 }, { n: text.length, duration: dur, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(p.n)); } }, at);
+      };
+      const count = (sel, from, to, at, dur, fmt) => {
+        const el = document.querySelector(sel); const p = { v: from };
+        tl.fromTo(p, { v: from }, { v: to, duration: dur, ease: "none", onUpdate: () => { el.textContent = fmt(p.v); } }, at);
+      };
+      const rise = (sel, at, d) => tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d || 0.5, ease: "expo.out" }, at);
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at);
+      const out = (sel, at, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: d || 0.2, immediateRender: false }, at);
+      const fadeIn = (sel, at, d) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.25 }, at);
+      const click = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.82, duration: 0.08 }, { scale: 1, duration: 0.18 }] }, at);
+      const press = (sel, at) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 0.94, duration: 0.08 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }] }, at);
+      const mv = (sel, x0, y0, x1, y1, at, d, ease) => tl.fromTo(sel, { x: x0, y: y0 }, { x: x1, y: y1, duration: d, ease: ease || "power2.inOut", immediateRender: false }, at);
+      const maskUp = (sel, at, d) => tl.fromTo(sel, { yPercent: 115 }, { yPercent: 0, duration: d || 0.6, ease: "expo.out" }, at);
+      const maskOut = (sel, at, d) => tl.fromTo(sel, { yPercent: 0 }, { yPercent: -115, duration: d || 0.4, ease: "expo.in", immediateRender: false }, at);
+      const checkIn = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, at);
+      const appear = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 26, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, at);
+
+
+      tl.fromTo("#pb-wall", { x: 120, y: 60 }, { x: -140, y: -30, duration: B(26), ease: "none" }, 0);
+      const ORDER = [6, 0, 12, 3, 9, 1, 14, 5, 10, 2, 7, 11, 4, 8, 13];
+      ORDER.forEach((c, k) => tl.fromTo("#pb-c" + c, { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, B(0.5 + k * 0.75)));
+      count("#pb-hold", 46 * 60 + 58, 47 * 60 + 14, B(1.25), B(20), (v) => { v = Math.floor(v); return Math.floor(v / 60) + ":" + String(v % 60).padStart(2, "0"); });
+      count("#pb-faxp", 1, 9, B(4.25), B(14), (v) => "Page " + Math.floor(v) + " of 11");
+      count("#pb-day", 1, 14, B(0.5), B(12), (v) => "Day " + Math.floor(v));
+      tl.fromTo("#pb-stage", { x: 0 }, { keyframes: [{ x: -14, duration: 0.04 }, { x: 10, duration: 0.05 }, { x: -5, duration: 0.05 }, { x: 0, duration: 0.06 }] }, B(11) + 0.3);
+      tl.fromTo("#pb-stage", { opacity: 1, filter: "blur(0px)" }, { opacity: 0.22, filter: "blur(8px)", duration: 0.8, ease: "power2.out", immediateRender: false }, B(12.5));
+      ["#pb-w0", "#pb-w1", "#pb-w2", "#pb-w3", "#pb-w4"].forEach((w, i) => maskUp(w, B(13 + i * 0.5), 0.6));
+      maskUp("#pb-sub", B(16.5), 0.6);
+      ["#pb-w0", "#pb-w1", "#pb-w2", "#pb-w3", "#pb-w4"].forEach((w, i) => maskOut(w, B(22.5) + i * 0.05));
+      maskOut("#pb-sub", B(22.5));
+      tl.fromTo("#pb-stage", { scale: 1, opacity: 0.22 }, { scale: 0.02, opacity: 0, duration: B(2.4), ease: "expo.in", immediateRender: false }, B(23.2));
+
+      window.__timelines["problem"] = tl;
+    })();
+  </script>
+</template>
