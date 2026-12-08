@@ -13,7 +13,7 @@ if [ ! -f "$KEYFILE" ]; then
   echo "Made a new demo key in .env.public. Run: grep DEMO_KEY .env.public"
 fi
 set -a; . "$KEYFILE"; set +a
-export CORS_ORIGINS="${CORS_ORIGINS:-https://preclear-ai.vercel.app}"
+export CORS_ORIGINS="${CORS_ORIGINS:-https://preclear.umer2k1.com,https://preclear-ai.vercel.app}"
 
 cd "$ROOT/api"
 .venv/bin/uvicorn app.main:app --port 8080 --timeout-graceful-shutdown 2 &
