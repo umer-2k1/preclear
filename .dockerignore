@@ -1,0 +1,10 @@
+**
+!api/requirements.txt
+!api/app
+!api/scripts
+!api/demo
+!api/migrations
+!api/llm_roles.yaml
+!api/alembic.ini
+**/__pycache__
+**/*.pyc

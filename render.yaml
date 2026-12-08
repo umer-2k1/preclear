@@ -1,0 +1,45 @@
+# Render Blueprint for the Preclear API (SPEC-017). Free plan, Docker.
+# Secrets are marked sync: false. Render asks for them when you create the Blueprint; they never live in git.
+services:
+  - type: web
+    name: preclear-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./deploy/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - api/**
+        - deploy/api/**
+    envVars:
+      - key: PORT
+        value: "7860"
+      - key: PORTAL_BASE_URL
+        value: http://localhost:7860/portal
+      - key: PAS_BASE_URL
+        value: http://localhost:7860/mock/pas
+      - key: CORS_ORIGINS
+        value: https://preclear-ai.vercel.app
+      - key: DATABASE_URL
+        sync: false
+      - key: OPENCODE_API_KEY
+        sync: false
+      - key: STEDI_API_KEY
+        sync: false
+      - key: EPIC_CLIENT_ID
+        sync: false
+      - key: EPIC_KID
+        sync: false
+      - key: EPIC_JWKS_URL
+        sync: false
+      - key: EPIC_TOKEN_URL
+        sync: false
+      - key: EPIC_FHIR_BASE
+        sync: false
+      - key: EPIC_PRIVATE_KEY
+        sync: false
+      - key: DEMO_KEY
+        sync: false
