@@ -95,3 +95,8 @@ Owner feedback after the full demo: a human step (sign, add the missing record, 
 - Open: trademark and domain search not done yet.
 ### D-030 · 2026-12-08 · Public landing page at `/`, dashboard at `/dashboard`
 Owner asked for a landing page that tells the story (problem, manual workflow, browser agent, integrations, impact, demo) with "Book a call" (Cal.com) and "Get started" (the real dashboard). The landing page takes `/`, and the dashboard moves to `/dashboard`, so the public URL opens on the story. Other app routes stay the same. Impact numbers are illustrative estimates with the assumptions shown on the page, until a pilot clinic gives measured results. The demo video is launch film V3, kept in `apps/web/public/media/` so the page works offline. **Status:** active.
+
+### D-031 · 2026-12-08 · Free deploy: Vercel for the website, a Hugging Face Docker Space for the API
+The owner wants a working public app with no paid service. Vercel Hobby hosts the website. The API needs a long-running process (background agent runs, an in-memory live channel, Chromium, screenshots on disk), so it runs as a Docker Space on Hugging Face (free CPU, 16 GB RAM) instead of Vercel functions, which would need those parts rewritten. Railway, Fly.io and Render were rejected (no free plan, or 512 MB RAM and sleep). Neon stays the database.
+- Trade-offs: the Space sleeps after about 48 hours with no visits; its disk resets on restart, so only the bundled demo screenshots survive; local dev and the live site share one database.
+- A demo key guards write actions so strangers cannot spend the LLM and Stedi quota.
