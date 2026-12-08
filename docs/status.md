@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-12-07 · **Commits:** 454 (300 target reached)
+**Last updated:** 2026-12-08 · **Commits:** 454 (300 target reached)
 
 ## Done
 - M0: accounts (Epic, Stedi, OpenCode Go, Neon), all tested.
@@ -35,6 +35,10 @@ nvm use && pnpm install && pnpm dev:web   # Vite on :5173, proxies /api
 Tests: `cd api && .venv/bin/pytest` (unit) and `.venv/bin/pytest -m live` (Neon, sandboxes).
 Live demo from the doctor's order: `reset_demo --yes`, `seed_hapi --charts-only`, then sign an order on `/ehr` and press Run agents on the case. Old way: `seed_hapi` (orders included), then "Import orders" on the Dashboard.
 
+## Done (launch film)
+- Product name final: **Preclear AI** (D-029). Sidebar, tab title, README, tour and film updated.
+- Launch film v2: `video/launch-film` (HyperFrames). 58 s, ImagineArt-style, owner's funky track, teal only. Rebuild with `python3 tools/v2.py`, render to `renders/` (git-ignored).
+
 ## In progress
 - Nothing.
 
@@ -42,11 +46,11 @@ Live demo from the doctor's order: `reset_demo --yes`, `seed_hapi --charts-only`
 All planned specs are done. Ideas for later (owner to choose):
 1. A `computer` or `vision` model for portals whose labels change, and for scanned PDFs (D-023, D-025).
 2. Portal quirks from the first plan: TOTP sign in, session timeout, layout change.
-3. Demo video and a public deploy (ask the owner first: publishing is public).
+3. A public deploy (ask the owner first: publishing is public).
 
 ## Waiting on owner
 - Ideas for the browser agent beyond D-025 (D-011).
-- Final product name (D-015). Folder and repo are `preclear`.
+- Trademark and domain check for "Preclear AI". Folder and repo stay `preclear`.
 - Model choice for `vision` and `computer` roles (not Claude).
 
 ## Notes for the next agent
