@@ -1,5 +1,5 @@
 import { ArrowLeft, MonitorPlay, ClipboardList, FilePlus2, FileSearch, FileText, Loader2, Play, ShieldCheck, Workflow } from 'lucide-react'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { AddRecordForm } from '@/components/case/AddRecordForm'
@@ -41,6 +41,9 @@ export function CasePage() {
   const { run, running, line, browser, frame } = useCaseLive(id, refresh)
   const [preview, setPreview] = useState(false)
   const closePreview = useCallback(() => setPreview(false), [])
+  // Open the preview by itself when the browser agent starts; the user can still close it.
+  const browserRunning = browser?.status === 'running'
+  useEffect(() => { if (browserRunning) setPreview(true) }, [browserRunning])
 
   if (error) return <Page><p className="text-st-red">Could not load {id}: {error}</p></Page>
   if (!c) return <Page><CaseSkeleton /></Page>

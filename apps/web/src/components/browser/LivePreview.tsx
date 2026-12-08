@@ -23,7 +23,8 @@ function Step({ s, current }: { s: BrowserStep; current: boolean }) {
   )
 }
 
-/** The browser agent's screen, live, in a panel that slides in from the left (SPEC-015). */
+/** The browser agent's screen, live, in a panel that slides in from the left (SPEC-015).
+ *  Screen left, steps right, so the step list never covers the screen. */
 export function LivePreview({ open, onClose, browser, frame }: {
   open: boolean
   onClose: () => void
@@ -46,7 +47,7 @@ export function LivePreview({ open, onClose, browser, frame }: {
 
   return (
     <aside aria-hidden={!open} aria-label="Live preview of the browser agent"
-      className={`fixed inset-y-0 left-0 z-50 flex w-[min(880px,94vw)] flex-col border-r border-line bg-[#fbfbfa] shadow-2xl transition-transform duration-300 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
+      className={`fixed inset-y-0 left-0 z-50 flex w-[min(1180px,96vw)] flex-col border-r border-line bg-[#fbfbfa] shadow-2xl transition-transform duration-300 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
       <header className="flex items-center gap-2.5 border-b border-line bg-white px-4 py-3">
         {live
           ? <span className="flex items-center gap-1.5 rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-bold tracking-wide text-red-600"><span className="size-2 animate-pulse rounded-full bg-red-600" />LIVE</span>
@@ -61,8 +62,9 @@ export function LivePreview({ open, onClose, browser, frame }: {
         <button onClick={onClose} aria-label="Close live preview" className="ml-auto rounded-md p-1.5 text-ink-3 hover:bg-[#f4f4f2]"><X className="size-4" /></button>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
-        <div className="overflow-hidden rounded-lg border border-line bg-white shadow-sm">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto p-4 md:grid-cols-[minmax(0,1fr)_280px] md:overflow-hidden">
+        <div className="flex min-h-0 flex-col gap-3 md:overflow-y-auto">
+        <div className="shrink-0 overflow-hidden rounded-lg border border-line bg-white shadow-sm">
           <div className="flex items-center gap-2 border-b border-line bg-[#f4f4f2] px-3 py-2">
             <span className="flex gap-1.5"><i className="size-2.5 rounded-full bg-[#ff5f57]" /><i className="size-2.5 rounded-full bg-[#febc2e]" /><i className="size-2.5 rounded-full bg-[#28c840]" /></span>
             <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md bg-white px-2.5 py-1 font-mono text-[11.5px] text-ink-3 ring-1 ring-line">
@@ -90,11 +92,12 @@ export function LivePreview({ open, onClose, browser, frame }: {
         {browser?.status === 'error' && (
           <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-[13px] text-red-900">The browser agent stopped: {browser.error}</div>
         )}
+        </div>
 
         {steps.length > 0 && (
-          <div className="rounded-lg border border-line bg-white p-2 shadow-sm">
+          <div className="flex min-h-0 flex-col rounded-lg border border-line bg-white p-2 shadow-sm">
             <div className="px-2.5 pt-1 pb-1.5 text-[11px] font-semibold tracking-wide text-ink-4 uppercase">What the agent did · {steps.length} steps</div>
-            <ol ref={list} className="flex max-h-56 flex-col gap-0.5 overflow-y-auto">
+            <ol ref={list} className="flex max-h-72 min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto md:max-h-none">
               {steps.map((s, i) => <Step key={s.n} s={s} current={live && i === steps.length - 1} />)}
             </ol>
           </div>
