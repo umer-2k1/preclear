@@ -100,3 +100,6 @@ Owner asked for a landing page that tells the story (problem, manual workflow, b
 The owner wants a working public app with no paid service. Vercel Hobby hosts the website. The API needs a long-running process (background agent runs, an in-memory live channel, Chromium, screenshots on disk), so it runs as a Docker Space on Hugging Face (free CPU, 16 GB RAM) instead of Vercel functions, which would need those parts rewritten. Railway, Fly.io and Render were rejected (no free plan, or 512 MB RAM and sleep). Neon stays the database.
 - Trade-offs: the Space sleeps after about 48 hours with no visits; its disk resets on restart, so only the bundled demo screenshots survive; local dev and the live site share one database.
 - A demo key guards write actions so strangers cannot spend the LLM and Stedi quota.
+
+### D-032 · 2026-12-08 · API on Render free instead of a Hugging Face Space
+Hugging Face now needs a paid PRO plan for Docker Spaces (402 on create), so D-031's API host is replaced by a Render free web service, deployed from `render.yaml`. No card is needed. Limits: 512 MB RAM, 0.1 CPU, sleep after 15 minutes idle with about 1 minute to wake, disk reset on restart. Reads work well; a live browser agent run may be slow or run out of memory, so the Loom recording uses the API on the owner's Mac.

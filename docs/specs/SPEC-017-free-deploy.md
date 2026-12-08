@@ -1,9 +1,9 @@
-# SPEC-017 · Free public deploy: Vercel website, Hugging Face Space API
+# SPEC-017 · Free public deploy: Vercel website, Render API
 
 - **Status:** in progress
 - **Milestone:** Launch
 - **Owner:** Muhammad Umer
-- **Related decisions:** D-031
+- **Related decisions:** D-031, D-032
 
 ## Goal
 Put the working application online with no paid service. Visitors open the landing page and the dashboard, and the agents (including the browser agent) run on the live API.
@@ -11,7 +11,7 @@ Put the working application online with no paid service. Visitors open the landi
 ## Scope
 In:
 - Website (`apps/web`) on Vercel Hobby (free). It calls the API at `VITE_API_BASE`.
-- API (`api`) as a Docker Space on Hugging Face (free CPU). Chromium is in the image. Port 7860.
+- API (`api`) as a Docker web service on Render's free plan (512 MB, 0.1 CPU, sleeps after 15 min). Chromium is in the image. Port 7860.
 - Database stays on Neon (free), the same one used now.
 - Config from environment variables: Epic private key as text, CORS origins, portal and mock PAS URLs, demo key.
 - A demo key on write actions, so strangers cannot spend the LLM and Stedi quota.
@@ -27,18 +27,18 @@ Out:
 4. If `DEMO_KEY` is set, any non-GET request under `/api/` needs the header `X-Demo-Key`. Without it the API returns 401. GET requests, `/portal/*` and `/mock/pas/*` stay open (the browser agent and the request agent call them).
 5. On a 401, the web app asks for the demo key once, keeps it in localStorage and retries.
 6. The browser agent and the request agent reach the mock portal and mock PAS inside the same container (`PORTAL_BASE_URL`, `PAS_BASE_URL` point to `http://localhost:7860`).
-7. At startup, if the screenshots folder is empty, the API copies the bundled demo screenshots into it. Screenshots of new runs live until the Space restarts.
-8. Secrets are set in the Space settings by the owner, with a script the owner runs. They are never in the repo or the image.
+7. At startup, if the screenshots folder is empty, the API copies the bundled demo screenshots into it. Screenshots of new runs live until the service restarts or sleeps.
+8. Secrets are typed by the owner into Render's Blueprint form (`sync: false` in `render.yaml`). They are never in the repo or the image.
 
 ## Interfaces
 - Settings: `epic_private_key` (PEM text), `cors_origins`, `demo_key`. `epic_private_key_path` becomes optional.
 - `apps/web/src/lib/api.ts`: `apiUrl(path)`, demo key header and prompt.
-- `deploy/space/Dockerfile`, `deploy/space/README.md`, `scripts/deploy-space.sh`, `scripts/space-secrets.py`.
+- `deploy/api/Dockerfile`, `render.yaml`, `.dockerignore`, `scripts/deploy-web.sh`.
 - `apps/web/vercel.json`.
 
 ## Acceptance criteria
 - [ ] Local dev works as before (`pnpm dev:api`, `pnpm dev:web`), with no new env vars needed.
-- [ ] The Space builds and `GET /api/health` returns ok.
+- [ ] The Render service builds and `GET /api/health` returns ok.
 - [ ] The Vercel site shows the landing page, and `/dashboard` lists cases from Neon.
 - [ ] A POST without the demo key returns 401. With the key it works.
 - [ ] A browser agent run works on the live site and its screenshots load.
