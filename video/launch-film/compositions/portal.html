@@ -1,69 +1,66 @@
 <template>
   <style>
 
-#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#1c1b19; overflow:hidden; }
+#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#18181b; overflow:hidden; }
 .abs { position:absolute; }
-.card { position:absolute; background:#fff; border:1.5px solid #e8e7e3; border-radius:28px; box-shadow:0 30px 80px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.04); }
-.title { position:absolute; left:0; right:0; text-align:center; font-weight:900; letter-spacing:-0.045em; line-height:1.02; }
+.h { position:absolute; left:0; right:0; text-align:center; font-weight:500; letter-spacing:-0.035em; line-height:1.05; }
 .accent { color:#0f766e; }
-.muted { color:#86847d; }
-.pill { display:inline-flex; align-items:center; gap:14px; border-radius:999px; font-weight:700; }
-.ico { display:inline-grid; place-items:center; border-radius:50%; flex:none; }
-.word { display:inline-block; }
-.cursor { position:absolute; width:84px; height:112px; z-index:50; }
+.card { position:absolute; background:#fff; border:1.5px solid #e7e6e1; border-radius:28px; box-shadow:0 24px 70px rgba(24,24,27,.08); }
+.shim { color:transparent; background:linear-gradient(90deg,#0f766e 0%,#5eead4 25%,#0f766e 50%,#5eead4 75%,#0f766e 100%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; }
+.ico { display:inline-grid; place-items:center; flex:none; }
+.cursor { position:absolute; width:62px; height:84px; z-index:50; }
 
 
-#pt-title { top:70px; font-size:96px; }
-#pt-win { left:180px; top:230px; width:1560px; height:800px; overflow:hidden; border-radius:24px; }
-#pt-bar { height:80px; background:#f3f2ef; border-bottom:1.5px solid #e8e7e3; display:flex; align-items:center; gap:14px; padding:0 30px; }
-#pt-bar .d { width:18px; height:18px; border-radius:50%; background:#dcdad4; }
-#pt-url { margin-left:24px; flex:1; height:54px; border-radius:12px; background:#fff; border:1.5px solid #e8e7e3; font-size:28px; color:#5f5d57; display:flex; align-items:center; padding:0 22px; }
-#pt-live { background:#fee2e2; color:#dc2626; font-size:28px; padding:10px 22px; }
+#pt-win { left:140px; top:90px; width:1640px; height:900px; overflow:hidden; border-radius:26px; }
+#pt-bar { height:82px; background:#f3f2ef; border-bottom:1.5px solid #e7e6e1; display:flex; align-items:center; gap:14px; padding:0 30px; }
+#pt-bar .d { width:18px; height:18px; border-radius:50%; background:#d9d8d2; }
+#pt-url { margin-left:24px; flex:1; height:54px; border-radius:12px; background:#fff; border:1.5px solid #e7e6e1; font-size:28px; color:#52525b; display:flex; align-items:center; padding:0 22px; }
+#pt-live { display:flex; gap:12px; align-items:center; border-radius:999px; background:#fee2e2; color:#dc2626; font-size:28px; font-weight:700; padding:10px 22px; }
 #pt-live .dt { width:14px; height:14px; border-radius:50%; background:#dc2626; }
-#pt-page { padding:40px 70px; position:relative; height:720px; }
-#pt-brand { display:flex; align-items:center; gap:18px; font-size:32px; font-weight:900; color:#1e3a8a; letter-spacing:-0.02em; }
+#pt-page { padding:38px 70px; position:relative; height:818px; }
+#pt-brand { display:flex; align-items:center; gap:18px; font-size:32px; font-weight:800; color:#1e3a8a; }
 #pt-brand .nm { width:50px; height:50px; border-radius:12px; background:#1e3a8a; color:#fff; display:grid; place-items:center; font-size:30px; }
-#pt-page h2 { font-size:46px; font-weight:900; letter-spacing:-0.03em; margin:24px 0 26px; }
-.grid { display:grid; grid-template-columns:1fr 1fr; gap:26px 40px; }
-.fld .lb { font-size:28px; font-weight:700; color:#86847d; margin-bottom:10px; }
-.in { height:78px; border:2px solid #e2e0da; border-radius:14px; font-size:34px; font-weight:700; display:flex; align-items:center; padding:0 22px; }
-.caret { width:3px; height:40px; background:#0f766e; margin-left:3px; opacity:0; }
-#pt-att { margin-top:30px; display:inline-flex; background:#e8f6f4; color:#0f766e; font-size:30px; padding:16px 28px; }
-#pt-submit { position:absolute; right:70px; bottom:60px; width:300px; height:90px; border-radius:18px; background:#1e3a8a; color:#fff; font-size:36px; font-weight:900; display:grid; place-items:center; }
-#pt-res { position:absolute; left:70px; right:70px; bottom:40px; height:200px; border-radius:22px; background:#f0fdf4; border:3px solid #16a34a; display:flex; align-items:center; gap:34px; padding:0 44px; }
-#pt-res .big { font-size:60px; font-weight:900; letter-spacing:-0.035em; color:#15803d; }
-#pt-res .ref { font-size:30px; color:#5f5d57; font-weight:700; margin-top:6px; }
-#pt-cur { left:1500px; top:700px; width:64px; height:86px; }
-#pt-agent { left:250px; top:972px; background:#0f766e; color:#fff; font-size:28px; padding:12px 26px; z-index:5; }
-#pt-flood { position:absolute; left:1450px; top:880px; width:200px; height:200px; margin:-100px 0 0 -100px; border-radius:50%; background:#0f766e; }
+#pt-page h2 { font-size:46px; font-weight:650; letter-spacing:-0.03em; margin:20px 0 24px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:22px 40px; }
+.fld .lb { font-size:28px; font-weight:600; color:#8a8a92; margin-bottom:8px; }
+.in { height:76px; border:2px solid #e2e0da; border-radius:14px; font-size:34px; font-weight:550; display:flex; align-items:center; padding:0 22px; }
+#pt-foot { position:absolute; left:70px; right:70px; bottom:50px; display:flex; align-items:center; gap:20px; }
+#pt-att { display:flex; gap:14px; align-items:center; background:#e8f6f4; color:#0f766e; font-size:30px; font-weight:650; border-radius:999px; padding:14px 26px; }
+#pt-prog { font-size:30px; font-weight:600; }
+#pt-submit { margin-left:auto; width:290px; height:88px; border-radius:18px; background:#1e3a8a; color:#fff; font-size:36px; font-weight:700; display:grid; place-items:center; }
+#pt-res { position:absolute; left:70px; right:70px; bottom:40px; height:190px; border-radius:22px; background:#f0fdf4; border:3px solid #16a34a; display:flex; align-items:center; gap:34px; padding:0 44px; }
+#pt-res .ok { width:110px; height:110px; border-radius:50%; background:#16a34a; display:grid; place-items:center; flex:none; }
+#pt-res .big { font-size:60px; font-weight:700; letter-spacing:-0.035em; color:#15803d; }
+#pt-res .ref { font-size:30px; color:#52525b; font-weight:600; margin-top:4px; }
+#pt-cur { left:1350px; top:640px; }
 
   </style>
   <div id="root" data-composition-id="portal" data-width="1920" data-height="1080">
-    <div id="pt-title" class="title">Filled in for you. <span class="accent">Live.</span></div>
     <div id="pt-win" class="card">
-      <div id="pt-bar"><span class="d"></span><span class="d"></span><span class="d"></span><div id="pt-url">provider.northwind-health.example / prior-auth / new</div><span id="pt-live" class="pill"><span id="pt-ldot" class="dt"></span>Live</span></div>
+      <div id="pt-bar"><span class="d"></span><span class="d"></span><span class="d"></span><div id="pt-url">provider.northwind-health.example/prior-auth/new</div><span id="pt-live"><span id="pt-ldot" class="dt"></span>Live</span></div>
       <div id="pt-page">
         <div id="pt-brand"><span class="nm">N</span>Northwind Health · Provider website</div>
         <h2>New prior authorization request</h2>
         <div class="grid">
-          <div class="fld"><div class="lb">Member ID</div><div id="pt-f1" class="in"><span id="pt-f1-v"></span><span id="pt-f1-c" class="caret"></span></div></div>
-          <div class="fld"><div class="lb">Patient</div><div id="pt-f2" class="in"><span id="pt-f2-v"></span><span id="pt-f2-c" class="caret"></span></div></div>
-          <div class="fld"><div class="lb">Test</div><div id="pt-f3" class="in"><span id="pt-f3-v"></span><span id="pt-f3-c" class="caret"></span></div></div>
-          <div class="fld"><div class="lb">Reason</div><div id="pt-f4" class="in"><span id="pt-f4-v"></span><span id="pt-f4-c" class="caret"></span></div></div>
+          <div class="fld"><div class="lb">Member ID</div><div id="pt-f0" class="in"><span id="pt-f0-v"></span></div></div>
+          <div class="fld"><div class="lb">Date of birth</div><div id="pt-f1" class="in"><span id="pt-f1-v"></span></div></div>
+          <div class="fld"><div class="lb">Patient</div><div id="pt-f2" class="in"><span id="pt-f2-v"></span></div></div>
+          <div class="fld"><div class="lb">Service</div><div id="pt-f3" class="in"><span id="pt-f3-v"></span></div></div>
+          <div class="fld"><div class="lb">Diagnosis</div><div id="pt-f4" class="in"><span id="pt-f4-v"></span></div></div>
+          <div class="fld"><div class="lb">Ordering clinic</div><div id="pt-f5" class="in"><span id="pt-f5-v"></span></div></div>
         </div>
-        <div id="pt-att" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor's notes attached, 3 quotes</div>
-        <div id="pt-submit">Submit</div>
-        <div id="pt-res"><span class="ico" style="width:110px;height:110px;background:#16a34a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:64px;height:64px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><div class="big">Certified in total</div><div class="ref">Reference NWH-7A152161 · Approved by Northwind</div></div></div>
-        <div id="pt-cur" class="cursor"><svg viewBox="0 0 24 32" style="width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))"><path d="M2 2 L2 26 L8.5 20 L13 30 L17 28.2 L12.6 18.6 L21 18.6 Z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div id="pt-foot"><div id="pt-att"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor's notes attached</div><span id="pt-prog" class="shim">Preclear is filling this in</span><div id="pt-submit">Submit</div></div>
+        <div id="pt-res"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:64px;height:64px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><div class="big">Certified in total</div><div class="ref">Reference NWH-7A152161 · Approved by Northwind</div></div></div>
+        <div id="pt-cur" class="cursor"><svg viewBox="0 0 24 32" style="width:100%;height:100%;filter:drop-shadow(0 5px 8px rgba(0,0,0,.25))"><path d="M2 2 L2 26 L8.5 20 L13 30 L17 28.2 L12.6 18.6 L21 18.6 Z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
       </div>
     </div>
-    <div id="pt-agent" class="pill abs">Preclear is typing</div>
-    <div id="pt-flood"></div>
   </div>
   <script>
     (function () {
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
+
+      const B = (n) => n * 0.5193;
       const typeIn = (sel, text, at, dur) => {
         const el = document.querySelector(sel); const p = { n: 0 };
         tl.fromTo(p, { n: 0 }, { n: text.length, duration: dur, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(p.n)); } }, at);
@@ -72,28 +69,29 @@
         const el = document.querySelector(sel); const p = { v: from };
         tl.fromTo(p, { v: from }, { v: to, duration: dur, ease: "none", onUpdate: () => { el.textContent = fmt(p.v); } }, at);
       };
+      const shimmer = (sel, at, dur) => tl.fromTo(sel, { backgroundPosition: "100% 0" }, { backgroundPosition: "-100% 0", duration: dur, ease: "none" }, at);
+      const rise = (sel, at, d) => tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d || 0.45, ease: "expo.out" }, at);
+      const swap = (a, c, at) => { tl.fromTo(a, { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, at); tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at); };
 
-      tl.fromTo("#pt-win", { opacity: 0, scale: 1.25, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0);
-      tl.fromTo("#pt-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.4);
-      tl.fromTo("#pt-agent", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 1.2);
-      tl.fromTo("#pt-ldot", { opacity: 1 }, { keyframes: Array.from({ length: 18 }, (_, i) => ({ opacity: i % 2 ? 1 : 0.2, duration: 0.5 })) }, 0.5);
-      const F = {"f1": "NWH-448120", "f2": "Maria Alvarez", "f3": "MRI lumbar spine (72148)", "f4": "Lumbar radiculopathy (M54.16)"};
-      ["f1","f2","f3","f4"].forEach((k, i) => {
-        const at = 1.5 + i * 1.3;
-        tl.fromTo("#pt-" + k, { borderColor: "#e2e0da", boxShadow: "0 0 0 0px rgba(20,184,166,0)" }, { borderColor: "#14b8a6", boxShadow: "0 0 0 6px rgba(20,184,166,.18)", duration: 0.15 }, at - 0.1);
-        tl.fromTo("#pt-" + k + "-c", { opacity: 0 }, { opacity: 1, duration: 0.05 }, at - 0.1);
-        typeIn("#pt-" + k + "-v", F[k], at, 1.0);
-        tl.fromTo("#pt-" + k, { borderColor: "#14b8a6", boxShadow: "0 0 0 6px rgba(20,184,166,.18)" }, { borderColor: "#e2e0da", boxShadow: "0 0 0 0px rgba(20,184,166,0)", duration: 0.15, immediateRender: false }, at + 1.15);
-        tl.fromTo("#pt-" + k + "-c", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, at + 1.15);
+
+      tl.fromTo("#pt-win", { opacity: 0, scale: 0.6, filter: "blur(20px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo("#pt-ldot", { opacity: 1 }, { keyframes: Array.from({ length: 18 }, (_, i) => ({ opacity: i % 2 ? 1 : 0.2, duration: B(1) })) }, B(1));
+      shimmer("#pt-prog", B(1), B(14));
+      const F = ["NWH-448120", "03/14/1978", "Maria Alvarez", "MRI lumbar spine (72148)", "Lumbar radiculopathy (M54.16)", "Cedar Grove Clinic"];
+      F.forEach((v, i) => {
+        const at = B(1 + 2 * i), k = "#pt-f" + i;
+        tl.fromTo(k, { borderColor: "#e2e0da", boxShadow: "0 0 0 0px rgba(20,184,166,0)" }, { borderColor: "#14b8a6", boxShadow: "0 0 0 6px rgba(20,184,166,.18)", duration: 0.12 }, at - 0.08);
+        typeIn(k + "-v", v, at, 0.75);
+        tl.fromTo(k, { borderColor: "#14b8a6", boxShadow: "0 0 0 6px rgba(20,184,166,.18)" }, { borderColor: "#e2e0da", boxShadow: "0 0 0 0px rgba(20,184,166,0)", duration: 0.15, immediateRender: false }, at + 0.85);
       });
-      tl.fromTo("#pt-att", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 5.6);
-      tl.fromTo("#pt-cur", { opacity: 0, x: -500, y: -260 }, { opacity: 1, x: -40, y: -60, duration: 0.8, ease: "power2.inOut" }, 6.0);
-      tl.fromTo("#pt-cur", { scale: 1 }, { keyframes: [{ scale: 0.8, duration: 0.08 }, { scale: 1, duration: 0.18 }] }, 6.8);
-      tl.fromTo("#pt-submit", { scale: 1 }, { keyframes: [{ scale: 0.94, duration: 0.08 }, { scale: 1, duration: 0.2 }] }, 6.8);
-      tl.fromTo(["#pt-cur", "#pt-submit"], { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 7.2);
-      tl.fromTo(["#pt-agent", "#pt-att"], { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 7.25);
-      tl.fromTo("#pt-res", { opacity: 0, y: 80, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 7.5);
-      tl.fromTo("#pt-flood", { scale: 0 }, { scale: 24, duration: 0.55, ease: "power3.in" }, 9.45);
+      tl.fromTo("#pt-att", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, B(12.5));
+      tl.fromTo("#pt-cur", { opacity: 0, x: -520, y: -300 }, { opacity: 1, x: 0, y: 0, duration: 0.7, ease: "power2.inOut" }, B(13.5));
+      tl.fromTo("#pt-cur", { scale: 1 }, { keyframes: [{ scale: 0.8, duration: 0.08 }, { scale: 1, duration: 0.18 }] }, B(15));
+      tl.fromTo("#pt-submit", { scale: 1 }, { keyframes: [{ scale: 0.94, duration: 0.08 }, { scale: 1, duration: 0.2 }] }, B(15));
+      tl.fromTo(["#pt-cur", "#pt-foot"], { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, B(15.6));
+      tl.fromTo("#pt-res", { opacity: 0, y: 70, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, B(16));
+      tl.fromTo("#pt-win", { scale: 1 }, { scale: 1.03, duration: B(4), ease: "none", immediateRender: false }, B(16));
+      tl.fromTo("#pt-win", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(20px)", duration: 0.4, ease: "power3.in", immediateRender: false }, B(19.2));
 
       window.__timelines["portal"] = tl;
     })();

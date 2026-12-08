@@ -1,0 +1,80 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#18181b; overflow:hidden; }
+.abs { position:absolute; }
+.h { position:absolute; left:0; right:0; text-align:center; font-weight:500; letter-spacing:-0.035em; line-height:1.05; }
+.accent { color:#0f766e; }
+.card { position:absolute; background:#fff; border:1.5px solid #e7e6e1; border-radius:28px; box-shadow:0 24px 70px rgba(24,24,27,.08); }
+.shim { color:transparent; background:linear-gradient(90deg,#0f766e 0%,#5eead4 25%,#0f766e 50%,#5eead4 75%,#0f766e 100%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; }
+.ico { display:inline-grid; place-items:center; flex:none; }
+.cursor { position:absolute; width:62px; height:84px; z-index:50; }
+
+
+#c2-col { position:absolute; left:310px; width:1300px; top:230px; transform-origin: 650px 640px; }
+.ln { display:flex; align-items:center; gap:22px; font-size:38px; font-weight:500; letter-spacing:-0.015em; min-height:58px; }
+.prev { color:#a1a1aa; font-size:34px; }
+.prev .wd { width:16px; height:16px; border-radius:50%; background:#f59e0b; margin:0 13px; opacity:.5; }
+.me { display:flex; flex-direction:column; align-items:flex-end; gap:12px; margin:26px 0; }
+.file { display:flex; gap:16px; align-items:center; background:#fff; border:1.5px solid #e7e6e1; border-radius:18px; padding:14px 22px; font-size:30px; font-weight:600; }
+.file .fi { width:44px; height:52px; border-radius:8px; background:#fee2e2; color:#dc2626; font-size:16px; font-weight:800; display:grid; place-items:center; }
+.bub { background:#ebeae6; border-radius:30px; padding:18px 30px; font-size:34px; font-weight:450; }
+.sub { margin-left:70px; font-size:32px; font-weight:450; color:#3f3f46; min-height:50px; display:flex; gap:16px; align-items:center; }
+#c2-ap { margin:22px 0 22px 70px; width:860px; padding:24px 28px; display:flex; align-items:center; gap:22px; position:relative; }
+#c2-ap .av { width:62px; height:62px; border-radius:50%; background:#7c3aed; color:#fff; font-size:26px; font-weight:800; display:grid; place-items:center; flex:none; }
+#c2-ap .t1 { font-size:32px; font-weight:650; }
+#c2-ap .t2 { font-size:28px; color:#8a8a92; margin-top:2px; }
+#c2-btn { margin-left:auto; position:relative; height:66px; width:220px; border-radius:16px; background:#0f766e; color:#fff; font-size:30px; font-weight:650; display:grid; place-items:center; }
+#c2-btn2 { position:absolute; inset:0; border-radius:16px; background:#16a34a; display:flex; gap:10px; align-items:center; justify-content:center; opacity:0; }
+#c2-cur { left:1300px; top:820px; }
+
+  </style>
+  <div id="root" data-composition-id="chat2" data-width="1920" data-height="1080">
+    <div id="c2-col">
+      <div class="ln prev"><span class="wd"></span>One record is missing. I'll hold the request until it's added.</div>
+      <div class="me" id="c2-me"><div class="file"><span class="fi" data-layout-ignore>PDF</span>Lakeview PT progress note</div><div class="bub">Added the outside physical therapy note.</div></div>
+      <div class="ln" id="c2-l1"><div class="ico" style="width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,#0f766e,#14b8a6);"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><span id="c2-l1-t"></span></div>
+      <div class="sub" id="c2-s1" style="color:#15803d;font-weight:600"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>6 of 6 weeks confirmed · all 4 rules met</div>
+      <div id="c2-ap" class="card"><span class="av" data-layout-ignore>SK</span><div><div class="t1">Ready to send</div><div class="t2">Sara Khan reviews</div></div><div id="c2-btn">Approve<div id="c2-btn2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Approved</div></div></div>
+      <div class="ln" id="c2-l2"><div class="ico" style="width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,#0f766e,#14b8a6);"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><span id="c2-l2-t" class="shim"></span></div>
+    </div>
+    <div id="c2-cur" class="cursor"><svg viewBox="0 0 24 32" style="width:100%;height:100%;filter:drop-shadow(0 5px 8px rgba(0,0,0,.25))"><path d="M2 2 L2 26 L8.5 20 L13 30 L17 28.2 L12.6 18.6 L21 18.6 Z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const B = (n) => n * 0.5193;
+      const typeIn = (sel, text, at, dur) => {
+        const el = document.querySelector(sel); const p = { n: 0 };
+        tl.fromTo(p, { n: 0 }, { n: text.length, duration: dur, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(p.n)); } }, at);
+      };
+      const count = (sel, from, to, at, dur, fmt) => {
+        const el = document.querySelector(sel); const p = { v: from };
+        tl.fromTo(p, { v: from }, { v: to, duration: dur, ease: "none", onUpdate: () => { el.textContent = fmt(p.v); } }, at);
+      };
+      const shimmer = (sel, at, dur) => tl.fromTo(sel, { backgroundPosition: "100% 0" }, { backgroundPosition: "-100% 0", duration: dur, ease: "none" }, at);
+      const rise = (sel, at, d) => tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d || 0.45, ease: "expo.out" }, at);
+      const swap = (a, c, at) => { tl.fromTo(a, { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, at); tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at); };
+
+
+      tl.fromTo("#c2-col", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+      tl.fromTo("#c2-me", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, B(0.5));
+      rise("#c2-l1", B(2)); typeIn("#c2-l1-t", "Got it. The note covers weeks 5 and 6.", B(2), 0.8);
+      rise("#c2-s1", B(3.5));
+      tl.fromTo("#c2-ap", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, B(5));
+      tl.fromTo("#c2-cur", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: -60, y: -90, duration: 0.6, ease: "power2.out" }, B(5.5));
+      tl.fromTo("#c2-cur", { x: -60, y: -90 }, { x: -228, y: -246, duration: 0.5, ease: "power2.inOut", immediateRender: false }, B(6.4));
+      tl.fromTo("#c2-cur", { scale: 1 }, { keyframes: [{ scale: 0.8, duration: 0.08 }, { scale: 1, duration: 0.18 }] }, B(7));
+      tl.fromTo("#c2-btn", { scale: 1 }, { keyframes: [{ scale: 0.94, duration: 0.08 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }] }, B(7));
+      tl.fromTo("#c2-btn2", { opacity: 0 }, { opacity: 1, duration: 0.15 }, B(7) + 0.06);
+      tl.fromTo("#c2-cur", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, B(8));
+      rise("#c2-l2", B(8)); typeIn("#c2-l2-t", "On it. Opening Northwind's website\u2026", B(8), 0.8); shimmer("#c2-l2-t", B(8), 2.2);
+      tl.fromTo("#c2-col", { y: 0 }, { y: -120, duration: 1.0, ease: "power2.inOut" }, B(4.6));
+      tl.fromTo("#c2-col", { scale: 1, opacity: 1, filter: "blur(0px)" }, { scale: 2.6, opacity: 0, filter: "blur(20px)", duration: 0.6, ease: "power3.in", immediateRender: false }, B(10.8));
+
+      window.__timelines["chat2"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,100 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#18181b; overflow:hidden; }
+.abs { position:absolute; }
+.h { position:absolute; left:0; right:0; text-align:center; font-weight:500; letter-spacing:-0.035em; line-height:1.05; }
+.accent { color:#0f766e; }
+.card { position:absolute; background:#fff; border:1.5px solid #e7e6e1; border-radius:28px; box-shadow:0 24px 70px rgba(24,24,27,.08); }
+.shim { color:transparent; background:linear-gradient(90deg,#0f766e 0%,#5eead4 25%,#0f766e 50%,#5eead4 75%,#0f766e 100%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; }
+.ico { display:inline-grid; place-items:center; flex:none; }
+.cursor { position:absolute; width:62px; height:84px; z-index:50; }
+
+
+.box { left:310px; width:1300px; padding:30px 38px 26px; }
+.box .tag { display:flex; gap:14px; align-items:center; font-size:28px; font-weight:600; color:#8a8a92; }
+.box .tag .dot { width:30px; height:30px; border-radius:8px; background:#e8f6f4; display:grid; place-items:center; }
+.box .txt { font-size:36px; line-height:1.4; color:#18181b; min-height:100px; margin-top:16px; font-weight:450; }
+.box .foot { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+.box .plus { width:46px; height:46px; border-radius:50%; border:2px solid #e7e6e1; display:grid; place-items:center; color:#8a8a92; font-size:30px; }
+.box .send { width:58px; height:58px; border-radius:50%; background:#d4d4d8; display:grid; place-items:center; }
+
+#ch-box { top:560px; transform-origin: 960px 0; }
+#ch-col { position:absolute; left:310px; width:1300px; top:380px; }
+.ln { display:flex; align-items:center; gap:22px; font-size:38px; font-weight:500; letter-spacing:-0.015em; min-height:58px; }
+.sub { position:relative; margin-left:70px; font-size:32px; font-weight:450; min-height:50px; color:#3f3f46; }
+.sub .run, .sub .done { position:absolute; left:0; top:0; display:flex; gap:16px; align-items:center; height:50px; white-space:nowrap; }
+.sub .si { width:34px; height:34px; border-radius:9px; display:grid; place-items:center; font-size:20px; } .sub .si[data-layout-ignore] { font-weight:800; color:#fff; flex:none; }
+.rule { margin-left:70px; font-size:32px; font-weight:450; color:#3f3f46; min-height:50px; display:flex; align-items:center; gap:12px; white-space:nowrap; }
+.rule b { font-weight:650; color:#18181b; }
+.miss b { color:#dc2626; }
+.miss { color:#b91c1c; }
+.gap { height:18px; }
+#ch-wait { color:#18181b; }
+#ch-wait .wd { width:16px; height:16px; border-radius:50%; background:#f59e0b; margin:0 13px; }
+
+  </style>
+  <div id="root" data-composition-id="chat" data-width="1920" data-height="1080">
+    <div id="ch-box" class="card box">
+      <div class="tag"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Epic · new signed order</div>
+      <div class="txt"><span id="ch-txt"></span></div>
+      <div class="foot"><span class="plus">+</span><span id="ch-send" class="send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+    </div>
+    <div id="ch-col">
+      <div class="ln" id="ch-l1"><div class="ico" style="width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,#0f766e,#14b8a6);"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><span id="ch-l1-t"></span></div>
+      <div class="sub" id="ch-s1"><span id="ch-s1-r" class="run"><span class="si" data-layout-ignore style="background:#1e3a8a">N</span><span id="ch-s1-rt" class="shim"></span></span><span id="ch-s1-d" class="done" style="opacity:0"><span class="si" data-layout-ignore style="background:#1e3a8a">N</span><span>Coverage active · Northwind Health</span><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+      <div class="sub" id="ch-s2"><span id="ch-s2-r" class="run"><span class="si" style="background:#64748b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" style="width:20px;height:20px"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg></span><span id="ch-s2-rt" class="shim"></span></span><span id="ch-s2-d" class="done" style="opacity:0"><span class="si" style="background:#64748b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" style="width:20px;height:20px"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg></span><span>14 notes read · every fact quoted</span><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+      <div class="gap"></div>
+      <div class="ln" id="ch-l2"><div class="ico" style="width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,#0f766e,#14b8a6);"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><span id="ch-l2-t" style="font-weight:650"></span></div>
+      <div class="rule" id="ch-u0"><b>Leg pain:</b><span id="ch-u0-t"></span></div>
+      <div class="rule" id="ch-u1"><b>Pain over 6 weeks:</b><span id="ch-u1-t"></span></div>
+      <div class="rule" id="ch-u2"><b>Exam findings:</b><span id="ch-u2-t"></span></div>
+      <div class="rule miss" id="ch-u3"><b>Physical therapy:</b><span id="ch-u3-t"></span></div>
+      <div class="gap"></div>
+      <div class="ln" id="ch-wait"><span class="wd"></span><span id="ch-wait-t"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const B = (n) => n * 0.5193;
+      const typeIn = (sel, text, at, dur) => {
+        const el = document.querySelector(sel); const p = { n: 0 };
+        tl.fromTo(p, { n: 0 }, { n: text.length, duration: dur, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(p.n)); } }, at);
+      };
+      const count = (sel, from, to, at, dur, fmt) => {
+        const el = document.querySelector(sel); const p = { v: from };
+        tl.fromTo(p, { v: from }, { v: to, duration: dur, ease: "none", onUpdate: () => { el.textContent = fmt(p.v); } }, at);
+      };
+      const shimmer = (sel, at, dur) => tl.fromTo(sel, { backgroundPosition: "100% 0" }, { backgroundPosition: "-100% 0", duration: dur, ease: "none" }, at);
+      const rise = (sel, at, d) => tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d || 0.45, ease: "expo.out" }, at);
+      const swap = (a, c, at) => { tl.fromTo(a, { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, at); tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at); };
+
+
+      typeIn("#ch-txt", "New order from Epic: MRI of the lower back for Maria Alvarez. Get it approved by Northwind Health.", 0.15, 2.6);
+      tl.fromTo("#ch-send", { backgroundColor: "#d4d4d8" }, { backgroundColor: "#0f766e", duration: 0.2 }, 2.7);
+      tl.fromTo("#ch-send", { scale: 1 }, { keyframes: [{ scale: 0.82, duration: 0.08 }, { scale: 1, duration: 0.2 }] }, B(6));
+      tl.fromTo("#ch-box", { y: 0, scale: 1 }, { y: -485, scale: 0.86, duration: 0.8, ease: "power2.inOut" }, B(6) + 0.1);
+      tl.fromTo("#ch-col", { opacity: 0 }, { opacity: 1, duration: 0.01 }, B(7));
+      rise("#ch-l1", B(7)); typeIn("#ch-l1-t", "On it. Let's get Maria's MRI approved.", B(7), 0.9);
+      rise("#ch-s1", B(9)); typeIn("#ch-s1-rt", "Checking Northwind coverage\u2026", B(9), 0.45); shimmer("#ch-s1-rt", B(9), 1.2);
+      rise("#ch-s2", B(10)); typeIn("#ch-s2-rt", "Reading Maria's chart\u2026", B(10), 0.4); shimmer("#ch-s2-rt", B(10), 1.8);
+      swap("#ch-s1-r", "#ch-s1-d", B(11));
+      swap("#ch-s2-r", "#ch-s2-d", B(13));
+      rise("#ch-l2", B(14)); typeIn("#ch-l2-t", "Checked against Northwind's MRI rules:", B(14), 0.8);
+      rise("#ch-u0", B(16)); typeIn("#ch-u0-t", " met. Doctor's note, Oct 2.", B(16) + 0.05, 0.42);
+      rise("#ch-u1", B(17)); typeIn("#ch-u1-t", " met. Note, Sep 4.", B(17) + 0.05, 0.42);
+      rise("#ch-u2", B(18)); typeIn("#ch-u2-t", " met. Note, Oct 2.", B(18) + 0.05, 0.42);
+      rise("#ch-u3", B(19)); typeIn("#ch-u3-t", " missing. Chart shows 4 of 6 weeks.", B(19) + 0.05, 0.42);
+
+      rise("#ch-wait", B(21)); typeIn("#ch-wait-t", "One record is missing. I'll hold the request until it's added.", B(21), 1.2);
+      tl.fromTo("#ch-wait", { scale: 1 }, { keyframes: [{ scale: 1.03, duration: 0.15 }, { scale: 1, duration: 0.3 }] }, B(24));
+      tl.fromTo(["#ch-col", "#ch-box"], { scale: 1, opacity: 1 }, { scale: 1.03, duration: B(6), ease: "none", immediateRender: false }, B(23));
+      tl.fromTo(["#ch-col", "#ch-box"], { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(18px)", duration: 0.4, ease: "power3.in", immediateRender: false }, B(29) + 0.1);
+
+      window.__timelines["chat"] = tl;
+    })();
+  </script>
+</template>

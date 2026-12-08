@@ -1,34 +1,34 @@
 <template>
   <style>
 
-#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#1c1b19; overflow:hidden; }
+#root { position:absolute; inset:0; font-family: Inter, sans-serif; color:#18181b; overflow:hidden; }
 .abs { position:absolute; }
-.card { position:absolute; background:#fff; border:1.5px solid #e8e7e3; border-radius:28px; box-shadow:0 30px 80px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.04); }
-.title { position:absolute; left:0; right:0; text-align:center; font-weight:900; letter-spacing:-0.045em; line-height:1.02; }
+.h { position:absolute; left:0; right:0; text-align:center; font-weight:500; letter-spacing:-0.035em; line-height:1.05; }
 .accent { color:#0f766e; }
-.muted { color:#86847d; }
-.pill { display:inline-flex; align-items:center; gap:14px; border-radius:999px; font-weight:700; }
-.ico { display:inline-grid; place-items:center; border-radius:50%; flex:none; }
-.word { display:inline-block; }
-.cursor { position:absolute; width:84px; height:112px; z-index:50; }
+.card { position:absolute; background:#fff; border:1.5px solid #e7e6e1; border-radius:28px; box-shadow:0 24px 70px rgba(24,24,27,.08); }
+.shim { color:transparent; background:linear-gradient(90deg,#0f766e 0%,#5eead4 25%,#0f766e 50%,#5eead4 75%,#0f766e 100%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; }
+.ico { display:inline-grid; place-items:center; flex:none; }
+.cursor { position:absolute; width:62px; height:84px; z-index:50; }
 
 
-#en-lock { position:absolute; left:0; right:0; top:330px; display:flex; align-items:center; justify-content:center; gap:44px; }
-#en-name { font-size:190px; font-weight:900; letter-spacing:-0.05em; line-height:1; }
-#en-tag { top:580px; font-size:60px; font-weight:700; letter-spacing:-0.025em; color:#5f5d57; }
-#en-chips { position:absolute; left:0; right:0; top:730px; display:flex; justify-content:center; gap:20px; }
-#en-chips .pill { background:#fff; border:1.5px solid #e8e7e3; padding:16px 30px; font-size:30px; color:#3f3e3a; }
+#en-lock { position:absolute; left:0; right:0; top:390px; display:flex; justify-content:center; align-items:center; gap:40px; }
+#en-name { font-size:170px; font-weight:600; letter-spacing:-0.05em; line-height:1; }
+#en-sub { top:600px; font-size:32px; font-weight:600; letter-spacing:.24em; opacity:.8; }
+#en-chips { position:absolute; left:0; right:0; top:690px; display:flex; justify-content:center; gap:18px; }
+#en-chips span { background:rgba(255,255,255,.75); border-radius:999px; padding:14px 28px; font-size:28px; font-weight:600; color:#3f3f46; }
 
   </style>
   <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
-    <div id="en-lock"><div id="en-mw"><div id="en-mark" style="width:200px;height:200px;border-radius:52px;background:linear-gradient(135deg,#0f766e,#14b8a6);display:grid;place-items:center;box-shadow:0 20px 60px rgba(15,118,110,.35)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:112px;height:112px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div></div><div id="en-name">Preclear</div></div>
-    <div id="en-tag" class="title">Prior auth on <span class="accent">autopilot.</span></div>
-    <div id="en-chips"><span id="en-c1" class="pill">Works with Epic</span><span id="en-c2" class="pill">Insurance checks</span><span id="en-c3" class="pill">Insurer websites</span></div>
+    <div id="en-lock"><div id="en-mw"><div class="ico" style="width:170px;height:170px;border-radius:45px;background:linear-gradient(135deg,#0f766e,#14b8a6);box-shadow:0 20px 60px rgba(15,118,110,.35)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:98px;height:98px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div></div><div id="en-name">Preclear</div></div>
+    <div id="en-sub" class="h">PRIOR AUTH ON AUTOPILOT</div>
+    <div id="en-chips"><span id="en-c1">Works with Epic</span><span id="en-c2">Insurance checks</span><span id="en-c3">Insurer websites</span></div>
   </div>
   <script>
     (function () {
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
+
+      const B = (n) => n * 0.5193;
       const typeIn = (sel, text, at, dur) => {
         const el = document.querySelector(sel); const p = { n: 0 };
         tl.fromTo(p, { n: 0 }, { n: text.length, duration: dur, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(p.n)); } }, at);
@@ -37,11 +37,15 @@
         const el = document.querySelector(sel); const p = { v: from };
         tl.fromTo(p, { v: from }, { v: to, duration: dur, ease: "none", onUpdate: () => { el.textContent = fmt(p.v); } }, at);
       };
+      const shimmer = (sel, at, dur) => tl.fromTo(sel, { backgroundPosition: "100% 0" }, { backgroundPosition: "-100% 0", duration: dur, ease: "none" }, at);
+      const rise = (sel, at, d) => tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d || 0.45, ease: "expo.out" }, at);
+      const swap = (a, c, at) => { tl.fromTo(a, { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, at); tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at); };
 
-      tl.fromTo("#en-mw", { scale: 0.5, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.7, ease: "expo.out" }, 0.5);
-      tl.fromTo("#en-name", { opacity: 0, x: -40, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.65);
-      tl.fromTo("#en-tag", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.3);
-      ["c1","c2","c3"].forEach((k, i) => tl.fromTo("#en-" + k, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.0 + i * 0.15));
+
+      tl.fromTo("#en-mw", { scale: 0.4, opacity: 0, rotation: -15 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.8, ease: "expo.out" }, B(0.5));
+      tl.fromTo("#en-name", { opacity: 0, x: -50, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, B(1.5));
+      tl.fromTo("#en-sub", { opacity: 0, y: 20 }, { opacity: 0.8, y: 0, duration: 0.5, ease: "expo.out" }, B(3));
+      ["#en-c1", "#en-c2", "#en-c3"].forEach((c, i) => tl.fromTo(c, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, B(5) + i * 0.12));
 
       window.__timelines["endcard"] = tl;
     })();
