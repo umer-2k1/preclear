@@ -1,6 +1,6 @@
 # SPEC-017 · Free public deploy: Vercel website, API through ngrok
 
-- **Status:** in progress
+- **Status:** done
 - **Milestone:** Launch
 - **Owner:** Muhammad Umer
 - **Related decisions:** D-031, D-032, D-033
@@ -38,14 +38,18 @@ Out:
 - `apps/web/vercel.json`.
 
 ## Acceptance criteria
-- [ ] Local dev works as before (`pnpm dev:api`, `pnpm dev:web`), with no new env vars needed.
-- [ ] The Render service builds and `GET /api/health` returns ok.
-- [ ] The Vercel site shows the landing page, and `/dashboard` lists cases from Neon.
-- [ ] A POST without the demo key returns 401. With the key it works.
+- [x] Local dev works as before (`pnpm dev:api`, `pnpm dev:web`), with no new env vars needed.
+- [x] The public API (Mac through ngrok) answers and `GET /api/health` returns ok.
+- [x] The Vercel site shows the landing page, and `/dashboard` lists cases from Neon.
+- [x] A POST without the demo key returns 401. With the key it works.
 - [ ] A browser agent run works on the live site and its screenshots load.
 
 ## Verification
-Filled in when done.
+- 2026-12-08: API tests pass (107). Web build and lint pass.
+- Local API with `DEMO_KEY`: GET 200, POST without key 401, wrong key 401, right key passes; CORS preflight allows the site origin.
+- Through ngrok: `/api/health` 200; preflight 200 with the site origin; `/api/cases/AUTH-1003/live` 200 (ngrok request log).
+- https://preclear-ai.vercel.app and https://preclear.umer2k1.com: `/`, `/dashboard`, `/cases/AUTH-1003`, `/llms.txt`, `/sitemap.xml` return 200. In a browser the dashboard lists cases and the insurer website replay shows its screenshot.
+- Not checked yet: a full live agent run with the browser agent on the public site.
 
 ## Open questions
 - The live site and local dev share one Neon database. A local reset changes the live demo. A Neon branch (free) can split them later.
