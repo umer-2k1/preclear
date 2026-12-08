@@ -23,7 +23,7 @@ def build_client_assertion(s: Settings, now: int | None = None) -> str:
         "exp": now + 240,
     }
     headers = {"kid": s.epic_kid, "jku": s.epic_jwks_url, "typ": "JWT"}
-    key = s.epic_private_key_path.read_bytes()
+    key = s.epic_private_key.replace("\\n", "\n").encode() if s.epic_private_key else s.epic_private_key_path.read_bytes()
     return jwt.encode(claims, key, algorithm="RS384", headers=headers)
 
 

@@ -19,7 +19,8 @@ class Settings(BaseSettings):
     stedi_base_url: str = "https://healthcare.us.stedi.com/2024-04-01"
     epic_client_id: str
     epic_kid: str
-    epic_private_key_path: Path
+    epic_private_key_path: Path | None = None
+    epic_private_key: str = ""  # PEM text; used on hosts with no key file (SPEC-017)
     epic_jwks_url: str
     epic_token_url: str
     epic_fhir_base: str
@@ -31,6 +32,9 @@ class Settings(BaseSettings):
     portal_password: str = "demo-portal"
     screenshots_dir: Path = Field(default=ROOT / "api" / "data" / "screenshots")
     llm_roles_file: Path = Field(default=ROOT / "api" / "llm_roles.yaml")
+    # SPEC-017 deploy: extra CORS origins (comma list) and a key for write actions. Empty means off.
+    cors_origins: str = ""
+    demo_key: str = ""
 
     @property
     def sqlalchemy_url(self) -> str:
@@ -41,5 +45,6 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     s = Settings()
-    s.epic_private_key_path = s.epic_private_key_path.expanduser()
+    if s.epic_private_key_path:
+        s.epic_private_key_path = s.epic_private_key_path.expanduser()
     return s
