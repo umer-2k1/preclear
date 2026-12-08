@@ -12,13 +12,15 @@ import { OrderEntryPage } from '@/pages/OrderEntryPage'
 import { TourPage } from '@/pages/TourPage'
 import { ReviewPage } from '@/pages/ReviewPage'
 import { WorkflowPage } from '@/pages/WorkflowPage'
+import { LandingPage } from '@/pages/LandingPage'
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route index element={<LandingPage />} />
         <Route element={<AppLayout />}>
-          <Route index element={<DashboardPage />} />
+          <Route path="dashboard" element={<DashboardPage />} />
           <Route path="tour" element={<TourPage />} />
           <Route path="cases" element={<CasesPage />} />
           <Route path="cases/:id" element={<CasePage />} />

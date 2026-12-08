@@ -1,5 +1,5 @@
 import { ChevronsUpDown, ShieldCheck } from 'lucide-react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 
 import { NAV } from '@/lib/nav'
 import { cn } from '@/lib/utils'
@@ -9,7 +9,7 @@ const groups = [...new Set(NAV.map((n) => n.group))]
 export function Sidebar() {
   return (
     <aside className="flex w-58 shrink-0 flex-col border-r border-line bg-[#fcfcfb] px-2.5 py-3.5">
-      <div className="flex items-center gap-2.5 px-2 pb-4">
+      <Link to="/" title="Preclear AI home page" className="flex items-center gap-2.5 px-2 pb-4">
         <div className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-brand to-brand-2 text-white">
           <ShieldCheck className="size-4" />
         </div>
@@ -17,7 +17,7 @@ export function Sidebar() {
           <div className="text-[15px] font-semibold tracking-tight">Preclear <span className="text-brand">AI</span></div>
           <div className="text-[11px] font-medium text-ink-3">Prior auth operations</div>
         </div>
-      </div>
+      </Link>
 
       <nav className="flex flex-col gap-0.5 text-[13px]">
         {groups.map((g) => (
@@ -27,7 +27,7 @@ export function Sidebar() {
               <NavLink
                 key={to}
                 to={to}
-                end={to === '/'}
+                end={to === '/dashboard'}
                 className={({ isActive }) =>
                   cn(
                     'flex items-center gap-2.5 rounded-md border border-transparent px-2.5 py-1.5 font-medium text-neutral-600 hover:bg-st-gray-bg',

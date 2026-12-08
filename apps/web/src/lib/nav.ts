@@ -16,7 +16,7 @@ export type NavItem = { to: string; label: string; icon: LucideIcon; group: stri
 
 export const NAV: NavItem[] = [
   { to: '/tour', label: 'Product tour', icon: Sparkles, group: '' },
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, group: 'Operations' },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, group: 'Operations' },
   { to: '/cases', label: 'Cases', icon: FileStack, group: 'Operations' },
   { to: '/review', label: 'Needs your approval', icon: UserCheck, group: 'Operations' },
   { to: '/browser', label: 'Insurer websites', icon: MousePointerClick, group: 'Operations' },
