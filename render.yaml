@@ -22,7 +22,7 @@ services:
       - key: PAS_BASE_URL
         value: http://localhost:7860/mock/pas
       - key: CORS_ORIGINS
-        value: https://preclear-ai.vercel.app
+        value: https://preclear.umer2k1.com,https://preclear-ai.vercel.app
       - key: DATABASE_URL
         sync: false
       - key: OPENCODE_API_KEY
