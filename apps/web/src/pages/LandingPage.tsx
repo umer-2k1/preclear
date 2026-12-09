@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom'
 import { AgentDemo } from '@/components/landing/AgentDemo'
 import { AskAI } from '@/components/landing/AskAI'
 import { DemoVideo } from '@/components/landing/DemoVideo'
+import { YouTubeDemo } from '@/components/landing/YouTubeDemo'
 import { ProductShowcase } from '@/components/landing/ProductShowcase'
 import {
   AGENT_DOES, ANY_PORTAL, ASSUMPTIONS, COMPARE, HOW, INTEGRATIONS, LINKS, MANUAL_STEPS, METRICS, PAINS, PORTALS, SECTIONS, WHY_CONNECTED,
@@ -265,6 +266,7 @@ export function LandingPage() {
             <H2 id="product-title">Watch the agents work <span className="text-brand italic">on real cases.</span></H2>
             <p className="mt-5 text-lg leading-relaxed text-neutral-600">These are real screens from the app, with synthetic patients and fictional insurers. Every action is saved, so you can see what the agents did and why.</p>
           </div>
+          <div id="walkthrough" className="mb-16 scroll-mt-24"><YouTubeDemo /></div>
           <ProductShowcase />
           <div className="mt-10 flex justify-center"><GetStarted className="px-7 py-3 text-base" /></div>
         </Section>
