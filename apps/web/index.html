@@ -18,6 +18,19 @@
     <meta name="twitter:description" content="You care for patients. The agents handle prior auth, end to end." />
     <link rel="alternate" type="text/markdown" title="LLM summary" href="/llms.txt" />
     <link rel="alternate" type="text/markdown" title="Full page content for LLMs" href="/llms-full.txt" />
+    <!-- Google Analytics (same GA4 property as umer2k1.com; filter by hostname) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LJ51DR243N"></script>
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() { dataLayer.push(arguments) }
+      gtag('js', new Date())
+      gtag('config', 'G-LJ51DR243N')
+      // One event per click on any element with data-track="event_name".
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest && e.target.closest('[data-track]')
+        if (el) gtag('event', el.getAttribute('data-track'), { link_text: (el.textContent || '').trim().slice(0, 60) })
+      }, true)
+    </script>
     <script>
       // The prerendered landing HTML is only for "/". Hide it before first paint on app routes.
       if (location.pathname !== '/') document.documentElement.classList.add('app-route')

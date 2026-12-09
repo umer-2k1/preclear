@@ -18,7 +18,7 @@ export function YouTubeDemo() {
             allowFullScreen
           />
         ) : (
-          <button type="button" onClick={() => setOpen(true)} aria-label="Play the 3 minute walkthrough" className="group absolute inset-0">
+          <button type="button" data-track="play_walkthrough" onClick={() => setOpen(true)} aria-label="Play the 3 minute walkthrough" className="group absolute inset-0">
             <img src={`https://i.ytimg.com/vi/${ID}/maxresdefault.jpg`} alt="" loading="lazy" className="size-full object-cover" />
             <span className="absolute inset-0 flex items-center justify-center bg-black/25">
               <span className="flex items-center gap-3 rounded-full bg-white py-2 pr-6 pl-2 shadow-[0_20px_50px_rgba(0,0,0,.35)] transition duration-300 group-hover:scale-105">

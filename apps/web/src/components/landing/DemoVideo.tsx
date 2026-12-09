@@ -37,7 +37,7 @@ export function DemoVideo() {
             <a href="/media/preclear-ai-demo-v3.mp4">Download the demo video</a>
           </video>
           {!started && (
-            <button type="button" onClick={start} aria-label="Play the 72 second demo video" className="group absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-black/60 via-black/15 to-black/5">
+            <button type="button" data-track="play_demo_film" onClick={start} aria-label="Play the 72 second demo video" className="group absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-black/60 via-black/15 to-black/5">
               <span className="flex items-center gap-3 rounded-full bg-white py-2 pr-6 pl-2 shadow-[0_20px_50px_rgba(0,0,0,.35)] transition duration-300 group-hover:scale-105">
                 <span className="grid size-11 place-items-center rounded-full bg-brand text-white sm:size-14"><Play className="ml-0.5 size-5 fill-current sm:size-6" /></span>
                 <span className="text-left">

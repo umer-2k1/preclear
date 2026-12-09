@@ -28,7 +28,7 @@ function Logo({ dark = false }: { dark?: boolean }) {
 
 function BookCall({ className = '', label = 'Book a call' }: { className?: string; label?: string }) {
   return (
-    <a href={LINKS.bookCall} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-neutral-900 transition hover:border-neutral-400 ${className}`}>
+    <a href={LINKS.bookCall} data-track="book_call" target="_blank" rel="noopener noreferrer" className={`inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-neutral-900 transition hover:border-neutral-400 ${className}`}>
       <CalendarDays className="size-4" />{label}
     </a>
   )
@@ -36,7 +36,7 @@ function BookCall({ className = '', label = 'Book a call' }: { className?: strin
 
 function GetStarted({ className = '' }: { className?: string }) {
   return (
-    <Link to={LINKS.dashboard} className={`inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-[0_10px_30px_rgba(15,118,110,.3)] transition hover:bg-[#115e59] ${className}`}>
+    <Link to={LINKS.dashboard} data-track="get_started" className={`inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-[0_10px_30px_rgba(15,118,110,.3)] transition hover:bg-[#115e59] ${className}`}>
       Get started<ArrowRight className="size-4" />
     </Link>
   )
@@ -388,7 +388,7 @@ export function LandingPage() {
             <h2 className={`${serif} text-[38px] leading-[1.05] text-neutral-900 sm:text-6xl`}>Want to automate your <span className="text-brand italic">healthcare workflows?</span></h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-neutral-600">Hand the busywork to the agents. Book a 30 minute call and we will walk through your prior auth process on your kind of cases.</p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a href={LINKS.bookCall} target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-3 text-base font-semibold text-white shadow-[0_10px_30px_rgba(15,118,110,.3)] hover:bg-[#115e59] sm:w-auto"><CalendarDays className="size-5" />Book a call</a>
+              <a href={LINKS.bookCall} data-track="book_call" target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-3 text-base font-semibold text-white shadow-[0_10px_30px_rgba(15,118,110,.3)] hover:bg-[#115e59] sm:w-auto"><CalendarDays className="size-5" />Book a call</a>
               <Link to={LINKS.dashboard} className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-7 py-3 text-base font-semibold text-neutral-900 hover:border-neutral-400 sm:w-auto">Get started<ArrowRight className="size-5" /></Link>
             </div>
           </div>
@@ -417,7 +417,7 @@ export function LandingPage() {
                 <li><a href={LINKS.github} target="_blank" rel="noopener noreferrer me" className="hover:text-white">GitHub</a></li>
                 <li><a href={LINKS.portfolio} target="_blank" rel="noopener noreferrer me" className="hover:text-white">Portfolio</a></li>
                 <li><a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer me" className="hover:text-white">LinkedIn</a></li>
-                <li><a href={LINKS.bookCall} target="_blank" rel="noopener noreferrer" className="hover:text-white">Book a call</a></li>
+                <li><a href={LINKS.bookCall} data-track="book_call" target="_blank" rel="noopener noreferrer" className="hover:text-white">Book a call</a></li>
               </ul>
             </nav>
           </div>
