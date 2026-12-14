@@ -28,17 +28,9 @@ function Logo({ dark = false }: { dark?: boolean }) {
 
 function BookCall({ className = '', label = 'Book a call' }: { className?: string; label?: string }) {
   return (
-    <a href={LINKS.bookCall} data-track="book_call" target="_blank" rel="noopener noreferrer" className={`inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-neutral-900 transition hover:border-neutral-400 ${className}`}>
+    <a href={LINKS.bookCall} data-track="book_call" target="_blank" rel="noopener noreferrer" className={`inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-[0_10px_30px_rgba(15,118,110,.3)] transition hover:bg-[#115e59] ${className}`}>
       <CalendarDays className="size-4" />{label}
     </a>
-  )
-}
-
-function GetStarted({ className = '' }: { className?: string }) {
-  return (
-    <Link to={LINKS.dashboard} data-track="get_started" className={`inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-[0_10px_30px_rgba(15,118,110,.3)] transition hover:bg-[#115e59] ${className}`}>
-      Get started<ArrowRight className="size-4" />
-    </Link>
   )
 }
 
@@ -101,8 +93,7 @@ export function LandingPage() {
             {SECTIONS.map((s) => <li key={s.id}><a href={`#${s.id}`} className="hover:text-neutral-900">{s.label}</a></li>)}
           </ul>
           <div className="ml-auto flex items-center gap-2">
-            <span className="hidden sm:block"><BookCall /></span>
-            <GetStarted />
+            <BookCall />
           </div>
         </nav>
       </header>
@@ -124,7 +115,6 @@ export function LandingPage() {
                 fills any insurer’s website, follows up and books the visit. You only approve before anything is sent.
               </p>
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <GetStarted className="w-full px-7 py-3 text-base sm:w-auto" />
                 <BookCall className="w-full px-7 py-3 text-base sm:w-auto" />
               </div>
               <p className="mt-4 text-xs text-neutral-500">Demo with synthetic patients and fictional insurers.</p>
@@ -268,7 +258,6 @@ export function LandingPage() {
           </div>
           <div id="walkthrough" className="mb-16 scroll-mt-24"><YouTubeDemo /></div>
           <ProductShowcase />
-          <div className="mt-10 flex justify-center"><GetStarted className="px-7 py-3 text-base" /></div>
         </Section>
 
         {/* Integrations */}
@@ -389,7 +378,6 @@ export function LandingPage() {
             <p className="mx-auto mt-5 max-w-xl text-lg text-neutral-600">Hand the busywork to the agents. Book a 30 minute call and we will walk through your prior auth process on your kind of cases.</p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a href={LINKS.bookCall} data-track="book_call" target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-3 text-base font-semibold text-white shadow-[0_10px_30px_rgba(15,118,110,.3)] hover:bg-[#115e59] sm:w-auto"><CalendarDays className="size-5" />Book a call</a>
-              <Link to={LINKS.dashboard} className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-7 py-3 text-base font-semibold text-neutral-900 hover:border-neutral-400 sm:w-auto">Get started<ArrowRight className="size-5" /></Link>
             </div>
           </div>
         </section>

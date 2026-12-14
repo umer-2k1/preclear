@@ -93,7 +93,7 @@ export function llmsFullTxt(site: string) {
 
 ${META.description}
 
-Get started: ${abs(site, LINKS.dashboard)} · Book a call: ${LINKS.bookCall}
+Book a call: ${LINKS.bookCall}
 
 ## The problem
 Insurers often need to approve a test before the patient gets it. This is called prior authorization. It costs clinics hours of admin work and makes patients wait.
