@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-12-16 · **Commits:** 515 (300 target reached)
+**Last updated:** 2026-12-17 · **Commits:** 515 (300 target reached)
 
 ## Done
 - M0: accounts (Epic, Stedi, OpenCode Go, Neon), all tested.
@@ -46,7 +46,8 @@ Live demo from the doctor's order: `reset_demo --yes`, `seed_hapi --charts-only`
 - GA4 added to the landing page (same property as umer2k1.com, `G-LJ51DR243N`, filter by hostname), with click events on "Book a call", the demo film and the YouTube walkthrough.
 - YouTube walkthrough embedded on the landing page (click-to-load, youtube-nocookie).
 - "Get started" buttons removed from the landing page (all 4). "Book a call" is now the one CTA; it got the old primary styling and shows in the header on mobile too. Two smaller `/dashboard` links stay (steps section, footer).
-- **Render as an always-on fallback (D-034):** `preclear-api` runs on Render's free plan 24/7, read-only (its `DEMO_KEY` is never given to the site, so writes 401). Fixed a Playwright/Chromium build failure on Render (`libatomic1` missing on `python:3.13-slim`; added to the Dockerfile). The website now probes the Mac/ngrok API first (2.5s timeout) and falls back to Render only if it doesn't answer, so visitors always see a working dashboard with real finished cases, even when the owner's Mac is off. `deploy-web.sh` takes the fallback URL as a third argument. No visitor-facing message about which backend answered; a silent `backend_fallback` GA event marks it for the owner.
+- **Render as an always-on fallback (D-034):** `preclear-api` runs on Render's free plan 24/7. Fixed a Playwright/Chromium build failure on Render (`libatomic1` missing on `python:3.13-slim`; added to the Dockerfile). The website now probes the Mac/ngrok API first (2.5s timeout) and falls back to Render only if it doesn't answer, so visitors always see a working dashboard with real finished cases, even when the owner's Mac is off. `deploy-web.sh` takes the fallback URL as a third argument. No visitor-facing message about which backend answered; a silent `backend_fallback` GA event marks it for the owner.
+- **Write actions opened to the public on Render (D-035):** `DEMO_KEY` is blank in Render's environment, so Sign order / Approve / Run agents all work for any visitor with no login, confirmed live with a zero-header curl request. The owner's unlimited OpenCode subscription and Stedi's sandbox-only mode mean the cost risk D-031's gate existed for doesn't apply here. Visibility comes from tools that already exist: Render's Logs tab (real visitor IP, via the Dockerfile's `--forwarded-allow-ips`) and the app's own `/audit` page (tokens/cost per case) — nothing new was built for monitoring.
 
 ## In progress
 - Nothing.
@@ -56,6 +57,7 @@ All planned specs are done. Ideas for later (owner to choose):
 1. A `computer` or `vision` model for portals whose labels change, and for scanned PDFs (D-023, D-025).
 2. Portal quirks from the first plan: TOTP sign in, session timeout, layout change.
 3. Oracle Cloud Always Free as a stronger always-on host if the owner accepts a $1 non-charged card hold (would remove the Mac/ngrok dependency for the live agent too).
+4. Not yet confirmed: whether Render's 512 MB/0.1 CPU can run the real Chromium/Playwright browser-agent step (only "Northwind Health" payer cases route through it) without running out of memory.
 
 ## Waiting on owner
 - Ideas for the browser agent beyond D-025 (D-011).
