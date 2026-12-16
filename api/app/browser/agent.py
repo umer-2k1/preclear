@@ -111,7 +111,10 @@ async def submit_on_portal(form: list[tuple[str, str]], folder: Path, url_prefix
     s = get_settings()
     folder.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as pw:
-        browser = await pw.chromium.launch()
+        # --no-sandbox and --disable-dev-shm-usage: Chromium's own sandbox needs privileges most
+        # containers (including Render's) don't grant, and /dev/shm is tiny there by default;
+        # without these it hangs at launch instead of raising, so no screenshot or error ever lands.
+        browser = await pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
         try:
             ctx = await browser.new_context(viewport={"width": 1100, "height": 820})
             await ctx.add_init_script(CURSOR_JS)
