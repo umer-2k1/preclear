@@ -180,8 +180,12 @@ async def _via_portal(case_id: str, claim: dict) -> tuple[str, dict | None, str 
     watch("browser_started", {"session_id": bs_id, "portal": portal, "url": f"{url}/login"})
     try:
         form = portal_form(claim["request"], claim["coverage"])
-        result, steps = await submit_on_portal(form, folder, f"/api/screenshots/{bs_id}", on_step=steps.append,
-                                               live=watch)
+        # 90s cap: a container that can't start Chromium otherwise hangs here forever instead of
+        # erroring, leaving the case stuck and leaking a zombie browser process on the next try.
+        result, steps = await asyncio.wait_for(
+            submit_on_portal(form, folder, f"/api/screenshots/{bs_id}", on_step=steps.append, live=watch),
+            timeout=90,
+        )
     except Exception as e:  # noqa: BLE001
         await asyncio.to_thread(_end_browser_session, case_id, bs_id, "error", steps, None, str(e)[:200])
         watch("browser_finished", {"status": "error", "error": str(e)[:200]})
