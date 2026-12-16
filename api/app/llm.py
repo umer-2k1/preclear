@@ -71,6 +71,7 @@ async def complete(role: str, messages: list[dict[str, Any]], session: str = "pr
                 messages=messages,
                 metadata={"role": role},
                 extra_headers={"x-opencode-session": session, "User-Agent": USER_AGENT},
+                timeout=60,  # a stall here must raise so the next fallback model gets a turn
                 **kw,
             )
         except Exception as e:  # noqa: BLE001 - try the next fallback
