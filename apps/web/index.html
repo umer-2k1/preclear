@@ -36,9 +36,24 @@
       if (location.pathname !== '/') document.documentElement.classList.add('app-route')
     </script>
     <style>.app-route [data-prerendered] > * { display: none }</style>
+    <style>
+      /* SPEC-017 fallback probe: app routes wait up to ~2.5s before mounting, to pick the Mac or
+         the Render fallback. This spinner fills that gap. A sibling of #root, not a child: the
+         prerender build (scripts/prerender.mjs) matches "<div id=root></div>" exactly, so #root
+         itself must stay empty in this source file. main.tsx removes #app-boot once it mounts. */
+      #app-boot { display: none }
+      .app-route #app-boot { display: flex; height: 100vh; align-items: center; justify-content: center }
+      .app-boot__spin {
+        width: 28px; height: 28px; border-radius: 9999px;
+        border: 3px solid #e8f6f4; border-top-color: #0f766e;
+        animation: app-boot-spin 0.8s linear infinite;
+      }
+      @keyframes app-boot-spin { to { transform: rotate(360deg) } }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="app-boot"><div class="app-boot__spin"></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

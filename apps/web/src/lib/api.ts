@@ -1,5 +1,31 @@
-/** Where the API lives. Empty in local dev (the Vite proxy serves /api); the deployed API URL on Vercel (SPEC-017). */
-export const API_BASE = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '')
+/** Owner's Mac through ngrok: the real, live agent. Empty in local dev (the Vite proxy serves /api). */
+const PRIMARY_BASE = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '')
+/** Render free deploy: always on, read-only demo data, used only when PRIMARY_BASE doesn't answer (SPEC-017). */
+const FALLBACK_BASE = (import.meta.env.VITE_API_BASE_FALLBACK ?? '').replace(/\/$/, '')
+
+/** Where the API lives right now. Starts as PRIMARY_BASE; resolveApiBase() may switch it to FALLBACK_BASE. */
+export let API_BASE = PRIMARY_BASE
+/** 'live' = owner's Mac, real agent runs. 'demo' = Render, read-only finished cases. 'local' = dev proxy. */
+export let backendMode: 'live' | 'demo' | 'local' = PRIMARY_BASE ? 'live' : 'local'
+
+/** Probe PRIMARY_BASE with a short timeout; fall back to FALLBACK_BASE if it doesn't answer in time.
+ *  Call once at app start, before any other API call, and await it. */
+export async function resolveApiBase(timeoutMs = 2500): Promise<void> {
+  if (!PRIMARY_BASE || !FALLBACK_BASE) return // nothing to probe: local dev, or no fallback configured
+  try {
+    const ctrl = new AbortController()
+    const t = setTimeout(() => ctrl.abort(), timeoutMs)
+    const r = await fetch(`${PRIMARY_BASE}/api/health`, { signal: ctrl.signal, headers: { 'ngrok-skip-browser-warning': '1' } })
+    clearTimeout(t)
+    if (r.ok) return // PRIMARY_BASE answered in time; keep it
+  } catch {
+    // PRIMARY_BASE is offline or too slow; fall through to FALLBACK_BASE
+  }
+  API_BASE = FALLBACK_BASE
+  backendMode = 'demo'
+  // Silent: no visitor-facing message. Fires GA event 'backend_fallback' so we know, not them.
+  ;(window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'backend_fallback')
+}
 
 /** Full URL for an API path ("/api/..."), for fetch, EventSource and screenshot images. */
 export const apiUrl = (path: string) => (path.startsWith('/api') ? `${API_BASE}${path}` : path)

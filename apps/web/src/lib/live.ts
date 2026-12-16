@@ -5,8 +5,10 @@ import { API_BASE, apiUrl } from './api'
 /**
  * Free ngrok shows a warning page to browsers unless a request carries this header (SPEC-017).
  * Native EventSource and <img> cannot send headers, so for a remote API we use fetch instead.
+ * A function, not a constant: API_BASE can change once at startup (resolveApiBase), after this
+ * module first loads, so the header must be read at call time, not frozen at import time.
  */
-export const REMOTE_HEADERS: Record<string, string> = API_BASE ? { 'ngrok-skip-browser-warning': '1' } : {}
+export const remoteHeaders = (): Record<string, string> => (API_BASE ? { 'ngrok-skip-browser-warning': '1' } : {})
 
 type Listener = (e: { data: string }) => void
 
@@ -30,7 +32,7 @@ class FetchEventSource {
   private async loop(url: string) {
     while (!this.ctrl.signal.aborted) {
       try {
-        const r = await fetch(url, { headers: { Accept: 'text/event-stream', ...REMOTE_HEADERS }, signal: this.ctrl.signal })
+        const r = await fetch(url, { headers: { Accept: 'text/event-stream', ...remoteHeaders() }, signal: this.ctrl.signal })
         const reader = r.body!.pipeThrough(new TextDecoderStream()).getReader()
         let buf = ''
         for (;;) {
@@ -74,7 +76,7 @@ export function useApiImage(path: string): string | undefined {
     if (!API_BASE) return
     let url: string | undefined
     let live = true
-    void fetch(apiUrl(path), { headers: REMOTE_HEADERS })
+    void fetch(apiUrl(path), { headers: remoteHeaders() })
       .then((r) => r.blob())
       .then((b) => {
         url = URL.createObjectURL(b)
