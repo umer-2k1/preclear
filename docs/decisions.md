@@ -107,3 +107,8 @@ Hugging Face now needs a paid PRO plan for Docker Spaces (402 on create), so D-0
 ### D-033 · 2026-12-08 · API through a free ngrok domain, from the owner's Mac
 Render now asks for a card for any service, and Cloudflare quick tunnels do not support SSE (named tunnels need a paid domain). The owner wants no card and no cost, so the API runs on the owner's Mac and is published at a free static ngrok domain. The website on Vercel calls it directly.
 - Trade-offs: the live API works only while the Mac runs `scripts/serve-public.sh`; free ngrok allows 1 GB and 20,000 requests a month; ngrok's browser warning page is skipped with a header, so the live channel and screenshots load through fetch.
+
+### D-034 · 2026-12-16 · Render free as an always-on fallback behind the Mac/ngrok API
+D-032's Render free deploy runs the API read-only, 24/7, with a `DEMO_KEY` the public site never receives (write actions stay 401). The website probes the Mac/ngrok API first (2.5s timeout) and only switches to Render if it doesn't answer, so a live browser-agent run still happens when the owner's Mac is up, and visitors see real finished cases instead of a broken page when it is not. Fixed along the way: `playwright install --with-deps chromium` missed `libatomic1` on the `python:3.13-slim` base image; the Dockerfile now installs it explicitly via apt.
+- No visitor-facing message about which backend answered. A silent GA event (`backend_fallback`) marks it for the owner only.
+- `deploy-web.sh` now takes the Render URL as a third argument (`VITE_API_BASE_FALLBACK`).
