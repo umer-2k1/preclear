@@ -41,15 +41,11 @@ async function send(path: string, init?: RequestInit) {
 }
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  let r = await send(path, init)
-  if (r.status === 401) {
-    // The public deploy guards write actions with a demo key. Ask once, keep it, try again.
-    const key = window.prompt('This action needs the demo key. Ask Muhammad Umer for it, or book a call.')
-    if (key) {
-      localStorage.setItem(KEY, key.trim())
-      r = await send(path, init)
-    }
-  }
+  // The public deploy guards write actions with a demo key (SPEC-017). No visitor-facing prompt for
+  // it: `send` already attaches one from localStorage if the owner set it there themselves (for a
+  // live call); a stranger with no key just sees this message, through the normal error UI.
+  const r = await send(path, init)
+  if (r.status === 401) throw new Error('This is a live demo. Book a call to see it run live.')
   if (!r.ok) throw new Error(`${r.status} ${r.statusText} on ${path}`)
   return r.json() as Promise<T>
 }
