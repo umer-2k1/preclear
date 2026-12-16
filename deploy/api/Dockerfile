@@ -5,6 +5,10 @@ ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PLAYWRIGHT_BROWSERS_PATH=/ms-playwrigh
 
 WORKDIR /app/api
 COPY api/requirements.txt .
+# libatomic1: Playwright's Chromium runner needs it; python:3.13-slim doesn't ship it
+# and playwright install --with-deps misses it on this base image.
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
 RUN pip install -r requirements.txt && playwright install --with-deps chromium
 
 RUN useradd -m -u 1000 user
